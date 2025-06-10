@@ -4,3 +4,9 @@ C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Types\ob
 C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Types\obj\Debug\Types.csproj.CoreCompileInputs.cache
 C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Types\obj\Debug\Types.dll
 C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Types\obj\Debug\Types.pdb
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\MezzaInsight_Students\Types\bin\Debug\Types.dll
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\MezzaInsight_Students\Types\bin\Debug\Types.pdb
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\MezzaInsight_Students\Types\obj\Debug\Types.csproj.AssemblyReference.cache
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\MezzaInsight_Students\Types\obj\Debug\Types.csproj.CoreCompileInputs.cache
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\MezzaInsight_Students\Types\obj\Debug\Types.dll
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\MezzaInsight_Students\Types\obj\Debug\Types.pdb
