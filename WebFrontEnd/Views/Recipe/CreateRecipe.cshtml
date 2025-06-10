@@ -1,0 +1,38 @@
+﻿@model Model.Recipe
+
+@{
+    ViewBag.Title = "CreateRecipe";
+}
+@Html.ActionLink("Back", "Index", "Recipe", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+<h2>Create Recipe</h2>
+<br />
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.ProductName, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.DropDownListFor(m => m.ProductID, new SelectList(ViewBag.FinishedProducts, "ProductID", "ProductName"), "Select Product", new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.BaseQuantity, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.BaseQuantity, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+        <br />
+        <div class="text-danger">
+            @ViewBag.Msg
+        </div>
+        <br />
+        <div class="form-group">
+            <div class="col">
+                <input type="submit" value="Create" class="btn btn-success" />
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,38 @@
+﻿@{
+    ViewBag.Title = "Enable2FA";
+}
+
+<h2>Secure Your Account with <strong>Two-Factor Authentication (2FA)</strong></h2>
+<span>To enhance the security of your account, we strongly recommend enabling Two-Factor Authentication (2FA).</span>
+<br />
+<span>This additional layer of protection helps safeguard your account from unauthorized access.</span>
+<br />
+<br />
+<br />
+<h4>How to Enable 2FA:</h4>
+<span><strong>1. </strong>Install a 2FA Authenticator App on your mobile device.</span>
+<br />
+<span><strong>2. </strong>Scan the QR code below with the app OR manually enter the provided key.</span>
+<br />
+<br />
+<strong>Setup QR Code:</strong>
+<img src="@ViewBag.ImageUrl" alt="Authenticator QR Code Image" />
+<br />
+<strong>Manual Setup Code: </strong>@ViewBag.Text
+<br />
+<br />
+<br />
+<h3 class="text-danger">Important:</h3>
+<span>If you leave this page without completing the 2FA setup, you will be unable to log in until 2FA is enabled.</span>
+<br />
+<span>If you encounter issues, please contact an administrator for assistance.</span>
+<p>Thank you for prioritizing the security of your account!</p>
+<br />
+<!-- Hidden button initially -->
+@Html.ActionLink("Return to Login", "Index", "Login", null, new { @class = "btn btn-danger", @style = "display:none;", id = "loginButton" })
+
+<script>
+    setTimeout(function () {
+        document.getElementById("loginButton").style.display = "block";
+    }, 15000);
+</script>

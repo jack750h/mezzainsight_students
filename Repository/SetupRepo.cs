@@ -1,0 +1,395 @@
+﻿using DAL;
+using Model;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Types;
+
+namespace Repository
+{
+    public class SetupRepo
+    {
+        private readonly DataAccess db;
+
+        public SetupRepo()
+        {
+            db = new DataAccess();
+        }
+
+        #region Suppliers
+        public List<Supplier> GetSuppliers()
+        {
+            List<Supplier> info = new List<Supplier>();
+
+            DataTable dt = db.GetData("spGetSuppliers");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateSupplierObj(row));
+            }
+
+            return info;
+        }
+
+        public Supplier GetSupplier(int supplierID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@SupplierID", SqlDbType.Int, 0, supplierID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetSupplier", parms);
+
+            return PopulateSupplierObj(dt.Rows[0]);
+        }
+
+        public bool CreateSupplier(Supplier info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("SupplierName", SqlDbType.VarChar, 50, info.SupplierName, ParameterDirection.Input),
+                new ParmStruct("SupplierAddress", SqlDbType.VarChar, 100, info.SupplierAddress, ParameterDirection.Input),
+                new ParmStruct("SupplierPhone", SqlDbType.VarChar, 50, info.SupplierPhone, ParameterDirection.Input),
+                new ParmStruct("SupplierEmail", SqlDbType.VarChar, 50, info.SupplierEmail, ParameterDirection.Input)
+            };
+
+            return db.SendData("spCreateSupplier", parms) > 0;
+        }
+
+        public bool EditSupplier(Supplier info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@SupplierID", SqlDbType.Int, 0, info.SupplierID, ParameterDirection.Input),
+                new ParmStruct("@SupplierName", SqlDbType.VarChar, 50, info.SupplierName, ParameterDirection.Input),
+                new ParmStruct("@SupplierAddress", SqlDbType.VarChar, 100, info.SupplierAddress, ParameterDirection.Input),
+                new ParmStruct("@SupplierPhone", SqlDbType.VarChar, 50, info.SupplierPhone, ParameterDirection.Input),
+                new ParmStruct("@SupplierEmail", SqlDbType.VarChar, 50, info.SupplierEmail, ParameterDirection.Input),
+                new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditSupplier", parms) > 0;
+        }
+
+        private static Supplier PopulateSupplierObj(DataRow row)
+        {
+            return new Supplier
+            {
+                SupplierID = Convert.ToInt32(row["SupplierID"]),
+                SupplierName = row["SupplierName"].ToString(),
+                SupplierAddress = row["SupplierAddress"].ToString(),
+                SupplierPhone = row["SupplierPhone"].ToString(),
+                SupplierEmail = row["SupplierEmail"].ToString(),
+                Enabled = Convert.ToBoolean(row["Enabled"])
+            };
+        }
+        #endregion
+
+        #region Clients
+        public List<Client> GetClients()
+        {
+            List<Client> info = new List<Client>();
+
+            DataTable dt = db.GetData("spGetClients");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateClientObj(row));
+            }
+
+            return info;
+        }
+
+        public Client GetClient(int ClientID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ClientID", SqlDbType.Int, 0, ClientID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetClient", parms);
+
+            return PopulateClientObj(dt.Rows[0]);
+        }
+
+        public bool CreateClient(Client info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("ClientName", SqlDbType.VarChar, 50, info.ClientName, ParameterDirection.Input),
+                new ParmStruct("ClientAddress", SqlDbType.VarChar, 100, info.ClientAddress, ParameterDirection.Input),
+                new ParmStruct("ClientPhone", SqlDbType.VarChar, 50, info.ClientPhone, ParameterDirection.Input),
+                new ParmStruct("ClientEmail", SqlDbType.VarChar, 50, info.ClientEmail, ParameterDirection.Input),
+            };
+
+            return db.SendData("spCreateClient", parms) > 0;
+        }
+
+        public bool EditClient(Client info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ClientID", SqlDbType.Int, 0, info.ClientID, ParameterDirection.Input),
+                new ParmStruct("@ClientName", SqlDbType.VarChar, 50, info.ClientName, ParameterDirection.Input),
+                new ParmStruct("@ClientAddress", SqlDbType.VarChar, 100, info.ClientAddress, ParameterDirection.Input),
+                new ParmStruct("@ClientPhone", SqlDbType.VarChar, 50, info.ClientPhone, ParameterDirection.Input),
+                new ParmStruct("@ClientEmail", SqlDbType.VarChar, 50, info.ClientEmail, ParameterDirection.Input),
+                new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditClient", parms) > 0;
+        }
+
+        private static Client PopulateClientObj(DataRow row)
+        {
+            return new Client
+            {
+                ClientID = Convert.ToInt32(row["ClientID"]),
+                ClientName = row["ClientName"].ToString(),
+                ClientAddress = row["ClientAddress"].ToString(),
+                ClientPhone = row["ClientPhone"].ToString(),
+                ClientEmail = row["ClientEmail"].ToString(),
+                Enabled = Convert.ToBoolean(row["Enabled"])
+            };
+        }
+        #endregion
+
+        #region Products
+        public List<Product> GetProducts()
+        {
+            List<Product> info = new List<Product>();
+
+            DataTable dt = db.GetData("spGetProducts");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateProductObj(row));
+            }
+
+            return info;
+        }
+
+        public Product GetProduct(int ProductID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, ProductID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetProduct", parms);
+
+            return PopulateProductObj(dt.Rows[0]);
+        }
+
+        public bool CreateProduct(Product info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("ProductCategory", SqlDbType.Int, 0, info.ProductCategory, ParameterDirection.Input),
+                new ParmStruct("ProductCode", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
+                new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
+                new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementType, ParameterDirection.Input),
+                new ParmStruct("UnitID", SqlDbType.Int, 0, info.UnitID, ParameterDirection.Input),
+                new ParmStruct("UnitQty", SqlDbType.Decimal, 0, info.UnitQty, ParameterDirection.Input),
+                new ParmStruct("@BBD", SqlDbType.Int, 0, Convert.ToInt32(info.BBD), ParameterDirection.Input),
+                new ParmStruct("@Tare", SqlDbType.Decimal, 0, Convert.ToDecimal(info.Tare), ParameterDirection.Input),
+                new ParmStruct("@ProdMinWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMinWgt), ParameterDirection.Input),
+                new ParmStruct("@ProdMaxWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMaxWgt), ParameterDirection.Input),
+                new ParmStruct("GroupType", SqlDbType.VarChar, 10, info.GroupType, ParameterDirection.Input),
+                new ParmStruct("Allergen", SqlDbType.VarChar, 75, info.Allergen, ParameterDirection.Input)
+            };
+
+            return db.SendData("spCreateProduct", parms) > 0;
+        }
+
+        public bool LoadProdToScales()
+        {
+
+            return db.SendData("adv_LoadProductsToAllDevice") > 0;
+        }
+        
+
+        public bool EditProduct(Product info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, info.ProductID, ParameterDirection.Input),
+                new ParmStruct("ProductCategory", SqlDbType.Int, 0, info.ProductCategory, ParameterDirection.Input),
+                new ParmStruct("ProductCode", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
+                new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
+                new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementType, ParameterDirection.Input),
+                new ParmStruct("UnitID", SqlDbType.Int, 0, info.UnitID, ParameterDirection.Input),
+                new ParmStruct("UnitQty", SqlDbType.Decimal, 0, info.UnitQty, ParameterDirection.Input),
+                new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input),
+                new ParmStruct("@BBD", SqlDbType.Int, 0, Convert.ToInt32(info.BBD), ParameterDirection.Input),
+                new ParmStruct("@Tare", SqlDbType.Decimal, 0, Convert.ToDecimal(info.Tare), ParameterDirection.Input),
+                new ParmStruct("@ProdMinWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMinWgt), ParameterDirection.Input),
+                new ParmStruct("@ProdMaxWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMaxWgt), ParameterDirection.Input),
+                new ParmStruct("GroupType", SqlDbType.VarChar, 10, info.GroupType, ParameterDirection.Input),
+                new ParmStruct("Allergen", SqlDbType.VarChar, 75, info.Allergen, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditProduct", parms) > 0;
+        }
+
+        private static Product PopulateProductObj(DataRow row)
+        {
+            return new Product
+            {
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductCategory = Convert.ToInt32(row["ProductCategory"]),
+                CategoryName = row["CategoryName"].ToString(),
+                ProductCode = row["ProductCode"].ToString(),
+                ProductName = row["ProductName"].ToString(),
+                MeasurementType = Convert.ToInt32(row["MeasurementType"]),
+                UnitID = Convert.ToInt32(row["UnitID"]),
+                Unit = row["Unit"].ToString(),
+                UnitQty = Convert.ToDecimal(row["UnitQty"]),
+                TypeName = row["TypeName"].ToString(),
+                Enabled = Convert.ToBoolean(row["Enabled"]),
+                BBD = Convert.ToInt32(row["BBD"]),
+                Tare = Convert.ToDecimal(row["Tare"]),
+                ProdMinWgt = Convert.ToDecimal(row["ProdMinWgt"]),
+                ProdMaxWgt = Convert.ToDecimal(row["ProdMaxWgt"]),
+                GroupType = row["GroupType"].ToString(),
+                Allergen = row["Allergen"].ToString(),
+            };
+        }
+        #endregion
+
+        #region Categorys
+        public List<Category> GetCategorys()
+        {
+            List<Category> info = new List<Category>();
+
+            DataTable dt = db.GetData("spGetCategorys");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateCategoryObj(row));
+            }
+
+            return info;
+        }
+
+        public Category GetCategory(int CategoryID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@CategoryID", SqlDbType.Int, 0, CategoryID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetCategory", parms);
+
+            return PopulateCategoryObj(dt.Rows[0]);
+        }
+
+        public bool CreateCategory(Category info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("ProductCategory", SqlDbType.VarChar, 50, info.ProductCategory, ParameterDirection.Input),
+
+            };
+
+            return db.SendData("spCreateCategory", parms) > 0;
+        }
+
+        public bool EditCategory(Category info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("ProductCategoryID", SqlDbType.Int, 0, info.ProductCategoryID, ParameterDirection.Input),
+                new ParmStruct("ProductCategory", SqlDbType.VarChar, 50, info.ProductCategory, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditCategory", parms) > 0;
+        }
+
+        private static Category PopulateCategoryObj(DataRow row)
+        {
+            return new Category
+            {
+                ProductCategoryID = Convert.ToInt32(row["ProductCategoryID"]),
+                ProductCategory = row["ProductCategory"].ToString()
+
+            };
+        }
+        #endregion
+
+        #region Grouping
+        public List<Groups> GetGroups()
+        {
+            List<Groups> info = new List<Groups>();
+
+            info.Add(new Groups { GroupID = 0, GroupName = "Please select a group" });
+            DataTable dt = db.GetData("spGetGroups");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateGroupObj(row));
+            }
+
+            return info;
+        }
+
+        private static Groups PopulateGroupObj(DataRow row)
+        {
+            return new Groups
+            {
+                GroupID = Convert.ToInt32(row["GroupID"]),
+                GroupName = row["GroupName"].ToString()
+
+            };
+        }
+
+        public List<Grouping> GetGrouping(int groupID)
+        {
+            List<Grouping> info = new List<Grouping>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@GroupID", SqlDbType.Int, 0, groupID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetGrouping", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateGroupingObj(row));
+            }
+
+            return info;
+        }
+
+        public bool EditGrouping(int groupID, int productID, int value)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@GroupID", SqlDbType.Int, 0, groupID, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, productID, ParameterDirection.Input),
+                new ParmStruct("@Value", SqlDbType.Int, 0, value, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditGrouping", parms) > 0;
+
+        }
+
+        private static Grouping PopulateGroupingObj(DataRow row)
+        {
+            return new Grouping
+            {
+                GroupID = Convert.ToInt32(row["GroupID"]),
+                GroupName = row["GroupName"].ToString(),
+                ProdID = Convert.ToInt32(row["ProdID"]),
+                ProdName= row["ProdName"].ToString(),
+                InGroup = Convert.ToInt32(row["InGroup"])
+            };
+        }
+        #endregion
+
+    }
+}

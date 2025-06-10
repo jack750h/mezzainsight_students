@@ -1,0 +1,69 @@
+﻿@model IEnumerable<Model.Supplier>
+
+@{
+    ViewBag.Title = "List Suppliers";
+}
+
+@Html.ActionLink("Back", "Index", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+@Html.ActionLink("Load To Scales", "SupplierLoadToScales", "Setup", null, new { @class = "btn btn-warning mb-3", @style = "display:block;" })
+<h2>List of Suppliers</h2>
+<br />
+<p>
+    <a href="@Url.Action("CreateSupplier", "Setup")" class="btn btn-dark border-dark">
+        <i class="fa-solid fa-plus"></i>
+        <span>
+            Create Supplier
+        </span>
+    </a>
+</p>
+<div style="overflow-y:scroll; height:60vh;">
+    <table class="table table-light table-striped">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.SupplierID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SupplierName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SupplierAddress)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SupplierPhone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SupplierEmail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Enabled)
+            </th>
+            <th></th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SupplierID)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SupplierName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SupplierAddress)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SupplierPhone)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SupplierEmail)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Enabled)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "EditSupplier", new { supplierID = item.SupplierID }, new { @class = "btn btn-warning" })
+                </td>
+            </tr>
+        }
+    </table>
+</div>

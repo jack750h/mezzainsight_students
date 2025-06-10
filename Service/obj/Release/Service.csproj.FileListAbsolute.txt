@@ -1,0 +1,15 @@
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\bin\Release\Service.dll
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\bin\Release\Service.pdb
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\bin\Release\Model.dll
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\bin\Release\Repository.dll
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\bin\Release\Types.dll
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\bin\Release\DAL.dll
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\bin\Release\Model.pdb
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\bin\Release\Repository.pdb
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\bin\Release\Types.pdb
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\bin\Release\DAL.pdb
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\obj\Release\Service.csproj.AssemblyReference.cache
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\obj\Release\Service.csproj.CoreCompileInputs.cache
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\obj\Release\Service.csproj.Up2Date
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\obj\Release\Service.dll
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Service\obj\Release\Service.pdb

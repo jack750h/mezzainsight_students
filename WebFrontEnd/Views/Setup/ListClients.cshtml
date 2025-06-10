@@ -1,0 +1,69 @@
+﻿@model IEnumerable<Model.Client>
+
+@{
+    ViewBag.Title = "List Clients";
+}
+
+@Html.ActionLink("Back", "Index", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+<h2>List of Clients</h2>
+<br />
+<p>
+    <a href="@Url.Action("CreateClient", "Setup")" class="btn btn-dark border-dark">
+        <i class="fa-solid fa-plus"></i>
+        <span>
+            Create Client
+        </span>
+    </a>
+</p>
+<div style="overflow-y:scroll; height:60vh;">
+    <table class="table table-light table-striped">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientPhone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientEmail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Enabled)
+            </th>
+            <th></th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ClientID)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ClientName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ClientAddress)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ClientPhone)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ClientEmail)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Enabled)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "EditClient", new { ClientID = item.ClientID }, new { @class = "btn btn-warning" })
+                </td>
+            </tr>
+        }
+    </table>
+</div>

@@ -1,0 +1,82 @@
+﻿@model Tuple<List<Model.RecipeIngredient>, Model.RecipeIngredient>
+@{
+    ViewBag.Title = "Recipe Details";
+}
+@Html.ActionLink("Back", "Index", "Recipe", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+<br />
+<h2>Recipe Details for <strong style="color:tomato">@ViewBag.RecipeName</strong> which creates <strong style="color:tomato">@ViewBag.BaseQuantity</strong> portions.</h2>
+<br />
+<div class="card border-dark">
+    <div class="card-body text-center">
+        @using (Html.BeginForm("AddRecipeIngredient", "Recipe", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.Item2.RecipeID)
+            <div class="row align-items-end">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Item2.ProductID, htmlAttributes: new { @class = "control-label" })
+                        @Html.DropDownListFor(m => m.Item2.ProductID, new SelectList(ViewBag.Products, "ProductID", "ProductName"), "Select Product", new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Item2.Quantity, htmlAttributes: new { @class = "control-label" })
+                        @Html.EditorFor(m => m.Item2.Quantity, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Item2.UnitID, htmlAttributes: new { @class = "control-label" })
+                        @Html.DropDownListFor(m => m.Item2.UnitID, new SelectList(ViewBag.UnitTypes, "UnitID", "Unit"), "Select Unit", new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <input type="submit" value="Add Ingredient" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+            if (!string.IsNullOrEmpty(ViewBag.Msg as string))
+            {
+                <div class="row">
+                    <div class="col">
+                        <h2 class="text-danger">@ViewBag.Msg</h2>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+<br />
+<br />
+<div style="overflow-y:scroll; height:60vh;">
+    @if (Model.Item1.Any())
+    {
+        <table class="table table-light table-striped">
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.Item1.First().ProductName)</th>
+                <th>@Html.DisplayNameFor(m => m.Item1.First().Quantity)</th>
+                <th>@Html.DisplayNameFor(m => m.Item1.First().Unit)</th>
+                <th></th>
+            </tr>
+            @foreach (var item in Model.Item1)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.ProductName)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Unit)</td>
+                    <td>
+                        @Html.ActionLink("Remove Ingredient", "DeleteIngredient", "Recipe",
+                            new { recipeID = item.RecipeID, ingredientID = item.RecipeIngredientID },
+                            new { @class = "btn btn-danger" })
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+    else
+    {
+        <h2>There are no ingredients for this recipe!</h2>
+    }
+</div>

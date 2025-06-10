@@ -1,0 +1,38 @@
+﻿
+body {
+    font-family: 'Kanit', sans-serif !important;
+}
+
+.zoom {
+    transition: transform .2s;
+    margin: 0 auto;
+}
+
+    .zoom:hover {
+        transform: scale(1.1);
+    }
+
+.centered {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 900;
+    font-size: 2em;
+    color: white;
+}
+
+.cont {
+    position: relative;
+    text-align: center;
+    color: white;
+}
+
+a {
+    text-decoration: none !important;
+    color: white !important;
+}
+
+.btn-full-width {
+    width: 100%;
+}

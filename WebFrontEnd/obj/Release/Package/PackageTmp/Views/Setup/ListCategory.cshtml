@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Model.Category>
+
+@{
+    ViewBag.Title = "List Categories";
+}
+
+@Html.ActionLink("Back", "ProductSetup", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+<h2>List of Product Categories</h2>
+<br />
+<p>
+    <a href="@Url.Action("CreateCategory", "Setup")" class="btn btn-dark border-dark">
+        <i class="fa-solid fa-plus"></i>
+        <span>
+            Create Category
+        </span>
+    </a>
+</p>
+<div style="overflow-y:scroll; height:60vh;">
+    <table class="table table-light table-striped">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ProductCategoryID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ProductCategory)
+            </th>
+           @* <th></th>*@
+        </tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ProductCategoryID)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ProductCategory)
+                </td>
+                @*<td>
+                    @Html.ActionLink("Edit", "EditCategory", new { CategoryID = item.ProductCategoryID }, new { @class = "btn btn-warning" })
+                </td>*@
+            </tr>
+        }
+    </table>
+</div>

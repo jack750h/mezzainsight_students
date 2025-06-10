@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Model.Login>
+
+@{
+    ViewBag.Title = "Manage Accounts";
+}
+@Html.ActionLink("Back", "Index", "Setup", null, new { @class = "btn btn-danger", @style = "display:block;" })
+<br />
+<h2>Manage Accounts</h2>
+<br />
+<p>
+    <a href="@Url.Action("CreateAccount", "Login")" class="btn btn-dark border-dark">
+        <i class="fa-solid fa-plus"></i>
+        <span>
+            Create New Account
+        </span>
+    </a>
+</p>
+<table class="table table-light table-striped">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.UserID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Username)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FullName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AccessName)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Username)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AccessName)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "EditAccount", new { userId = item.UserID }, new { @class = "btn btn-warning" })
+            </td>
+        </tr>
+    }
+</table>

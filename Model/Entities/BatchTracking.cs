@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Model
+{
+    public class BatchTracking
+    {
+        public string BatchNumber { get; set; }
+
+        public int ProductID { get; set; }
+
+        public bool FinishedScanning { get; set; }
+
+        public bool FinishedPackaging { get; set; }
+
+        public string StartDateTime { get; set; }
+
+        public string EndDateTime { get; set; }
+    }
+}

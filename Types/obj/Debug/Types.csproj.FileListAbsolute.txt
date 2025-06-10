@@ -1,0 +1,6 @@
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Types\bin\Debug\Types.dll
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Types\bin\Debug\Types.pdb
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Types\obj\Debug\Types.csproj.AssemblyReference.cache
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Types\obj\Debug\Types.csproj.CoreCompileInputs.cache
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Types\obj\Debug\Types.dll
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal\Mezza-Insight\MezzaInsight\Types\obj\Debug\Types.pdb

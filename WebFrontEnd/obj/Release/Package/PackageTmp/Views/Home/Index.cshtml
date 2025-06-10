@@ -1,0 +1,52 @@
+﻿@{
+    ViewBag.Title = "Home";
+}
+
+<div class="card border-dark my-4">
+    <div class="card-body text-center">
+        <p class="card-text">Welcome back, <strong>@ViewBag.Username</strong>! <i class="fa-regular fa-face-laugh"></i></p>
+    </div>
+    <div class="card-footer border-dark text-muted text-center">
+        @if (ViewBag.LastLoggedIn == null)
+        {
+            <span>You have not previously logged in.</span>
+        }
+        else
+        {
+            <span>Your last login was: <strong><em>@ViewBag.LastLoggedIn.ToString("MMMM dd, yyyy hh:mm tt")</em></strong></span>
+        }
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <div class="col">
+        <div class="card border-dark text-center h-100">
+            <div class="card-body">
+                <i class="fa-solid fa-boxes-stacked fa-3x mb-3"></i>
+                @Html.ActionLink("Go", "ManageInventory", "Inventory", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                <h5 class="card-title">Manage Inventory</h5>
+                <p class="card-text">View and export inventory reports for precise stock management.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card border-dark text-center h-100">
+            <div class="card-body">
+                <i class="fa-solid fa-industry fa-3x mb-3"></i>
+                @Html.ActionLink("Go", "ManageProduction", "Production", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                <h5 class="card-title">Manage Production</h5>
+                <p class="card-text">View detailed production data and export reports for better insights and decision-making.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card border-dark text-center h-100">
+            <div class="card-body">
+                <i class="fa-solid fa-cogs fa-3x mb-3"></i>
+                @Html.ActionLink("Go", "Index", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                <h5 class="card-title">Setup</h5>
+                <p class="card-text">Configure system settings and manage various setup options.</p>
+            </div>
+        </div>
+    </div>
+</div>

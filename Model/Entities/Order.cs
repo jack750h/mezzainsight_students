@@ -1,0 +1,30 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Model
+{
+    public class OrderHeader
+    {
+        public int OrderID { get; set; }
+
+        public int ClientID { get; set; }
+
+        public string TrailerNumber { get; set; }
+
+        public string RecDateTime { get; set; }
+    }
+
+    public class OrderItem
+    {
+        public int OrderItemID { get; set; }
+
+        public int OrderID { get; set; }
+
+        public string PalletNumber { get; set; }
+
+        public string RecDateTime { get; set; }
+    }
+}

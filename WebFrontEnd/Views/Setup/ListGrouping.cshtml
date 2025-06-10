@@ -1,0 +1,43 @@
+﻿
+@{
+    ViewBag.Title = "List Grouping";
+}
+
+<h2>ListGrouping</h2>
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ProductSetup", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2>Select Date Production Report</h2>
+
+        @using (Html.BeginForm())
+        {
+            <div class="form-horizontal">
+                <br />
+                <div class="form-group">
+                    Product:
+                    <div class="col">
+                        @*@Html.DropDownList("groupID", new SelectList(ViewBag.Groups, "GroupID", "GroupName"), new { @class = "form-control mt-3 border-dark" })*@
+                        @Html.DropDownList("groupID", new SelectList(ViewBag.Groups, "GroupID", "GroupName"),
+                        new
+                             {
+                            @class = "form-control mt-3 border-dark",
+                            onchange = "document.getElementById('groupName').value = this.options[this.selectedIndex].text"
+                        })
+                        @Html.Hidden("groupName")
+                    </div>
+                </div>
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Go" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

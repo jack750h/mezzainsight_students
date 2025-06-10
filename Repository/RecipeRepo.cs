@@ -1,0 +1,156 @@
+﻿using DAL;
+using Model;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Types;
+
+namespace Repository
+{
+    public class RecipeRepo
+    {
+        private readonly DataAccess db;
+
+        public RecipeRepo()
+        {
+            db = new DataAccess();
+        }
+
+        #region Recipe
+        public List<Recipe> GetRecipes()
+        {
+            List<Recipe> info = new List<Recipe>();
+
+            DataTable dt = db.GetData("spGetRecipes");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateRecipeObj(row));
+            }
+
+            return info;
+        }
+
+        public Recipe GetRecipe(int recipeID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@RecipeID", SqlDbType.Int, 0, recipeID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetRecipe", parms);
+
+            return PopulateRecipeObj(dt.Rows[0]);
+        }
+
+        public bool CreateRecipe(Recipe info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, info.ProductID, ParameterDirection.Input),
+                new ParmStruct("@BaseQuantity", SqlDbType.Int, 0, info.BaseQuantity, ParameterDirection.Input)
+            };
+
+            return db.SendData("spCreateRecipe", parms) > 0;
+        }
+
+        private static Recipe PopulateRecipeObj(DataRow row)
+        {
+            return new Recipe
+            {
+                RecipeID = Convert.ToInt32(row["RecipeID"]),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductName = row["ProductName"].ToString(),
+                BaseQuantity = Convert.ToInt32(row["BaseQuantity"])
+            };
+        }
+        #endregion
+
+        #region RecipeIngredients
+        public List<RecipeIngredient> GetRecipeIngredients(int recipeID)
+        {
+            List<RecipeIngredient> info = new List<RecipeIngredient>();
+
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@RecipeID", SqlDbType.Int, 0, recipeID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetRecipeIngredients", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateRecipeIngredientObj(row));
+            }
+
+            return info;
+        }
+
+        public bool AddRecipeIngredient(RecipeIngredient info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@RecipeID", SqlDbType.Int, 0, info.RecipeID, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, info.ProductID, ParameterDirection.Input),
+                new ParmStruct("@Quantity", SqlDbType.Decimal, 0, info.Quantity, ParameterDirection.Input),
+                new ParmStruct("@UnitID", SqlDbType.Int, 0, info.UnitID, ParameterDirection.Input),
+            };
+
+            return db.SendData("spAddRecipeIngredient", parms) > 0;
+        }
+
+        public bool DeleteIngredient(int ingredientID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@IngredientID", SqlDbType.Int, 0, ingredientID, ParameterDirection.Input)
+            };
+
+            return db.SendData("spDeleteIngredient", parms) > 0;
+        }
+
+        private static RecipeIngredient PopulateRecipeIngredientObj(DataRow row)
+        {
+            return new RecipeIngredient
+            {
+                RecipeIngredientID = Convert.ToInt32(row["RecipeIngredientID"]),
+                RecipeID = Convert.ToInt32(row["RecipeID"]),
+                RecipeName = row["ProductName"].ToString(),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductName = row["ProductName"].ToString(),
+                Quantity = Convert.ToDecimal(row["Quantity"]),
+                UnitID = Convert.ToInt32(row["UnitID"]),
+                Unit = row["Unit"].ToString()
+            };
+        }
+        #endregion
+
+        #region Lookup
+        public List<UnitType> GetUnitTypes()
+        {
+            List<UnitType> info = new List<UnitType>();
+
+            DataTable dt = db.GetData("spGetUnitTypes");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateUnitTypeObj(row));
+            }
+
+            return info;
+        }
+
+        private static UnitType PopulateUnitTypeObj(DataRow row)
+        {
+            return new UnitType
+            {
+                UnitID = Convert.ToInt32(row["UnitID"]),
+                Unit = row["Unit"].ToString()
+            };
+        }
+        #endregion
+    }
+}

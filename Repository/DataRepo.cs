@@ -1,0 +1,333 @@
+﻿using DAL;
+using Model;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+using Types;
+
+namespace Repository
+{
+    public class DataRepo
+    {
+        private readonly DataAccess db;
+
+        public DataRepo()
+        {
+            db = new DataAccess();
+        }
+
+        #region Gets
+        public List<Recipe> GetRecipes()
+        {
+            List<Recipe> info = new List<Recipe>();
+
+            DataTable dt = db.GetData("spGetAPIRecipes");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateRecipeObj(row));
+            }
+
+            return info;
+        }
+
+        public List<Client> GetClients()
+        {
+            List<Client> info = new List<Client>();
+
+            DataTable dt = db.GetData("spGetAPIClients");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateClientObj(row));
+            }
+
+            return info;
+        }
+
+        public List<RecipeIngredient> GetRecipeIngredients()
+        {
+            List<RecipeIngredient> info = new List<RecipeIngredient>();
+
+            DataTable dt = db.GetData("spGetAPIRecipeIngredients");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateRecipeIngredientObj(row));
+            }
+
+            return info;
+        }
+
+        public List<Pallet> GetPallets()
+        {
+            List<Pallet> info = new List<Pallet>();
+
+            DataTable dt = db.GetData("spGetAPIPallets");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulatePalletObj(row));
+            }
+
+            return info;
+        }
+
+        public List<PalletLocation> GetPalletLocations()
+        {
+            List<PalletLocation> info = new List<PalletLocation>();
+
+            DataTable dt = db.GetData("spGetAPIPalletLocations");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulatePalletLocationObj(row));
+            }
+
+            return info;
+        }
+        #endregion
+
+        #region Posts
+        public int InitializeUpload(int recordCount, string deviceId)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@RecordCount", SqlDbType.Int, 0, recordCount, ParameterDirection.Input),
+                new ParmStruct("@DeviceID", SqlDbType.VarChar, 0, deviceId, ParameterDirection.Input),
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, 0, ParameterDirection.Output)
+            };
+
+            db.SendData("spInitializeUpload", parms);
+
+            return (int)parms.Where(x => x.Name == "@UploadID").FirstOrDefault().Value;
+        }
+
+        public InsertResult InsertConsumption(Consumption info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@BatchNumber", SqlDbType.VarChar, 50, info.BatchNumber, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, info.ProductID, ParameterDirection.Input),
+                new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
+                new ParmStruct("@UnitQuantity", SqlDbType.Decimal, 0, info.UnitQuantity, ParameterDirection.Input),
+                new ParmStruct("@Unit", SqlDbType.Int, 0, info.Unit, ParameterDirection.Input),
+                new ParmStruct("@DateTime", SqlDbType.VarChar, 0, info.DateTime, ParameterDirection.Input)
+            };
+
+            try
+            {
+                int rowsAffected = db.SendData("spInsertAPIConsumption", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
+        }
+
+        public InsertResult InsertPalletLocation(PalletLocation info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@PalletLocationID", SqlDbType.Int, 0, info.PalletLocationID, ParameterDirection.Input),
+                new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
+                new ParmStruct("@LocationID", SqlDbType.Int, 0, info.LocationID, ParameterDirection.Input),
+                new ParmStruct("@ScanDateTime", SqlDbType.VarChar, 200, info.ScanDateTime, ParameterDirection.Input),
+                new ParmStruct("@DeleteFlag", SqlDbType.Bit, 0, info.DeleteFlag, ParameterDirection.Input),
+                new ParmStruct("@DeleteReason", SqlDbType.VarChar, 200, info.DeleteReason, ParameterDirection.Input)
+            };
+
+            try
+            {
+                int rowsAffected = db.SendData("spInsertAPIPalletLocation", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
+        }
+
+        public InsertResult InsertBatchTracking(BatchTracking info, DateTime start)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@BatchNumber", SqlDbType.VarChar, 50, info.BatchNumber, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, info.ProductID, ParameterDirection.Input),
+                new ParmStruct("@FinishedScanning", SqlDbType.Bit, 0, info.FinishedScanning, ParameterDirection.Input),
+                new ParmStruct("@FinishedProduction", SqlDbType.Bit, 0, info.FinishedPackaging, ParameterDirection.Input),
+                new ParmStruct("@StartDateTime", SqlDbType.DateTime, 0, start, ParameterDirection.Input)
+            };
+
+            try
+            {
+                int rowsAffected = db.SendData("spUpsertBatchTracking", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
+        }
+
+        public InsertResult InsertOrderHeader(OrderHeader info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@OrderID", SqlDbType.Int, 0, info.OrderID, ParameterDirection.Input),
+                new ParmStruct("@ClientID", SqlDbType.Int, 0, info.ClientID, ParameterDirection.Input),
+                new ParmStruct("@TrailerNumber", SqlDbType.VarChar, 50, info.TrailerNumber, ParameterDirection.Input),
+                new ParmStruct("@RecDateTime", SqlDbType.VarChar, 100, info.RecDateTime, ParameterDirection.Input)
+            };
+
+            try
+            {
+                int rowsAffected = db.SendData("spInsertAPIOrderHeader", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
+        }
+
+        public InsertResult InsertOrderItem(OrderItem info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@OrderItemID", SqlDbType.Int, 0, info.OrderItemID, ParameterDirection.Input),
+                new ParmStruct("@OrderID", SqlDbType.Int, 0, info.OrderID, ParameterDirection.Input),
+                new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
+                new ParmStruct("@RecDateTime", SqlDbType.VarChar, 100, info.RecDateTime, ParameterDirection.Input)
+            };
+
+            try
+            {
+                int rowsAffected = db.SendData("spInsertAPIOrderItem", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
+        }
+
+        public bool ValidateUpload(int uploadID, int uploadedCount)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
+            };
+
+            int expectedUpload = Convert.ToInt32(db.GetValue("spValidateUpload", parms));
+
+            return (expectedUpload == uploadedCount);
+        }
+
+        public void MarkUploadComplete(int uploadID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
+            };
+
+            db.SendData("spMarkUploadComplete", parms);
+        }
+
+        public void MarkUploadIncomplete(int uploadID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
+            };
+
+            db.SendData("spMarkUploadIncomplete", parms);
+        }
+        #endregion
+
+        #region Populates
+        private static Pallet PopulatePalletObj(DataRow row)
+        {
+            return new Pallet
+            {
+                PalletNumber = row["PalletNumber"].ToString(),
+                LotNumber = row["LotNumber"].ToString(),
+                SupplierID = Convert.ToInt32(row["SupplierID"]),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                CaseQuantity = Convert.ToInt32(row["CaseQuantity"]),
+                UnitsPerCase = Convert.ToInt32(row["UnitsPerCase"]),
+                UnitQuantity = Convert.ToInt32(row["UnitQuantity"]),
+                GrossWeight = Convert.ToDecimal(row["GrossWeight"]),
+                TareWeight = Convert.ToDecimal(row["TareWeight"]),
+                Unit = row["Unit"].ToString(),
+                NetWeight = Convert.ToDecimal(row["NetWeight"]),
+                PalletStatus = Convert.ToInt32(row["PalletStatus"]),
+                RecordDateTime = Convert.ToDateTime(row["RecordDateTime"]),
+                InsertDateTime = Convert.ToDateTime(row["InsertDateTime"]),
+                DeviceID = Convert.ToInt32(row["DeviceID"])
+            };
+        }
+
+        private static Client PopulateClientObj(DataRow row)
+        {
+            return new Client
+            {
+                ClientID = Convert.ToInt32(row["ClientID"]),
+                ClientName = row["ClientName"].ToString()
+            };
+        }
+
+        private static PalletLocation PopulatePalletLocationObj(DataRow row)
+        {
+            return new PalletLocation
+            {
+                PalletNumber = row["PalletNumber"].ToString(),
+                LocationID = Convert.ToInt32(row["LocationID"]),
+                ScanDateTime = row["ScanDateTime"].ToString()
+            };
+        }
+
+        private static Recipe PopulateRecipeObj(DataRow row)
+        {
+            return new Recipe
+            {
+                RecipeID = Convert.ToInt32(row["RecipeID"]),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductName = row["ProductName"].ToString(),
+                BaseQuantity = Convert.ToInt32(row["BaseQuantity"])
+            };
+        }
+
+        private static RecipeIngredient PopulateRecipeIngredientObj(DataRow row)
+        {
+            return new RecipeIngredient
+            {
+                RecipeIngredientID = Convert.ToInt32(row["RecipeIngredientID"]),
+                RecipeID = Convert.ToInt32(row["RecipeID"]),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductName = row["ProductName"].ToString(),
+                Quantity = Convert.ToDecimal(row["Quantity"]),
+                UnitID = Convert.ToInt32(row["UnitID"])
+            };
+        }
+        #endregion
+    }
+}
