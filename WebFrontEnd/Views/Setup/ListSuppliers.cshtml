@@ -1,69 +1,336 @@
-﻿@model IEnumerable<Model.Supplier>
+﻿@model WebFrontEnd.Models.SupplierFilterViewModel
+
 
 @{
     ViewBag.Title = "List Suppliers";
 }
 
-@Html.ActionLink("Back", "Index", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
-@Html.ActionLink("Load To Scales", "SupplierLoadToScales", "Setup", null, new { @class = "btn btn-warning mb-3", @style = "display:block;" })
-<h2>List of Suppliers</h2>
-<br />
-<p>
-    <a href="@Url.Action("CreateSupplier", "Setup")" class="btn btn-dark border-dark">
-        <i class="fa-solid fa-plus"></i>
-        <span>
-            Create Supplier
-        </span>
-    </a>
-</p>
-<div style="overflow-y:scroll; height:60vh;">
-    <table class="table table-light table-striped">
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.SupplierID)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.SupplierName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.SupplierAddress)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.SupplierPhone)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.SupplierEmail)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Enabled)
-            </th>
-            <th></th>
-        </tr>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.SupplierID)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.SupplierName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.SupplierAddress)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.SupplierPhone)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.SupplierEmail)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Enabled)
-                </td>
-                <td>
-                    @Html.ActionLink("Edit", "EditSupplier", new { supplierID = item.SupplierID }, new { @class = "btn btn-warning" })
-                </td>
-            </tr>
-        }
-    </table>
+@Html.Partial("_StatusMessage")
+
+<div class="container-fluid mt-2">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between">
+                <div class="position-relative">
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                        <i class="fas fa-arrow-left me-2"></i> Go Back
+                    </a>
+                </div>
+
+                <div class="position-relative">
+                    <a href="@Url.Action("LoadProductsToScales", "Setup")"
+                       class="btn btn-sitecolor"
+                       style="display:inline-flex; align-items:center;">
+                        <i class="fas fa-rotate-right me-2"></i> Reload Suppliers to Scales
+                    </a>
+                </div>
+            </div>
+
+
+            <h1 class="mt-4 text-center">Manage Suppliers</h1>
+
+            <div class="d-flex justify-content-start gap-2 my-4">
+                @if ((int)Session["Access"] != 3)
+                {
+                    <div class="position-relative">
+                        <a href="@Url.Action("AddProduct", "Setup")" class="btn btn-sitecolor">
+                            <i class="fas fa-plus"></i> New
+                        </a>
+                    </div>
+                }
+                <div class="position-relative">
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="btn btn-secondary">
+                        <i class="fas fa-filter"></i> Filter
+                    </a>
+                </div>
+            </div>
+
+            <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="filterModalLabel">
+                                <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Products</b>
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form action="" method="get" id="searchForm">
+                                <div class="row" style="margin: 0 auto;">
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.IDQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Supplier ID", @id = "idQuery" } })
+                                    </div>
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.NameQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Supplier Name", @id = "nameQuery" } })
+                                    </div>
+                                </div>
+                                <div class="row" style="margin: 0 auto;">
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.AddressQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Supplier Address", @id = "addressQuery" } })
+                                    </div>
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.PhoneQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Supplier Phone", @id = "phoneQuery" } })
+                                    </div>
+                                </div>
+                                <div class="row" style="margin: 0 auto;">
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.EmailQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Supplier Email", @id = "emailQuery" } })
+                                    </div>
+                                    <div class="col">
+                                        <input type="checkbox" id="showOnlyEnabledChk" name="showOnlyEnabled" value="true" /> Show Only Enabled
+                                    </div>
+                                </div>
+
+                                @*<div style="padding: 1em;">
+                                    <input type="checkbox" id="showOnlyEnabledChk" name="showOnlyEnabled" value="true" /> Show Only Enabled?
+                                </div>*@
+
+                                <div class="row">
+                                    <div class="d-flex justify-content-center" style="margin: 0 auto;">
+                                        <button type="submit" class="btn btn-sitecolor" style="margin: 8px;">
+                                            <i class="fas fa-search me-2"></i>Search
+                                        </button>
+                                        <button id="clearFiltersBtn" type="button" class="btn btn-secondary" style="margin: 8px;">
+                                            <i class="fas fa-broom me-2"></i>Clear Filters
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @{
+                var msg = ViewBag.ErrorMsg as string;
+            }
+
+            @if (!string.IsNullOrEmpty(msg))
+            {
+                <div id="errorSearchAlert" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @msg
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <div class="card border table-responsive">
+                <table class="table table-striped text-center">
+                    <thead class="bg-black text-white">
+                        <tr class="align-middle">
+                            <th>
+                                @Html.DisplayNameFor(model => model.DisplaySupplier.SupplierID)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.DisplaySupplier.SupplierName)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.DisplaySupplier.SupplierAddress)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.DisplaySupplier.SupplierPhone)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.DisplaySupplier.SupplierEmail)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.DisplaySupplier.Enabled)
+                            </th>
+                            <th>
+                            </th>
+                        </tr>
+                    </thead>
+
+                    @if (TempData["Error"] == null)
+                    {
+                        if (Model.Suppliers.Count > 0)
+                        {
+                            <tbody>
+                                @foreach (var item in Model.Suppliers)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.SupplierName)
+                                        </td>
+                                        <td>
+                                            @(item.SupplierName.IsEmpty() ? "-" : 
+                                        @Html.DisplayFor(modelItem => item.SupplierName))
+                                        </td>
+                                        <td>
+                                            @(item.SupplierAddress.IsEmpty() ? "-" : 
+                                        @Html.DisplayFor(modelItem => item.SupplierAddress))
+                                        </td>
+                                        <td>
+                                            @(item.SupplierPhone.IsEmpty() ? "-" : 
+                                        @Html.DisplayFor(modelItem => item.SupplierPhone))
+                                        </td>
+                                        <td>
+                                            @(item.SupplierEmail.IsEmpty() ? "-" : 
+                                        @Html.DisplayFor(modelItem => item.SupplierEmail))
+                                        </td>
+                                        <td class="text-center">
+                                            @if (item.Enabled)
+                                            {
+                                                <i class="fas fa-check fa-lg text-success" title="Yes"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="fas fa-times fa-lg text-danger" title="No"></i>
+                                            }
+                                        </td>
+                                        <td style="position: sticky; right: 0;">
+                                            <div class="d-flex flex-row gap-1">
+                                                @if ((int)Session["Access"] != 3)
+                                                {
+                                                    <a href="@Url.Action("EditProduct", new { prodID = item.SupplierID })"
+                                                       class="btn btn-sm btn-warning"
+                                                       title="Edit"
+                                                       data-toggle="tooltip">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        }
+                    }
+                </table>
+
+                @if (TempData["Error"] == null && (Model == null || !Model.Suppliers.Any()))
+                {
+                    if (ViewBag.SearchDone == true)
+                    {
+                        <div class="alert alert-primary" style="margin-top: 20px;">
+                            <p style="margin: 0 auto; text-align: center;">No suppliers found with the specified criteria.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-primary" style="margin-top: 20px;">
+                            <p style="margin: 0 auto; text-align: center;">No suppliers found in the database.</p>
+                        </div>
+                    }
+                }
+            </div>
+
+            @{
+                int page = ViewBag.Page ?? 1;
+                int pageSize = ViewBag.PageSize ?? 10;
+                int totalItems = ViewBag.TotalItems ?? 0;
+                int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+
+                int visiblePages = 5; // Number of page numbers to show
+                int startPage = Math.Max(1, page - visiblePages / 2);
+                int endPage = Math.Min(totalPages, startPage + visiblePages - 1);
+                if (endPage - startPage < visiblePages - 1)
+                {
+                    startPage = Math.Max(1, endPage - visiblePages + 1);
+                }
+                string nameQuery = Request.QueryString["nameQuery"];
+                string addressQuery = Request.QueryString["addressQuery"];
+                string phoneQuery = Request.QueryString["phoneQuery"];
+                string emailQuery = Request.QueryString["emailQuery"];
+
+                string showOnlyEnabledQuery = Request.QueryString["showOnlyEnabled"];
+            }
+
+            @if (totalPages > 1)
+            {
+                <nav aria-label="Product pagination" style="margin-top: 30px;">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item @(page == 1 ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("ListSuppliers", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = 1, pageSize = pageSize })" aria-label="First">
+                                <span class="fas fa-angle-double-left"></span>
+                            </a>
+                        </li>
+                        <li class="page-item @(page == 1 ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("ListSuppliers", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = page - 1, pageSize = pageSize })" aria-label="Previous">
+                                <span class="fas fa-angle-left"></span>
+                            </a>
+                        </li>
+                        @if (startPage > 1)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("ListSuppliers", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = 1, pageSize = pageSize })">1</a>
+                            </li>
+                            if (startPage > 2)
+                            {
+                                <li class="page-item disabled"><span class="page-link">...</span></li>
+                            }
+                        }
+                        @for (int i = startPage; i <= endPage; i++)
+                        {
+                            <li class="page-item @(i == page ? "active" : "")">
+                                <a class="page-link" href="@Url.Action("ListSuppliers", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = i, pageSize = pageSize })">@i</a>
+                            </li>
+                        }
+                        @if (endPage < totalPages)
+                        {
+                            if (endPage < totalPages - 1)
+                            {
+                                <li class="page-item disabled"><span class="page-link">...</span></li>
+                            }
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("ListSuppliers", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = totalPages, pageSize = pageSize })">@totalPages</a>
+                            </li>
+                        }
+                        <li class="page-item @(page == totalPages ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("ListSuppliers", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = page + 1, pageSize = pageSize })" aria-label="Next">
+                                <span class="fas fa-angle-right"></span>
+                            </a>
+                        </li>
+                        <li class="page-item @(page == totalPages ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("ListSuppliers", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = totalPages, pageSize = pageSize })" aria-label="Last">
+                                <span class="fas fa-angle-double-right"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            }
+        </div>
+    </div>
 </div>
+
+<script>
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip()
+    });
+
+    var errorSearchAlert = document.getElementById('errorSearchAlert');
+    if (errorSearchAlert) {
+        setTimeout(function () {
+            var bootstrapSearchAlert = new bootstrap.Alert(errorSearchAlert);
+            bootstrapSearchAlert.close();
+        }, 7000);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+
+    var searchForm = document.querySelector("#searchForm");
+
+    var enabledChk = document.querySelector("#showOnlyEnabledChk");
+    enabledChk.checked = params.get("showOnlyEnabled");
+
+    var clearFiltersBtn = document.querySelector("#clearFiltersBtn");
+
+    function clearFilters() {
+        var searchTextInputs = document.querySelectorAll(".search-text");
+
+        for (input of searchTextInputs) {
+            input.value = "";
+        }
+
+        enabledChk.checked = false;
+
+        searchForm.submit();
+    }
+
+    clearFiltersBtn.addEventListener("click", clearFilters)
+
+    var id = document.querySelector(`#idQuery`);
+
+    if (id.value == 0) {
+        id.value = "";
+    }
+</script>

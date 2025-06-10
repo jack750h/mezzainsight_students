@@ -8,6 +8,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Services.Description;
+using WebFrontEnd.Models;
 
 namespace WebFrontEnd.Controllers
 {
@@ -27,35 +28,104 @@ namespace WebFrontEnd.Controllers
 
         #region Suppliers
 
-        public ActionResult ListSuppliers()
+        public ActionResult ListSuppliers(int idQuery = 0, string nameQuery = "",
+            string addressQuery = "", string phoneQuery = "", string emailQuery = "",
+            bool showOnlyEnabled = false, int page = 1, int pageSize = 10)
         {
-            if (Session["Username"] == null)
+            try
+            {
+                if (Session["Username"] != null)
+                {
+                    List<Supplier> filteredSuppliers = new List<Supplier>();
+                    filteredSuppliers = service.GetSuppliers();
+
+                    bool searchDone = idQuery > 0 || 
+                        !string.IsNullOrEmpty(nameQuery) || 
+                        !string.IsNullOrEmpty(addressQuery) || 
+                        !string.IsNullOrEmpty(phoneQuery) || 
+                        !string.IsNullOrEmpty(emailQuery) 
+                        || showOnlyEnabled;
+
+                    ViewBag.SearchDone = searchDone;
+
+                    if (idQuery > 0)
+                    {
+                        filteredSuppliers = filteredSuppliers.Where(s => 
+                        s.SupplierID == idQuery).ToList();
+                    }
+                    else
+                    {
+
+                        if (!string.IsNullOrEmpty(nameQuery))
+                        {
+                            filteredSuppliers = filteredSuppliers.Where(s => 
+                            s.SupplierName.ToLower().Contains(nameQuery.ToLower())).ToList();
+                        }
+
+                        if (!string.IsNullOrEmpty(addressQuery))
+                        {
+                            filteredSuppliers = filteredSuppliers.Where(s =>
+                            s.SupplierAddress.ToLower().Contains(addressQuery.ToLower())).ToList();
+                        }
+
+                        if (!string.IsNullOrEmpty(phoneQuery))
+                        {
+                            filteredSuppliers = filteredSuppliers.Where(s =>
+                            s.SupplierPhone.ToLower().Contains(phoneQuery.ToLower())).ToList();
+                        }
+
+                        if (!string.IsNullOrEmpty(emailQuery))
+                        {
+                            filteredSuppliers = filteredSuppliers.Where(s =>
+                            s.SupplierEmail.ToLower().Contains(emailQuery.ToLower())).ToList();
+                        }
+
+                        if (showOnlyEnabled)
+                        {
+                            filteredSuppliers = filteredSuppliers.Where(s => 
+                            s.Enabled).ToList();
+                        }
+                    }
+                    // Pagination
+                    int totalItems = filteredSuppliers.Count();
+                    filteredSuppliers = filteredSuppliers.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+                    ViewBag.Page = page;
+                    ViewBag.PageSize = pageSize;
+                    ViewBag.TotalItems = totalItems;
+
+                    return View(new SupplierFilterViewModel
+                    {
+                        Suppliers = filteredSuppliers
+                    });
+                }
+
                 return RedirectToAction("NoPermission", "Login");
-
-
-            return View(service.GetSuppliers());
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem retrieving the suppliers, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+                return View();
+            }
         }
 
         public ActionResult CreateSupplier()
         {
             if (Session["Username"] == null )
-            {
                 return RedirectToAction("NoPermission", "Login");
-            }
-            else
-            {
-                return View(new Supplier());
-            }
+            
+            return View(new Supplier());
         }
 
         [HttpPost]
         public ActionResult CreateSupplier(Supplier info)
         {
-            if (Session["Username"] == null )
+            try 
             {
-                return RedirectToAction("NoPermission", "Login");
-            }
-            else
+                if (Session["Username"] != null)
             {
                 ViewBag.Supplier = lookups.GetSuppliers();
 
@@ -78,11 +148,23 @@ namespace WebFrontEnd.Controllers
                 }
                 if (!service.CreateSupplier(info))
                 {
-                    ViewBag.Msg = "There was a problem saving that Supplier, please try again or contact your system administrators.";
+                    ViewBag.Msg = "There was a problem creating the supplier, " +
+                        "please try again or contact your system administrators.";
                     return View(info);
                 }
 
                 return RedirectToAction("ListSuppliers");
+            }
+                
+                return RedirectToAction("NoPermission", "Login");
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem creating the supplier, " +
+                    "please try again or contact your system administrators.";
+                Console.Write(ex.ToString());
+
+                return View(info);
             }
         }
 
