@@ -1,9 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<parameters>
-  <parameter name="ConnStr-Web.config Connection String" description="ConnStr Connection String used in web.config by the application to access the database." defaultValue="Data Source=advatek.database.windows.net;Initial Catalog=MezzaDB;Integrated Security=False;User ID=advatek;Password=MasterKey!2020" tags="SqlConnectionString">
-    <parameterEntry kind="XmlFile" scope="C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal\\Mezza-Insight\\MezzaInsight\\WebFrontEnd\\obj\\Release\\Package\\PackageTmp\\Web\.config$" match="/configuration/connectionStrings/add[@name='ConnStr']/@connectionString" />
-  </parameter>
-  <parameter name="KSConnStr-Web.config Connection String" description="KSConnStr Connection String used in web.config by the application to access the database." defaultValue="Data Source=advatek.database.windows.net;Initial Catalog=AdvatekMaster;Integrated Security=False;User ID=advatek;Password=MasterKey!2020" tags="SqlConnectionString">
-    <parameterEntry kind="XmlFile" scope="C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal\\Mezza-Insight\\MezzaInsight\\WebFrontEnd\\obj\\Release\\Package\\PackageTmp\\Web\.config$" match="/configuration/connectionStrings/add[@name='KSConnStr']/@connectionString" />
-  </parameter>
-</parameters>
