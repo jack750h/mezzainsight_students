@@ -1,0 +1,56 @@
+﻿@{
+    var error = TempData["Error"] as string;
+    var success = TempData["Success"] as string;
+}
+
+@if (!string.IsNullOrEmpty(error))
+{
+    <script>
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'error',
+            title: '@error',
+            showConfirmButton: false,
+            timer: 8000,
+            timerProgressBar: true,
+            showCloseButton: true,
+            showClass: {
+                popup: 'animate__animated animate__fadeSlideScaleIn'
+            },
+            hideClass: {
+                popup: 'animate__animated animate__fadeSlideScaleOut'
+            },
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer);
+                toast.addEventListener('mouseleave', Swal.resumeTimer);
+            }
+        });
+    </script>
+}
+
+@if (!string.IsNullOrEmpty(success))
+{
+    <script>
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'success',
+            title: '@success',
+            showConfirmButton: false,
+            timer: 5000,
+            timerProgressBar: true,
+            showCloseButton: true,
+            showClass: {
+                popup: 'animate__animated animate__fadeSlideScaleIn'
+            },
+            hideClass: {
+                popup: 'animate__animated animate__fadeSlideScaleOut'
+            },
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer);
+                toast.addEventListener('mouseleave', Swal.resumeTimer);
+            }
+        });
+    </script>
+}
