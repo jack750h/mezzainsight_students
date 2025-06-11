@@ -1,0 +1,19 @@
+﻿@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Inventory's Products Report";
+}
+
+@Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+<h2 class="card-text text-center">Inventory's Products Report</h2>
+<br />
+<div class="text-center">
+    @if ((int)ViewBag.Count > 0)
+    {
+        @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+    }
+    else
+    {
+        <h2>There are no results!</h2>
+    }
+</div>

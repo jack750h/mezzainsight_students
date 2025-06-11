@@ -1,16 +1,20 @@
-﻿using Model;
+﻿using Microsoft.Reporting.WebForms;
+using Model;
 using Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
     public class InventoryController : Controller
     {
         private readonly InventoryService service = new InventoryService();
+        private readonly LookupsService lookups = new LookupsService();
+        private readonly ITimeZoneDateTimeProvider _timeProvider = new AtlanticDateTimeProvider();
 
         public ActionResult ManageInventory()
         {
@@ -113,6 +117,37 @@ namespace WebFrontEnd.Controllers
             }
 
             return RedirectToAction("ManageInventoryLocations");
+        }
+
+        public ActionResult InventoryProducts()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            List<Product> info = lookups.GetProducts();
+            ViewBag.Count = info.Count;
+            ViewBag.ReportViewer = GenerateInventoryProducts(info);
+
+            return View("InventoryProductsReport");
+        }
+
+        private ReportViewer GenerateInventoryProducts(List<Product> info)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\InventoryProductsReport.rdlc";
+            //reportViewer.LocalReport.DataSources.Add(new ReportDataSource("InventoryProductsInfo", info));
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName", "Inventory's Products");
+            reportViewer.LocalReport.SetParameters(genDateTime);
+            reportViewer.LocalReport.SetParameters(reportName);
+
+            return reportViewer;
         }
     }
 }

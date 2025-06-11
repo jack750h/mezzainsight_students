@@ -170,6 +170,7 @@
     <Content Include="Content\Images\advatek systems.jpg" />
     <Content Include="Content\Images\advatek systems.png" />
     <Content Include="Content\Images\advatek systemsw.png" />
+    <Content Include="Content\Images\logo.png" />
     <Content Include="Content\Site.css" />
     <Content Include="Global.asax" />
     <Content Include="ReportViewerWebForm.aspx" />
@@ -272,6 +273,7 @@
     <Content Include="Views\Setup\ListGroupingInfo.cshtml" />
     <Content Include="Views\Shared\_ValidationScriptsPartial.cshtml" />
     <Content Include="Views\Shared\_StatusMessage.cshtml" />
+    <Content Include="Views\Inventory\InventoryProductsReport.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -298,6 +300,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Reports\ProductionReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\InventoryProductsReport.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

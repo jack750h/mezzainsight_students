@@ -8,8 +8,13 @@ body {
     font-family: 'Arvo', sans-serif !important;
     height: 100%;
     margin: 0;
+    background-color: #F3F3EF;
     background-repeat: no-repeat;
     background-attachment: fixed;
+}
+
+footer {
+    text-align: center;
 }
 
 .custom-user-dropdown {
@@ -18,7 +23,7 @@ body {
 
     .custom-user-dropdown .dropdown-menu {
         position: absolute;
-        left: -2rem !important;
+        left: -1rem !important;
         right: auto !important;
     }
 
@@ -47,14 +52,22 @@ body {
     color: white;
 }
 
+.navbar {
+    background-color: #4E2447 !important;
+}
+
+.navbar-nav .nav-link {
+    color: white !important;
+}
+
 a {
     text-decoration: none !important;
     color: white;
     font-weight: bold;
 }
 
-.btn-full-width {
-    width: 100%;
+hr {
+    color: #919A3E;
 }
 
 footer p {
@@ -66,32 +79,39 @@ footer p {
     font-weight: bold;
 }
 
+.dropdown-menu .dropdown-item:hover {
+    background-color: #919A3E !important;
+}
+
+.dropdown-menu .dropdown-item:focus, .dropdown-menu .dropdown-item:active {
+    background-color: #A0A865 !important;
+}
+
 .card {
     box-shadow: 3px 3px 10px #1b213c;
 }
 
-.custom-checkbox-lg {
-    transform: scale(1.5);
-    margin-right: 8px;
+.card-title {
+    font-weight: bold;
 }
+
+.card-hover {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card-hover:hover {
+        background-color: #f1f1f1;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+        .card-hover:hover .card-body {
+            transform: translateY(-5px);
+        }
 
 .assisstive-text {
     color: #808080;
     font-size: 0.9em;
 }
-
-.btn-outline-dark-custom {
-    color: #000;
-    border: 1px solid #343a40;
-    background-color: #f8f9fa;
-    transition: background-color 0.2s ease-in-out;
-    box-shadow: 2px 2px 7px #1b213c;
-}
-
-    .btn-outline-dark-custom:hover {
-        background-color: #343a40;
-        color: #fff;
-    }
 
 h4 .card-title {
     color: #000;
@@ -102,18 +122,14 @@ h4 .card-title {
 }
 
 .btn-sitecolor {
-    background-color: #A0A865;
+    background-color: #919A3E;
     color: white;
 }
 
-    .btn-sitecolor:hover {
-        background-color: #8F974F;
+    .btn-sitecolor:hover, .btn-sitecolor:focus, .btn-sitecolor:active {
+        background-color: #A0A865;
         color: white;
     }
-
-.card-title {
-    font-weight: bold;
-}
 
 .hidden {
     display: none;

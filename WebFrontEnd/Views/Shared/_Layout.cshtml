@@ -16,27 +16,114 @@
 </head>
 
 <body>
-    @if (Session["Username"] != null)
+    @if (Session["Access"] != null && (int)Session["Access"] != 0)
     {
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav class="navbar navbar-expand-lg bg-body">
             <div class="container-fluid">
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            @Html.ActionLink("MezzaInsight", "Index", "Home", new { area = "" }, new { @class = "navbar-brand nav-link active" })
+                    <span class="card p-1" style="margin-right: 20px; background-color: white;">
+                        <a href="@Url.Action("Index", "Home")" alt="Mezza Insight">
+                            <img src="~/Content/Images/logo.png" width="200" />
+                        </a>
+                    </span>
+
+                    <ul class="navbar-nav mb-2 mb-lg-0 me-auto">
+                        <li class="nav-item dropdown" style="margin: auto 0;">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-box"></i> Suppliers
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="@Url.Action("ListSuppliers", "Setup", new { area = "" })"
+                                       class="dropdown-item">
+                                        <i class="bi bi-list"></i> View Suppliers
+                                    </a>
+                                </li>
+                                    <li>
+                                        <a href="@Url.Action("CreateSupplier", "Setup", new { area = "" })"
+                                           class="dropdown-item">
+                                            <i class="bi bi-plus-circle"></i> Create New Supplier
+                                        </a>
+                                    </li>
+                            </ul>
                         </li>
+
+                        <li class="nav-item dropdown" style="margin: auto 0;">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-people-group"></i> Clients
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="@Url.Action("ListClients", "Setup", new { area = "" })"
+                                       class="dropdown-item">
+                                        <i class="bi bi-list"></i> View Clients
+                                    </a>
+                                </li>
+                                    <li>
+                                        <a href="@Url.Action("CreateClient", "Setup", new { area = "" })"
+                                           class="dropdown-item">
+                                            <i class="bi bi-plus-circle"></i> Create New Client
+                                        </a>
+                                    </li>
+
+                            </ul>
+                        </li>
+
+                        @if ((int)Session["Access"] == 1)
+                        {
+                            <li class="nav-item dropdown" style="margin: auto 0;">
+                                <a class="nav-link dropdown-toggle" href="#" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-users-gear"></i> Accounts
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a href="@Url.Action("ManageAccounts", "Login", new { area = "" })"
+                                           class="dropdown-item">
+                                            <i class="bi bi-list"></i> View Accounts
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="@Url.Action("CreateAccount", "Login", new { area = "" })"
+                                           class="dropdown-item">
+                                            <i class="bi bi-plus-circle"></i> Create New Account
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
                     </ul>
                 </div>
+
                 <div class="collapse navbar-collapse justify-content-end">
-                    <a href="@Url.Action("Index", "Login")" class="btn btn-danger border-dark pull-right text-right justify-content-end" style="float:right;">
-                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                        <span>
-                            Logout
-                        </span>
-                    </a>
+                    <ul class="navbar-nav mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="https://www.ordermezza.com/"
+                               target="_blank" rel="noopener noreferrer"
+                               title="Visit Spring Brook Farms website">
+                                <i class="fas fa-up-right-from-square"></i> Visit Website
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown custom-user-dropdown" style="margin: auto 0;">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-user-circle"></i> Hi, @Session["Username"]!
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a href="@Url.Action("Index", "Login")"
+                                       class="dropdown-item">
+                                        <i class="fas fa-arrow-right-from-bracket"></i> Logout
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </nav>
@@ -46,9 +133,26 @@
         <br />
         @RenderBody()
         <hr />
-        <footer style="text-align:center;">
-            <p>&copy; @DateTime.Now.Year - Advatek Systems | Dieppe</p>
-            <a href="https://advateksupport.azurewebsites.net/" style="background-color: #a11a1a; border: none; color: white; padding: 10px 20px; text-align: center; text-decoration: none; display: inline-block; margin: 4px 2px; cursor: pointer; border-radius: 16px; position: fixed; bottom: 25px; right: 25px; " target="_blank"><i class="fa-regular fa-2x fa-comments-question-check" style="color: #ffffff;"></i><span style="font-size:2em;">&nbsp;Help</span></a>
+        <footer>
+            <div class="card">
+                <div class="card-body">
+                    <p style="color: var(--theme-color); margin: 0 auto;">
+                        <b>
+                            &copy; @DateTime.Now.Year -
+                            <a href="https://www.advateksystems.ca/" target="_blank" rel="noopener noreferrer">
+                                @if (Session["TextColor"] != null && (string)Session["TextColor"] == "#000000")
+                                {
+                                    <img src="~/Content/Images/advatek systemsw.png" width="100" />
+                                }
+                                else
+                                {
+                                    <img src="~/Content/Images/advatek systems.png" width="100" />
+                                }
+                            </a>
+                        </b>
+                    </p>
+                </div>
+            </div>
         </footer>
     </div>
 
