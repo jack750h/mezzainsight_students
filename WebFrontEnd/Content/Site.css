@@ -4,6 +4,14 @@ html{
     height: 100%;
 }
 
+.navbar {
+    background-color: #4E2447 !important;
+}
+
+.navbar-nav .nav-link {
+    color: white !important;
+}
+
 body {
     font-family: 'Arvo', sans-serif !important;
     height: 100%;
@@ -50,14 +58,6 @@ footer {
     position: relative;
     text-align: center;
     color: white;
-}
-
-.navbar {
-    background-color: #4E2447 !important;
-}
-
-.navbar-nav .nav-link {
-    color: white !important;
 }
 
 a {
