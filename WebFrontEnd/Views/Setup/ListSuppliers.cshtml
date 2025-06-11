@@ -1,11 +1,8 @@
 ﻿@model WebFrontEnd.Models.SupplierFilterViewModel
 
-
 @{
     ViewBag.Title = "List Suppliers";
 }
-
-@Html.Partial("_StatusMessage")
 
 <div class="container-fluid mt-2">
     <div class="card">
@@ -18,10 +15,10 @@
                 </div>
 
                 <div class="position-relative">
-                    <a href="@Url.Action("LoadProductsToScales", "Setup")"
+                    <a href="@Url.Action("SupplierLoadToScales", "Setup")"
                        class="btn btn-sitecolor"
                        style="display:inline-flex; align-items:center;">
-                        <i class="fas fa-rotate-right me-2"></i> Reload Suppliers to Scales
+                        <i class="fas fa-rotate-right me-2"></i> Load Suppliers to Scales
                     </a>
                 </div>
             </div>
@@ -33,7 +30,7 @@
                 @if ((int)Session["Access"] != 3)
                 {
                     <div class="position-relative">
-                        <a href="@Url.Action("AddProduct", "Setup")" class="btn btn-sitecolor">
+                        <a href="@Url.Action("CreateSupplier", "Setup")" class="btn btn-sitecolor">
                             <i class="fas fa-plus"></i> New
                         </a>
                     </div>
@@ -50,7 +47,7 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title" id="filterModalLabel">
-                                <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Products</b>
+                                <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Suppliers</b>
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
@@ -76,17 +73,13 @@
                                     <div class="col">
                                         @Html.EditorFor(model => model.EmailQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Supplier Email", @id = "emailQuery" } })
                                     </div>
-                                    <div class="col">
+                                    <div class="col mt-4">
                                         <input type="checkbox" id="showOnlyEnabledChk" name="showOnlyEnabled" value="true" /> Show Only Enabled
                                     </div>
                                 </div>
 
-                                @*<div style="padding: 1em;">
-                                    <input type="checkbox" id="showOnlyEnabledChk" name="showOnlyEnabled" value="true" /> Show Only Enabled?
-                                </div>*@
-
                                 <div class="row">
-                                    <div class="d-flex justify-content-center" style="margin: 0 auto;">
+                                    <div class="d-flex justify-content-center my-2" style="margin: 0 auto;">
                                         <button type="submit" class="btn btn-sitecolor" style="margin: 8px;">
                                             <i class="fas fa-search me-2"></i>Search
                                         </button>
@@ -140,7 +133,7 @@
                         </tr>
                     </thead>
 
-                    @if (TempData["Error"] == null)
+                    @if (Model != null)
                     {
                         if (Model.Suppliers.Count > 0)
                         {
@@ -149,23 +142,29 @@
                                 {
                                     <tr>
                                         <td>
-                                            @Html.DisplayFor(modelItem => item.SupplierName)
+                                            @Html.DisplayFor(modelItem => item.SupplierID)
                                         </td>
                                         <td>
-                                            @(item.SupplierName.IsEmpty() ? "-" : 
-                                        @Html.DisplayFor(modelItem => item.SupplierName))
+                                            @(item.SupplierName.IsEmpty() ? "-" :
+                                @Html.DisplayFor(modelItem => item.SupplierName))
                                         </td>
                                         <td>
-                                            @(item.SupplierAddress.IsEmpty() ? "-" : 
-                                        @Html.DisplayFor(modelItem => item.SupplierAddress))
+                                            @(item.SupplierAddress.IsEmpty() ? "-" :
+                                @Html.DisplayFor(modelItem => item.SupplierAddress))
                                         </td>
                                         <td>
-                                            @(item.SupplierPhone.IsEmpty() ? "-" : 
-                                        @Html.DisplayFor(modelItem => item.SupplierPhone))
+                                            @(item.SupplierPhone.IsEmpty() ? "-" :
+                                @Html.DisplayFor(modelItem => item.SupplierPhone))
                                         </td>
                                         <td>
-                                            @(item.SupplierEmail.IsEmpty() ? "-" : 
-                                        @Html.DisplayFor(modelItem => item.SupplierEmail))
+                                            @if (item.SupplierEmail.IsEmpty())
+                                            {
+                                                <p>-</p>
+                                            }
+                                            else
+                                            {
+                                                <a href="mailto:@item.SupplierEmail" class="sitecolor">@item.SupplierEmail</a>
+                                            }
                                         </td>
                                         <td class="text-center">
                                             @if (item.Enabled)
@@ -181,7 +180,7 @@
                                             <div class="d-flex flex-row gap-1">
                                                 @if ((int)Session["Access"] != 3)
                                                 {
-                                                    <a href="@Url.Action("EditProduct", new { prodID = item.SupplierID })"
+                                                    <a href="@Url.Action("EditSupplier", new { supplierID = item.SupplierID })"
                                                        class="btn btn-sm btn-warning"
                                                        title="Edit"
                                                        data-toggle="tooltip">
@@ -195,7 +194,7 @@
                             </tbody>
                         }
                     }
-                </table>
+                    </table>
 
                 @if (TempData["Error"] == null && (Model == null || !Model.Suppliers.Any()))
                 {
@@ -237,7 +236,7 @@
 
             @if (totalPages > 1)
             {
-                <nav aria-label="Product pagination" style="margin-top: 30px;">
+                <nav aria-label="Supplier pagination" style="margin-top: 30px;">
                     <ul class="pagination justify-content-center">
                         <li class="page-item @(page == 1 ? "disabled" : "")">
                             <a class="page-link" href="@Url.Action("ListSuppliers", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = 1, pageSize = pageSize })" aria-label="First">

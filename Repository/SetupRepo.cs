@@ -34,6 +34,12 @@ namespace Repository
             return info;
         }
 
+        public bool LoadSupplierToScales()
+        {
+
+            return db.SendData("adv_LoadSuppliersToAllDevice") > 0;
+        }
+
         public Supplier GetSupplier(int supplierID)
         {
             List<ParmStruct> parms = new List<ParmStruct>
@@ -46,7 +52,7 @@ namespace Repository
             return PopulateSupplierObj(dt.Rows[0]);
         }
 
-        public bool CreateSupplier(Supplier info)
+        public Supplier CreateSupplier(Supplier info)
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
@@ -56,10 +62,21 @@ namespace Repository
                 new ParmStruct("SupplierEmail", SqlDbType.VarChar, 50, info.SupplierEmail, ParameterDirection.Input)
             };
 
-            return db.SendData("spCreateSupplier", parms) > 0;
+            int affected = db.SendData("spCreateSupplier", parms);
+
+            if (affected < 0)
+            {
+                info.AddError(new ValidationError(
+                    "There was a problem creating the supplier, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home.",
+                    ErrorType.System));
+            }
+
+            return info;
         }
 
-        public bool EditSupplier(Supplier info)
+        public Supplier EditSupplier(Supplier info)
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
@@ -71,7 +88,18 @@ namespace Repository
                 new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input)
             };
 
-            return db.SendData("spEditSupplier", parms) > 0;
+            int affected = db.SendData("spEditSupplier", parms);
+
+            if (affected < 0)
+            {
+                info.AddError(new ValidationError(
+                    "There was a problem updating the supplier, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home.",
+                    ErrorType.System));
+            }
+
+            return info;
         }
 
         private static Supplier PopulateSupplierObj(DataRow row)

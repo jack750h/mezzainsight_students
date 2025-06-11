@@ -1,7 +1,26 @@
-﻿
-body {
-    font-family: 'Kanit', sans-serif !important;
+﻿@import url('https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap'); 
+
+html{
+    height: 100%;
 }
+
+body {
+    font-family: 'Arvo', sans-serif !important;
+    height: 100%;
+    margin: 0;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.custom-user-dropdown {
+    margin-left: 0;
+}
+
+    .custom-user-dropdown .dropdown-menu {
+        position: absolute;
+        left: -2rem !important;
+        right: auto !important;
+    }
 
 .zoom {
     transition: transform .2s;
@@ -30,11 +49,74 @@ body {
 
 a {
     text-decoration: none !important;
-    color: white !important;
+    color: white;
+    font-weight: bold;
 }
 
 .btn-full-width {
     width: 100%;
+}
+
+footer p {
+    color: #fff;
+}
+
+.control-label {
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.card {
+    box-shadow: 3px 3px 10px #1b213c;
+}
+
+.custom-checkbox-lg {
+    transform: scale(1.5);
+    margin-right: 8px;
+}
+
+.assisstive-text {
+    color: #808080;
+    font-size: 0.9em;
+}
+
+.btn-outline-dark-custom {
+    color: #000;
+    border: 1px solid #343a40;
+    background-color: #f8f9fa;
+    transition: background-color 0.2s ease-in-out;
+    box-shadow: 2px 2px 7px #1b213c;
+}
+
+    .btn-outline-dark-custom:hover {
+        background-color: #343a40;
+        color: #fff;
+    }
+
+h4 .card-title {
+    color: #000;
+}
+
+.sitecolor {
+    color: #4E2447;
+}
+
+.btn-sitecolor {
+    background-color: #A0A865;
+    color: white;
+}
+
+    .btn-sitecolor:hover {
+        background-color: #8F974F;
+        color: white;
+    }
+
+.card-title {
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
 }
 
 @keyframes fadeSlideScaleIn {

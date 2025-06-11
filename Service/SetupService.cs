@@ -2,6 +2,7 @@
 using Repository;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Linq;
 using System.Text;
@@ -25,19 +26,30 @@ namespace Service
             return repo.GetSuppliers();
         }
 
+        public bool LoadSupplierToScales()
+        {
+            return repo.LoadSupplierToScales();
+        }
+
         public Supplier GetSupplier(int supplierID)
         {
             return repo.GetSupplier(supplierID);
         }
 
-        public bool CreateSupplier(Supplier info)
+        public Supplier CreateSupplier(Supplier info)
         {
-            return repo.CreateSupplier(info);
+            if (ValidateSupplier(info))
+                return repo.CreateSupplier(info);
+
+            return info;
         }
 
-        public bool EditSupplier(Supplier info)
+        public Supplier EditSupplier(Supplier info)
         {
-            return repo.EditSupplier(info);
+            if (ValidateSupplier(info))
+                return repo.EditSupplier(info);
+
+            return info;
         }
         #endregion
 
@@ -130,6 +142,26 @@ namespace Service
         }
 
 
+        #endregion
+
+        #region Validations
+        public bool ValidateSupplier(Supplier supplier)
+        {
+            // Validate Entity
+            List<ValidationResult> results = new List<ValidationResult>();
+            Validator.TryValidateObject(supplier, new ValidationContext(supplier), results, true);
+
+            foreach (ValidationResult e in results)
+            {
+                if (string.IsNullOrEmpty(supplier.SupplierEmail) &&
+                    e.MemberNames.Contains(nameof(Supplier.SupplierEmail)))
+                    continue;
+
+                supplier.AddError(new ValidationError(e.ErrorMessage, ErrorType.Model));
+            }
+
+            return supplier.Errors.Count == 0;
+        }
         #endregion
     }
 }

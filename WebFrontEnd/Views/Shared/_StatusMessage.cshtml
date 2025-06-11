@@ -1,6 +1,11 @@
 ﻿@{
     var error = TempData["Error"] as string;
     var success = TempData["Success"] as string;
+
+    if (!string.IsNullOrEmpty(error))
+    {
+        success = null;
+    }
 }
 
 @if (!string.IsNullOrEmpty(error))
@@ -15,11 +20,12 @@
             timer: 8000,
             timerProgressBar: true,
             showCloseButton: true,
+            width: '500px',
             showClass: {
-                popup: 'animate__animated animate__fadeSlideScaleIn'
+                popup: 'animate__fadeSlideScaleIn'
             },
             hideClass: {
-                popup: 'animate__animated animate__fadeSlideScaleOut'
+                popup: 'animate__fadeSlideScaleOut'
             },
             didOpen: (toast) => {
                 toast.addEventListener('mouseenter', Swal.stopTimer);
@@ -42,10 +48,10 @@
             timerProgressBar: true,
             showCloseButton: true,
             showClass: {
-                popup: 'animate__animated animate__fadeSlideScaleIn'
+                popup: 'animate__fadeSlideScaleIn'
             },
             hideClass: {
-                popup: 'animate__animated animate__fadeSlideScaleOut'
+                popup: 'animate__fadeSlideScaleOut'
             },
             didOpen: (toast) => {
                 toast.addEventListener('mouseenter', Swal.stopTimer);

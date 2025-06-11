@@ -39,6 +39,11 @@ namespace WebFrontEnd.Controllers
                     List<Supplier> filteredSuppliers = new List<Supplier>();
                     filteredSuppliers = service.GetSuppliers();
 
+                    nameQuery = nameQuery?.TrimStart() ?? "";
+                    addressQuery = addressQuery?.TrimStart() ?? ""; 
+                    phoneQuery = phoneQuery?.Trim() ?? "";
+                    emailQuery = emailQuery?.Trim() ?? "";
+
                     bool searchDone = idQuery > 0 || 
                         !string.IsNullOrEmpty(nameQuery) || 
                         !string.IsNullOrEmpty(addressQuery) || 
@@ -112,6 +117,30 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+        public ActionResult SupplierLoadToScales()
+        {
+            try
+            {
+                if (Session["Username"] != null)
+                {
+                    service.LoadSupplierToScales();
+
+                    TempData["Success"] = "Suppliers loaded to scales successfully.";
+                    return RedirectToAction("ListSuppliers");
+                }
+                
+                return RedirectToAction("NoPermission", "Login");
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem loading the suppliers to scales, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+                return RedirectToAction("ListSuppliers");
+            }
+        }
+
         public ActionResult CreateSupplier()
         {
             if (Session["Username"] == null )
@@ -125,43 +154,26 @@ namespace WebFrontEnd.Controllers
         {
             try 
             {
-                if (Session["Username"] != null)
-            {
-                ViewBag.Supplier = lookups.GetSuppliers();
+                if (Session["Username"] == null)
+                    return RedirectToAction("NoPermission", "Login");
 
-                if (string.IsNullOrEmpty(info.SupplierName) || string.IsNullOrWhiteSpace(info.SupplierName) || info.SupplierName.Length > 50)
+                ModelHelpers.ReplaceNullStringsWithEmpty(info);
+
+                info = service.CreateSupplier(info);
+
+                if (info.Errors.Count == 0)
                 {
-                    ViewBag.Msg = "Supplier Name is required.";
-                    return View(info);
-                }
-                if (string.IsNullOrEmpty(info.SupplierAddress))
-                {
-                    info.SupplierAddress = "";
-                }
-                if (string.IsNullOrEmpty(info.SupplierPhone))
-                {
-                    info.SupplierPhone = "";
-                }
-                if (string.IsNullOrEmpty(info.SupplierEmail))
-                {
-                    info.SupplierEmail = "";
-                }
-                if (!service.CreateSupplier(info))
-                {
-                    ViewBag.Msg = "There was a problem creating the supplier, " +
-                        "please try again or contact your system administrators.";
-                    return View(info);
+                    TempData["Success"] = "Supplier created successfully.";
+                    return RedirectToAction("ListSuppliers");
                 }
 
-                return RedirectToAction("ListSuppliers");
-            }
-                
-                return RedirectToAction("NoPermission", "Login");
+                return View(info);
             }
             catch (Exception ex)
             {
                 TempData["Error"] = "There was a problem creating the supplier, " +
-                    "please try again or contact your system administrators.";
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
                 Console.Write(ex.ToString());
 
                 return View(info);
@@ -184,81 +196,31 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult EditSupplier(Supplier info)
         {
-            if (Session["Username"] == null)
+            try
             {
-                return RedirectToAction("NoPermission", "Login");
+                if (Session["Username"] == null)
+                    return RedirectToAction("NoPermission", "Login");
+
+                ModelHelpers.ReplaceNullStringsWithEmpty(info);
+
+                info = service.EditSupplier(info);
+
+                if (info.Errors.Count == 0)
+                {
+                    TempData["Success"] = "Supplier edited successfully.";
+                    return RedirectToAction("ListSuppliers");
+                }
+
+                return View(info);
             }
-            else
+            catch (Exception ex)
             {
-                ViewBag.Suppliers = lookups.GetSuppliers();
+                TempData["Error"] = "There was a problem editing the supplier, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
 
-                if (string.IsNullOrEmpty(info.SupplierName) || string.IsNullOrWhiteSpace(info.SupplierName) || info.SupplierName.Length > 50)
-                {
-                    ViewBag.Msg = "Supplier Name is required.";
-                    return View(info);
-                }
-                if (string.IsNullOrEmpty(info.SupplierAddress))
-                {
-                    info.SupplierAddress = "";
-                }
-                if (string.IsNullOrEmpty(info.SupplierPhone))
-                {
-                    info.SupplierPhone = "";
-                }
-                if (string.IsNullOrEmpty(info.SupplierEmail))
-                {
-                    info.SupplierEmail = "";
-                }
-                if (!service.EditSupplier(info))
-                {
-                    ViewBag.Msg = "There was a problem editing that Supplier, please try again or contact your system administrators.";
-                    return View(info);
-                }
-
-                return RedirectToAction("ListSuppliers");
-            }
-        }
-
-        public ActionResult GetSupplierDetails(int supplierID)
-        {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("NoPermission", "Login");
-            }
-            else
-            {
-                Supplier info = service.GetSupplier(supplierID);
-
-                return View();
-            }
-        }
-
-        [HttpPost]
-        public ActionResult GetSupplierDetails(Supplier info)
-        {
-            if (Session["UUsername"] == null )
-            {
-                return RedirectToAction("NoPermission", "Login");
-            }
-            else
-            {
-                if (string.IsNullOrEmpty(info.SupplierName) || string.IsNullOrWhiteSpace(info.SupplierName) || info.SupplierName.Length > 50)
-                {
-                    ViewBag.Msg = "Supplier Name is required!";
-                    return View(info);
-                }
-                if (info.Enabled != true)
-                {
-                    ViewBag.Msg = "Enabled is required!";
-                    return View(info);
-                }
-                if (!service.EditSupplier(info))
-                {
-                    ViewBag.Msg = "There was a problem!";
-                    return View(info);
-                }
-
-                return RedirectToAction("Index", "Setup");
+                return View(info);
             }
         }
         #endregion
