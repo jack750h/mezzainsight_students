@@ -336,6 +336,23 @@ namespace Repository
             return info;
         }
 
+        public Groups GetGroup(int groupID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@GroupID", SqlDbType.Int, 0, groupID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetGroup", parms);
+
+            if (dt.Rows.Count > 0)
+            {
+                return PopulateGroupObj(dt.Rows[0]);
+            }
+
+            return null;
+        }
+
         private static Groups PopulateGroupObj(DataRow row)
         {
             return new Groups
@@ -344,6 +361,16 @@ namespace Repository
                 GroupName = row["GroupName"].ToString()
 
             };
+        }
+
+        public bool CreateGroup(Groups group)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@GroupName", SqlDbType.VarChar, 50, group.GroupName, ParameterDirection.Input)
+            };
+
+            return db.SendData("spCreateGroup", parms) > 0;
         }
 
         public List<Grouping> GetGrouping(int groupID)
@@ -388,6 +415,29 @@ namespace Repository
                 ProdName= row["ProdName"].ToString(),
                 InGroup = Convert.ToInt32(row["InGroup"])
             };
+        }
+
+        public bool IsProductInGroup(int productID, int groupID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, productID, ParameterDirection.Input),
+                new ParmStruct("@GroupID", SqlDbType.Int, 0, groupID, ParameterDirection.Input)
+            };
+
+            return Convert.ToBoolean(db.GetValue("spIsProductInGroup", parms));
+        }
+
+        public bool AddRemoveFromGroup(int productID, int groupID, bool addRemove)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, productID, ParameterDirection.Input),
+                new ParmStruct("@GroupID", SqlDbType.Int, 0, groupID, ParameterDirection.Input),
+                new ParmStruct("@AddRemove", SqlDbType.Bit, 0, addRemove, ParameterDirection.Input)
+            };
+
+            return db.SendData("spAddRemoveFromGroup", parms) > 0;
         }
         #endregion
 

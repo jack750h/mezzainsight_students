@@ -11,6 +11,7 @@ namespace Model
     {
         public int GroupID { get; set; }
 
+        [Required]
         [Display(Name = "Group Name")]
         public string GroupName { get; set; }
     }

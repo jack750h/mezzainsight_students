@@ -119,6 +119,16 @@ namespace Service
             return repo.GetGroups();
         }
 
+        public Groups GetGroup(int groupID)
+        {
+            return repo.GetGroup(groupID);
+        }
+
+        public bool CreateGroup(Groups group)
+        {
+            return repo.CreateGroup(group);
+        }
+
         public List<Grouping> GetGrouping(int groupID)
         {
             return repo.GetGrouping(groupID);
@@ -126,9 +136,18 @@ namespace Service
 
         public bool EditGrouping(int groupID, int productID, int value)
         { 
-        return repo.EditGrouping(groupID, productID, value);    
+            return repo.EditGrouping(groupID, productID, value);    
         }
 
+        public bool IsProductInGroup(int productID, int groupID)
+        {
+            return repo.IsProductInGroup(productID, groupID);
+        }
+
+        public bool AddRemoveFromGroup(int productID, int groupID, bool addRemove)
+        {
+            return repo.AddRemoveFromGroup(productID, groupID, addRemove);
+        }
 
         #endregion
     }
