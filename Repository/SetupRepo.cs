@@ -143,7 +143,7 @@ namespace Repository
             return PopulateClientObj(dt.Rows[0]);
         }
 
-        public bool CreateClient(Client info)
+        public Client CreateClient(Client info)
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
@@ -153,10 +153,21 @@ namespace Repository
                 new ParmStruct("ClientEmail", SqlDbType.VarChar, 50, info.ClientEmail, ParameterDirection.Input),
             };
 
-            return db.SendData("spCreateClient", parms) > 0;
+            int affected = db.SendData("spCreateClient", parms);
+
+            if (affected < 0)
+            {
+                info.AddError(new ValidationError(
+                    "There was a problem creating the client, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home.",
+                    ErrorType.System));
+            }
+
+            return info;
         }
 
-        public bool EditClient(Client info)
+        public Client EditClient(Client info)
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
@@ -168,7 +179,18 @@ namespace Repository
                 new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input)
             };
 
-            return db.SendData("spEditClient", parms) > 0;
+            int affected = db.SendData("spEditClient", parms);
+
+            if (affected < 0)
+            {
+                info.AddError(new ValidationError(
+                    "There was a problem editing the client, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home.",
+                    ErrorType.System));
+            }
+
+            return info;
         }
 
         private static Client PopulateClientObj(DataRow row)
