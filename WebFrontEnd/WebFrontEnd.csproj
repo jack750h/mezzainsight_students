@@ -171,6 +171,7 @@
     <Content Include="Content\Images\advatek systems.png" />
     <Content Include="Content\Images\advatek systemsw.png" />
     <Content Include="Content\Images\logo.png" />
+    <Content Include="Content\Barcode.css" />
     <Content Include="Content\Site.css" />
     <Content Include="Global.asax" />
     <Content Include="ReportViewerWebForm.aspx" />

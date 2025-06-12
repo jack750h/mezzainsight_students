@@ -50,9 +50,12 @@ namespace Service
             return repo.DoesLocationIDExist(locationID);
         }
 
-        public bool UpdateLocation(InventoryLocation info)
+        public InventoryLocation UpdateLocation(InventoryLocation info)
         {
-            return repo.UpdateLocation(info);
+            if(ValidateUpdateInventoryLocation(info))
+                return repo.UpdateLocation(info);
+
+            return info;
         }
 
         #region Validations
@@ -62,9 +65,9 @@ namespace Service
             var context = new ValidationContext(i);
             Validator.TryValidateObject(i, context, results, true);
 
-            if (!string.IsNullOrWhiteSpace(i.LocationID.ToString()))
+            if (i.LocationID > 0)
             {
-                if (DoesLocationIDExist(i.LocationID.Value))
+                if (DoesLocationIDExist(i.LocationID))
                 {
                     results.Add(new ValidationResult("This Location ID is already taken. Please choose a different one.", new[] { nameof(i.LocationID) }));
                 }
@@ -72,6 +75,36 @@ namespace Service
 
             return results;
         }
+
+        public bool ValidateUpdateInventoryLocation(InventoryLocation i)
+        {
+            // Validate Entity
+            List<ValidationResult> results = new List<ValidationResult>();
+            Validator.TryValidateObject(i, new ValidationContext(i), results, true);
+
+            foreach (ValidationResult e in results)
+            {
+                i.AddError(new ValidationError(e.ErrorMessage, ErrorType.Model));
+            }
+
+            return i.Errors.Count == 0;
+        }
+
+        //public List<ValidationResult> ValidateUpdateInventoryLocation(InventoryLocation i)
+        //{
+        //    List<ValidationResult> results = new List<ValidationResult>();
+        //    Validator.TryValidateObject(i, new ValidationContext(i), results, true);
+
+        //    if (i.LocationID > 0 && i.LocationID != i.StoredLocationID)
+        //    {
+        //        if (DoesLocationIDExist(i.LocationID))
+        //        {
+        //            results.Add(new ValidationResult("This Location ID is already taken. Please choose a different one.", new[] { nameof(i.LocationID) }));
+        //        }
+        //    }
+
+        //    return results;
+        //}
         #endregion
     }
 }

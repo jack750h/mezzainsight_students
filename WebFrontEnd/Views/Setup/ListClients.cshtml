@@ -41,7 +41,7 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                            <form method="get" id="searchForm" action="/Setup/ListClients">
+                            <form method="get" id="searchForm" action="">
                                 <div class="row" style="margin: 0 auto;">
                                     <div class="col">
                                         @Html.EditorFor(model => model.IDQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Client ID", @id = "idQuery" } })
@@ -167,15 +167,12 @@
                                         </td>
                                         <td style="position: sticky; right: 0;">
                                             <div class="d-flex flex-row gap-1">
-                                                @if ((int)Session["Access"] != 3)
-                                                {
                                                     <a href="@Url.Action("EditClient", new { ClientID = item.ClientID })"
                                                        class="btn btn-sm btn-warning"
                                                        title="Edit"
                                                        data-toggle="tooltip">
                                                         <i class="fas fa-edit"></i>
                                                     </a>
-                                                }
                                             </div>
                                         </td>
                                     </tr>
@@ -190,13 +187,13 @@
                     if (ViewBag.SearchDone == true)
                     {
                         <div class="alert alert-primary" style="margin-top: 20px;">
-                            <p style="margin: 0 auto; text-align: center;">No Clients found with the specified criteria.</p>
+                            <p style="margin: 0 auto; text-align: center;">No clients found with the specified criteria.</p>
                         </div>
                     }
                     else
                     {
                         <div class="alert alert-primary" style="margin-top: 20px;">
-                            <p style="margin: 0 auto; text-align: center;">No Clients found in the database.</p>
+                            <p style="margin: 0 auto; text-align: center;">No clients found in the database.</p>
                         </div>
                     }
                 }
@@ -300,8 +297,6 @@
         for (input of searchTextInputs) {
             input.value = "";
         }
-
-        enabledChk.checked = false;
 
         searchForm.submit();
     }

@@ -1,8 +1,12 @@
 ﻿@model WebFrontEnd.Models.InventoryLocationFilterViewModel
 
 @{
-    ViewBag.Title = "List Inventory Locations";
+    ViewBag.Title = "Manage Inventory Locations";
 }
+
+<link rel="stylesheet" href="~">
+
+@Html.Partial("_StatusMessage")
 
 <div class="container-fluid mt-2">
     <div class="card">
@@ -19,11 +23,11 @@
             <h1 class="mt-4 text-center">Manage Inventory Locations</h1>
 
             <div class="d-flex justify-content-start gap-2 my-4">
-                <div class="position-relative">
-                    <a href="@Url.Action("AddInventoryLocation", "Inventory")" class="btn btn-sitecolor">
-                        <i class="fas fa-plus"></i> New
-                    </a>
-                </div>
+                    <div class="position-relative">
+                        <a href="@Url.Action("AddInventoryLocation", "Inventory")" class="btn btn-sitecolor">
+                            <i class="fas fa-plus"></i> New
+                        </a>
+                    </div>
                 <div class="position-relative">
                     <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="btn btn-secondary">
                         <i class="fas fa-filter"></i> Filter
@@ -36,12 +40,12 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title" id="filterModalLabel">
-                                <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Clients</b>
+                                <i class="fas fa-filter me-2 text-secondary"></i><b>Filter</b>
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                            <form method="get" id="searchForm" action="/Inventory/ManageInventoryLocations">
+                            <form method="get" id="searchForm" action="">
                                 <div class="row" style="margin: 0 auto;">
                                     <div class="col">
                                         @Html.EditorFor(model => model.IDQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Location ID", @id = "idQuery" } })
@@ -52,7 +56,7 @@
                                 </div>
 
                                 <div class="row">
-                                    <div class="d-flex justify-content-center my-2" style="margin: 0 auto;">
+                                    <div class="d-flex justify-content-center" style="margin: 0 auto;">
                                         <button type="submit" class="btn btn-sitecolor" style="margin: 8px;">
                                             <i class="fas fa-search me-2"></i>Search
                                         </button>
@@ -94,7 +98,7 @@
                         </tr>
                     </thead>
 
-                    @if (Model != null)
+                    @if (TempData["Error"] == null)
                     {
                         if (Model.InventoryLocations.Count > 0)
                         {
@@ -106,27 +110,22 @@
                                             @Html.DisplayFor(modelItem => item.LocationID)
                                         </td>
                                         <td>
-                                            @Html.DisplayFor(modelItem => item.LocationDescription)
-
+                                            @(item.LocationDescription.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.LocationDescription))
                                         </td>
                                         <td style="position: sticky; right: 0;">
                                             <div class="d-flex flex-row gap-1">
-                                                <a href="@Url.Action("EditInventoryLocation", new { locationID = item.LocationID })"
-                                                   class="btn btn-sm btn-warning"
-                                                   title="Edit"
-                                                   data-toggle="tooltip">
-                                                    <i class="fas fa-edit"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                        <td style="position: sticky; right: 0;">
-                                            <div class="d-flex flex-row gap-1">
-                                                <a href="@Url.Action("BarcodeInventoryLocation", new { locationID = item.LocationID })"
-                                                   class="btn btn-sm btn-dark barcode-button"
-                                                   title="Get Barcode"
-                                                   data-toggle="tooltip">
-                                                    <i class="fas fa-barcode"></i>
-                                                </a>
+                                                    <a href="@Url.Action("EditInventoryLocation", new { locationID = item.LocationID })"
+                                                       class="btn btn-sm btn-warning"
+                                                       title="Edit"
+                                                       data-toggle="tooltip">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    <a href="#" data-bs-toggle="modal" data-bs-target="#barcodeModal" class="btn btn-sm btn-dark barcode-button"
+                                                       title="Get Barcode"
+                                                       data-toggle="tooltip"
+                                                       data-locID="@item.LocationID">
+                                                        <i class="fas fa-barcode"></i>
+                                                    </a>
                                             </div>
                                         </td>
                                     </tr>
@@ -141,16 +140,41 @@
                     if (ViewBag.SearchDone == true)
                     {
                         <div class="alert alert-primary" style="margin-top: 20px;">
-                            <p style="margin: 0 auto; text-align: center;">No Clients found with the specified criteria.</p>
+                            <p style="margin: 0 auto; text-align: center;">No inventory locations found with the specified criteria.</p>
                         </div>
                     }
                     else
                     {
                         <div class="alert alert-primary" style="margin-top: 20px;">
-                            <p style="margin: 0 auto; text-align: center;">No Clients found in the database.</p>
+                            <p style="margin: 0 auto; text-align: center;">No inventory locations found in the database.</p>
                         </div>
                     }
                 }
+            </div>
+
+            <div class="modal fade" id="barcodeModal" tabindex="-1" aria-labelledby="barcodeModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="barcodeModal">
+                                <i class="fas fa-barcode me-2 text-dark"></i><b id="barcodeLabel"></b>
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body text-center">
+                            <div id="barcodeScreen">
+                                <h4>Barcode</h4>
+                                <p id="barcode" class="barcode"></p>
+                            </div>
+
+                            <div>
+                                <button id="printBarcode" class="btn btn-sitecolor" onclick="printBarcode();">
+                                    <i class="fas fa-print"></i> Print
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             @{
@@ -171,22 +195,22 @@
 
             @if (totalPages > 1)
             {
-                <nav aria-label="Client pagination" style="margin-top: 30px;">
+                <nav aria-label="Inventory Location pagination" style="margin-top: 30px;">
                     <ul class="pagination justify-content-center">
                         <li class="page-item @(page == 1 ? "disabled" : "")">
-                            <a class="page-link" href="@Url.Action("Manage", new { descQuery = descQuery, page = 1, pageSize = pageSize })" aria-label="First">
+                            <a class="page-link" href="@Url.Action("ManageInventoryLocation", new { descQuery = descQuery, page = 1, pageSize = pageSize })" aria-label="First">
                                 <span class="fas fa-angle-double-left"></span>
                             </a>
                         </li>
                         <li class="page-item @(page == 1 ? "disabled" : "")">
-                            <a class="page-link" href="@Url.Action("ManageInventoryLocations", new { descQuery = descQuery, page = page - 1, pageSize = pageSize })" aria-label="Previous">
+                            <a class="page-link" href="@Url.Action("ManageInventoryLocation", new { descQuery = descQuery, page = page - 1, pageSize = pageSize })" aria-label="Previous">
                                 <span class="fas fa-angle-left"></span>
                             </a>
                         </li>
                         @if (startPage > 1)
                         {
                             <li class="page-item">
-                                <a class="page-link" href="@Url.Action("ManageInventoryLocations", new { descQuery = descQuery, page = 1, pageSize = pageSize })">1</a>
+                                <a class="page-link" href="@Url.Action("ManageInventoryLocation", new { descQuery = descQuery, page = 1, pageSize = pageSize })">1</a>
                             </li>
                             if (startPage > 2)
                             {
@@ -196,7 +220,7 @@
                         @for (int i = startPage; i <= endPage; i++)
                         {
                             <li class="page-item @(i == page ? "active" : "")">
-                                <a class="page-link" href="@Url.Action("ManageInventoryLocations", new { descQuery = descQuery, page = i, pageSize = pageSize })">@i</a>
+                                <a class="page-link" href="@Url.Action("ManageInventoryLocation", new { descQuery = descQuery, page = i, pageSize = pageSize })">@i</a>
                             </li>
                         }
                         @if (endPage < totalPages)
@@ -206,16 +230,16 @@
                                 <li class="page-item disabled"><span class="page-link">...</span></li>
                             }
                             <li class="page-item">
-                                <a class="page-link" href="@Url.Action("ManageInventoryLocations", new { descQuery = descQuery, page = totalPages, pageSize = pageSize })">@totalPages</a>
+                                <a class="page-link" href="@Url.Action("ManageInventoryLocation", new { descQuery = descQuery, page = totalPages, pageSize = pageSize })">@totalPages</a>
                             </li>
                         }
                         <li class="page-item @(page == totalPages ? "disabled" : "")">
-                            <a class="page-link" href="@Url.Action("ManageInventoryLocations", new { descQuery = descQuery, page = page + 1, pageSize = pageSize })" aria-label="Next">
+                            <a class="page-link" href="@Url.Action("ManageInventoryLocation", new { descQuery = descQuery, page = page + 1, pageSize = pageSize })" aria-label="Next">
                                 <span class="fas fa-angle-right"></span>
                             </a>
                         </li>
                         <li class="page-item @(page == totalPages ? "disabled" : "")">
-                            <a class="page-link" href="@Url.Action("ManageInventoryLocations", new { descQuery = descQuery, page = totalPages, pageSize = pageSize })" aria-label="Last">
+                            <a class="page-link" href="@Url.Action("ManageInventoryLocation", new { descQuery = descQuery, page = totalPages, pageSize = pageSize })" aria-label="Last">
                                 <span class="fas fa-angle-double-right"></span>
                             </a>
                         </li>
@@ -225,11 +249,18 @@
         </div>
     </div>
 </div>
-
 <script>
     $(function () {
         $('[data-toggle="tooltip"]').tooltip()
     });
+
+    var errorSearchAlert = document.getElementById('errorSearchAlert');
+    if (errorSearchAlert) {
+        setTimeout(function () {
+            var bootstrapSearchAlert = new bootstrap.Alert(errorSearchAlert);
+            bootstrapSearchAlert.close();
+        }, 7000);
+    }
 
     const params = new URLSearchParams(window.location.search);
 
@@ -253,5 +284,50 @@
 
     if (id.value == 0) {
         id.value = "";
+    }
+
+    document.querySelectorAll('.barcode-button').forEach((btn, i) => {
+        btn.addEventListener('click', (evt) => {
+            let locID = btn.getAttribute('data-locID');
+
+            const locPromise = fetch(`/Inventory/BarcodeInventoryLocation?locationID=${locID}`).then(res => res.json())
+                .then(data => {
+                    let loc = data;
+                    console.log(loc);
+
+                    createBarcode(loc);
+                })
+                .catch(() => {
+                    console.log("An error occurred while fetching the inventory location info.");
+                });
+        });
+    });
+
+    function createBarcode(loc) {
+        document.querySelector("#barcodeLabel").innerHTML =
+            `Barcode Info for Inventory Location ${loc.LocationID}`;
+
+        const barcodeText = document.querySelector("#barcode");
+        const locText = document.querySelector("#loc");
+
+        barcodeText.innerHTML = `*BAR-${loc.LocationID}*`;
+        
+        locText.classList.add("barcode");
+        locText.innerHTML = loc.LocationDescription
+
+    }
+
+    function printBarcode() {
+        var html = "<html><link rel='stylesheet' href='/Content/Barcode.css'>";
+        html += document.querySelector("#barcodeScreen").innerHTML;
+
+        html += "</html>";
+
+        var printWin = window.open('', '', 'left=0,top=0,width=1,height=1,toolbar=0,scrollbars=0,status  =0');
+        printWin.document.write(html);
+        printWin.document.close();
+        printWin.focus();
+        printWin.print();
+        printWin.close();
     }
 </script>

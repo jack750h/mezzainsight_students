@@ -9,9 +9,11 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.Services.Description;
 using WebFrontEnd.Models;
+using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
+    [RequiredUser]
     public class SetupController : Controller
     {
         private readonly SetupService service = new SetupService();
@@ -20,9 +22,6 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult Index()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             return View();
         }
 
@@ -34,8 +33,6 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (Session["Username"] != null)
-                {
                     List<Supplier> filteredSuppliers = new List<Supplier>();
                     filteredSuppliers = service.GetSuppliers();
 
@@ -103,9 +100,6 @@ namespace WebFrontEnd.Controllers
                     {
                         Suppliers = filteredSuppliers
                     });
-                }
-
-                return RedirectToAction("NoPermission", "Login");
             }
             catch (Exception ex)
             {
@@ -121,15 +115,10 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (Session["Username"] != null)
-                {
                     service.LoadSupplierToScales();
 
                     TempData["Success"] = "Suppliers loaded to scales successfully.";
                     return RedirectToAction("ListSuppliers");
-                }
-                
-                return RedirectToAction("NoPermission", "Login");
             }
             catch (Exception ex)
             {
@@ -143,10 +132,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult CreateSupplier()
         {
-            if (Session["Username"] != null)
                 return View(new Supplier());
-            
-            return RedirectToAction("NoPermission", "Login");
         }
 
         [HttpPost]
@@ -154,9 +140,6 @@ namespace WebFrontEnd.Controllers
         {
             try 
             {
-                if (Session["Username"] == null)
-                    return RedirectToAction("NoPermission", "Login");
-
                 ModelHelpers.ReplaceNullStringsWithEmpty(info);
 
                 info = service.CreateSupplier(info);
@@ -183,11 +166,7 @@ namespace WebFrontEnd.Controllers
         public ActionResult EditSupplier(int supplierID)
         {
             try {
-                if (Session["Username"] != null ){
                     return View(service.GetSupplier(supplierID));
-                }
-
-                return RedirectToAction("NoPermission", "Login");
             }
             catch (Exception ex)
             {
@@ -205,9 +184,6 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (Session["Username"] == null)
-                    return RedirectToAction("NoPermission", "Login");
-
                 ModelHelpers.ReplaceNullStringsWithEmpty(info);
 
                 info = service.EditSupplier(info);
@@ -240,8 +216,6 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (Session["Username"] != null)
-                {
                     List<Client> filteredClients = new List<Client>();
                     filteredClients = service.GetClients();
 
@@ -309,9 +283,6 @@ namespace WebFrontEnd.Controllers
                     {
                         Clients = filteredClients
                     });
-                }
-
-                return RedirectToAction("NoPermission", "Login");
             }
             catch (Exception ex)
             {
@@ -325,10 +296,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult CreateClient()
         {
-            if (Session["Username"] != null)
                 return View(new Client());
-
-            return RedirectToAction("NoPermission", "Login");
         }
 
         [HttpPost]
@@ -336,9 +304,6 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (Session["Username"] == null)
-                    return RedirectToAction("NoPermission", "Login");
-
                 ModelHelpers.ReplaceNullStringsWithEmpty(info);
 
                 info = service.CreateClient(info);
@@ -366,12 +331,7 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (Session["Username"] != null)
-                {
                     return View(service.GetClient(clientID));
-                }
-
-                return RedirectToAction("NoPermission", "Login");
             }
             catch (Exception ex)
             {
@@ -389,9 +349,6 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (Session["Username"] == null)
-                    return RedirectToAction("NoPermission", "Login");
-
                 ModelHelpers.ReplaceNullStringsWithEmpty(info);
 
                 info = service.EditClient(info);
@@ -419,17 +376,11 @@ namespace WebFrontEnd.Controllers
         #region Product
         public ActionResult ProductSetup()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             return View();
         }
                             
         public ActionResult ProductLoadToScales()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             service.LoadProdToScales();
 
             return View("ListProduct", service.GetProducts());
@@ -442,9 +393,6 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ListProduct()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             return View(service.GetProducts());
         }
 

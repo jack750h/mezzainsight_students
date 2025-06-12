@@ -10,8 +10,9 @@ namespace Model
     public class InventoryLocation: BaseEntity
     {
         [Display(Name = "Location ID")]
-        [Range(0, double.MaxValue, ErrorMessage = "Location ID must be a positive number.")]
-        public int? LocationID { get; set; }
+        //[Range(1, double.MaxValue, ErrorMessage = "Location ID must be a upper than zero.")]
+        public int LocationID { get; set; }
+        //public int StoredLocationID { get; set; }
 
         [Display(Name = "Location Description")]
         [StringLength(255, ErrorMessage = "The Location Description cannot exceed 255 characters.")]

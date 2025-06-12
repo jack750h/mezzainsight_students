@@ -76,12 +76,12 @@ namespace WebFrontEnd.Controllers
                 }
             }
 
-        public ActionResult BarcodeInventoryLocation(int locationID)
+        [HttpGet]
+        public JsonResult BarcodeInventoryLocation(int locationID)
         {
-            ViewBag.Barcode = locationID;
-            ViewBag.BarcodeText = service.GetInventoryLocationName(locationID);
+            InventoryLocation model = service.GetInventoryLocation(locationID);
 
-            return View();
+            return Json(model, JsonRequestBehavior.AllowGet);
         }
 
         public ActionResult AddInventoryLocation()
@@ -129,7 +129,23 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult EditInventoryLocation(int locationID)
         {
-            return View(service.GetInventoryLocation(locationID));
+            try
+            {
+                var model = service.GetInventoryLocation(locationID);
+                
+                //model.StoredLocationID = model.LocationID;
+
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem retrieving the inventory location, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+
+                return RedirectToAction("ManageInventoryLocations");
+            }
         }
 
         [HttpPost]
@@ -139,23 +155,30 @@ namespace WebFrontEnd.Controllers
             {
                 ModelHelpers.ReplaceNullStringsWithEmpty(info);
 
-                var validationResults = service.ValidateInventoryLocation(info);
+                info = service.UpdateLocation(info);
 
-                if (!validationResults.Any())
+                if (info.Errors.Count == 0)
                 {
-                    service.UpdateLocation(info);
-                    TempData["Success"] = "Inventory Location edited successfully.";
+                    TempData["Success"] = "Inventory Location edited successfully";
                     return RedirectToAction("ManageInventoryLocations");
                 }
 
-                // Push validation results into ModelState
-                foreach (var error in validationResults)
-                {
-                    foreach (var member in error.MemberNames.DefaultIfEmpty(""))
-                    {
-                        ModelState.AddModelError(member, error.ErrorMessage);
-                    }
-                }
+                //var validationResults = service.ValidateUpdateInventoryLocation(info);
+
+                //if (!validationResults.Any())
+                //{
+                //    service.UpdateLocation(info);
+                //    TempData["Success"] = "Inventory Location edited successfully.";
+                //    return RedirectToAction("ManageInventoryLocations");
+                //}
+
+                //foreach (var error in validationResults)
+                //{
+                //    foreach (var member in error.MemberNames.DefaultIfEmpty(""))
+                //    {
+                //        ModelState.AddModelError(member, error.ErrorMessage);
+                //    }
+                //}
 
                 return View(info);
             }

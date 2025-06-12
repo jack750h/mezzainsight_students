@@ -10,7 +10,7 @@ namespace WebFrontEnd.Models
     public class ClientFilterViewModel
     {
         public Client DisplayClient { get; set; }
-        public int IDQuery { get; set; }
+        public int? IDQuery { get; set; }
         public string NameQuery { get; set; }
         public string PhoneQuery { get; set; }
         public string AddressQuery { get; set; }

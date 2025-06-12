@@ -10,7 +10,7 @@ namespace WebFrontEnd.Models
     public class SupplierFilterViewModel
     {
         public Supplier DisplaySupplier { get; set; }
-        public int IDQuery { get; set; }
+        public int? IDQuery { get; set; }
         public string NameQuery { get; set; }
         public string PhoneQuery { get; set; }
         public string AddressQuery { get; set; }
