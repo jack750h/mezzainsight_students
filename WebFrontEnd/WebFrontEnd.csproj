@@ -170,6 +170,8 @@
     <Content Include="Content\Images\advatek systems.jpg" />
     <Content Include="Content\Images\advatek systems.png" />
     <Content Include="Content\Images\advatek systemsw.png" />
+    <Content Include="Content\Images\logo.png" />
+    <Content Include="Content\Barcode.css" />
     <Content Include="Content\Site.css" />
     <Content Include="Global.asax" />
     <Content Include="ReportViewerWebForm.aspx" />
@@ -225,7 +227,12 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\InventoryLocationFilterViewModel.cs" />
+    <Compile Include="Models\ClientFilterViewModel.cs" />
+    <Compile Include="Models\SupplierFilterViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utilities\ITimeZoneDateTimeProvider.cs" />
+    <Compile Include="Utilities\SessionHelpers.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Views\web.config" />
@@ -269,6 +276,10 @@
     <Content Include="Views\Inventory\BarcodeInventoryLocation.cshtml" />
     <Content Include="Views\Setup\ListGrouping.cshtml" />
     <Content Include="Views\Setup\ListGroupingInfo.cshtml" />
+    <Content Include="Views\Shared\_ValidationScriptsPartial.cshtml" />
+    <Content Include="Views\Shared\_StatusMessage.cshtml" />
+    <Content Include="Views\Inventory\InventoryProductsReport.cshtml" />
+    <Content Include="Views\Inventory\_BarcodeModal.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -297,6 +308,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Reports\ProductionReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\InventoryProductsReport.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

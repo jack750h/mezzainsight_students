@@ -1,7 +1,39 @@
-﻿
-body {
-    font-family: 'Kanit', sans-serif !important;
+﻿@import url('https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap'); 
+
+html{
+    height: 100%;
 }
+
+.navbar {
+    background-color: #4E2447 !important;
+}
+
+.navbar-nav .nav-link {
+    color: white !important;
+}
+
+body {
+    font-family: 'Arvo', sans-serif !important;
+    height: 100%;
+    margin: 0;
+    background-color: #F3F3EF;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+footer {
+    text-align: center;
+}
+
+.custom-user-dropdown {
+    margin-left: 0;
+}
+
+    .custom-user-dropdown .dropdown-menu {
+        position: absolute;
+        left: -1rem !important;
+        right: auto !important;
+    }
 
 .zoom {
     transition: transform .2s;
@@ -30,9 +62,107 @@ body {
 
 a {
     text-decoration: none !important;
-    color: white !important;
+    color: white;
+    font-weight: bold;
 }
 
-.btn-full-width {
-    width: 100%;
+hr {
+    color: #919A3E;
+}
+
+footer p {
+    color: #fff;
+}
+
+.control-label {
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.dropdown-menu .dropdown-item:hover {
+    background-color: #919A3E !important;
+}
+
+.dropdown-menu .dropdown-item:focus, .dropdown-menu .dropdown-item:active {
+    background-color: #A0A865 !important;
+}
+
+.card {
+    box-shadow: 3px 3px 10px #1b213c;
+}
+
+.card-title {
+    font-weight: bold;
+}
+
+.card-hover {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card-hover:hover {
+        background-color: #f1f1f1;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+        .card-hover:hover .card-body {
+            transform: translateY(-5px);
+        }
+
+.assisstive-text {
+    color: #808080;
+    font-size: 0.9em;
+}
+
+h4 .card-title {
+    color: #000;
+}
+
+.sitecolor {
+    color: #4E2447;
+}
+
+.btn-sitecolor {
+    background-color: #919A3E;
+    color: white;
+}
+
+    .btn-sitecolor:hover, .btn-sitecolor:focus, .btn-sitecolor:active {
+        background-color: #A0A865;
+        color: white;
+    }
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeSlideScaleIn {
+    0% {
+        opacity: 0;
+        transform: translateX(60%) scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes fadeSlideScaleOut {
+    0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(60%) scale(0.95);
+    }
+}
+
+.animate__fadeSlideScaleIn {
+    animation: fadeSlideScaleIn 0.6s ease-out both;
+}
+
+.animate__fadeSlideScaleOut {
+    animation: fadeSlideScaleOut 0.5s ease-in both;
 }

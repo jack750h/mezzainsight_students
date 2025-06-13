@@ -2,6 +2,7 @@
 using Repository;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Linq;
 using System.Text;
@@ -25,19 +26,30 @@ namespace Service
             return repo.GetSuppliers();
         }
 
+        public bool LoadSupplierToScales()
+        {
+            return repo.LoadSupplierToScales();
+        }
+
         public Supplier GetSupplier(int supplierID)
         {
             return repo.GetSupplier(supplierID);
         }
 
-        public bool CreateSupplier(Supplier info)
+        public Supplier CreateSupplier(Supplier info)
         {
-            return repo.CreateSupplier(info);
+            if (ValidateSupplier(info))
+                return repo.CreateSupplier(info);
+
+            return info;
         }
 
-        public bool EditSupplier(Supplier info)
+        public Supplier EditSupplier(Supplier info)
         {
-            return repo.EditSupplier(info);
+            if (ValidateSupplier(info))
+                return repo.EditSupplier(info);
+
+            return info;
         }
         #endregion
 
@@ -52,14 +64,20 @@ namespace Service
             return repo.GetClient(ClientID);
         }
 
-        public bool CreateClient(Client info)
+        public Client CreateClient(Client info)
         {
-            return repo.CreateClient(info);
+            if (ValidateClient(info))
+                return repo.CreateClient(info);
+
+            return info;
         }
 
-        public bool EditClient(Client info)
+        public Client EditClient(Client info)
         {
-            return repo.EditClient(info);
+            if (ValidateClient(info))
+                return repo.EditClient(info);
+
+            return info;
         }
         #endregion
 
@@ -130,6 +148,44 @@ namespace Service
         }
 
 
+        #endregion
+
+        #region Validations
+        public bool ValidateSupplier(Supplier supplier)
+        {
+            // Validate Entity
+            List<ValidationResult> results = new List<ValidationResult>();
+            Validator.TryValidateObject(supplier, new ValidationContext(supplier), results, true);
+
+            foreach (ValidationResult e in results)
+            {
+                if (string.IsNullOrEmpty(supplier.SupplierEmail) &&
+                    e.MemberNames.Contains(nameof(Supplier.SupplierEmail)))
+                    continue;
+
+                supplier.AddError(new ValidationError(e.ErrorMessage, ErrorType.Model));
+            }
+
+            return supplier.Errors.Count == 0;
+        }
+
+        public bool ValidateClient(Client client)
+        {
+            // Validate Entity
+            List<ValidationResult> results = new List<ValidationResult>();
+            Validator.TryValidateObject(client, new ValidationContext(client), results, true);
+
+            foreach (ValidationResult e in results)
+            {
+                if (string.IsNullOrEmpty(client.ClientEmail) &&
+                    e.MemberNames.Contains(nameof(Client.ClientEmail)))
+                    continue;
+
+                client.AddError(new ValidationError(e.ErrorMessage, ErrorType.Model));
+            }
+
+            return client.Errors.Count == 0;
+        }
         #endregion
     }
 }

@@ -10,6 +10,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.Services.Description;
 using System.Xml.Linq;
+using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
@@ -17,6 +18,7 @@ namespace WebFrontEnd.Controllers
     {
         private readonly ProductionService service = new ProductionService();
         private readonly LookupsService lookups = new LookupsService();
+        private readonly ITimeZoneDateTimeProvider _timeProvider = new AtlanticDateTimeProvider();
 
         public ActionResult ManageProduction()
         {
@@ -32,8 +34,9 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("NoPermission", "Login");
 
 
-            ViewBag.StartDate = DateTime.Now;
-            ViewBag.EndDate = DateTime.Now;
+            ViewBag.StartDate = _timeProvider.NowInAtlantic();
+            ViewBag.EndDate = _timeProvider.NowInAtlantic();
+
             return View();
         }
 
@@ -44,15 +47,15 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("NoPermission", "Login");
 
 
-            ViewBag.StartDate = DateTime.Now;
-            ViewBag.EndDate = DateTime.Now;
+            ViewBag.StartDate = _timeProvider.NowInAtlantic();
+            ViewBag.EndDate = _timeProvider.NowInAtlantic();
 
             if (!startDate.HasValue)
             {
                 ViewBag.Msg = "Start Date is required!";
                 return View();
             }
-            if (startDate.Value > DateTime.Now)
+            if (startDate.Value > _timeProvider.NowInAtlantic())
             {
                 ViewBag.Msg = "Start Date cannot be in the future!";
                 return View();
@@ -92,8 +95,8 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("NoPermission", "Login");
 
             ViewBag.Devices = service.GetProductionDevices();
-            ViewBag.StartDate = DateTime.Now;
-            ViewBag.EndDate = DateTime.Now;
+            ViewBag.StartDate = _timeProvider.NowInAtlantic();
+            ViewBag.EndDate = _timeProvider.NowInAtlantic();
             return View();
         }
 
@@ -104,15 +107,15 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("NoPermission", "Login");
 
 
-            ViewBag.StartDate = DateTime.Now;
-            ViewBag.EndDate = DateTime.Now;
+            ViewBag.StartDate = _timeProvider.NowInAtlantic();
+            ViewBag.EndDate = _timeProvider.NowInAtlantic();
 
             if (!startDate.HasValue)
             {
                 ViewBag.Msg = "Start Date is required!";
                 return View();
             }
-            if (startDate.Value > DateTime.Now)
+            if (startDate.Value > _timeProvider.NowInAtlantic())
             {
                 ViewBag.Msg = "Start Date cannot be in the future!";
                 return View();
@@ -150,7 +153,7 @@ namespace WebFrontEnd.Controllers
 
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionInfo", info));
-            ReportParameter genDateTime = new ReportParameter("genDateTime", DateTime.Now.ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
             ReportParameter reportName = new ReportParameter("reportName", "Production");
             reportViewer.LocalReport.SetParameters(genDateTime);
             reportViewer.LocalReport.SetParameters(reportName);

@@ -8,9 +8,12 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Services.Description;
+using WebFrontEnd.Models;
+using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
+    [RequiredUser]
     public class SetupController : Controller
     {
         private readonly SetupService service = new SetupService();
@@ -19,320 +22,353 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult Index()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             return View();
         }
 
         #region Suppliers
 
-        public ActionResult ListSuppliers()
+        public ActionResult ListSuppliers(int idQuery = 0, string nameQuery = "",
+            string addressQuery = "", string phoneQuery = "", string emailQuery = "",
+            bool showOnlyEnabled = false, int page = 1, int pageSize = 10)
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
+            try
+            {
+                    List<Supplier> filteredSuppliers = new List<Supplier>();
+                    filteredSuppliers = service.GetSuppliers();
 
+                    nameQuery = nameQuery?.TrimStart() ?? "";
+                    addressQuery = addressQuery?.TrimStart() ?? ""; 
+                    phoneQuery = phoneQuery?.Trim() ?? "";
+                    emailQuery = emailQuery?.Trim() ?? "";
 
-            return View(service.GetSuppliers());
+                    bool searchDone = idQuery > 0 || 
+                        !string.IsNullOrEmpty(nameQuery) || 
+                        !string.IsNullOrEmpty(addressQuery) || 
+                        !string.IsNullOrEmpty(phoneQuery) || 
+                        !string.IsNullOrEmpty(emailQuery) 
+                        || showOnlyEnabled;
+
+                    ViewBag.SearchDone = searchDone;
+
+                    if (idQuery > 0)
+                    {
+                        filteredSuppliers = filteredSuppliers.Where(s => 
+                        s.SupplierID == idQuery).ToList();
+                    }
+                    else
+                    {
+
+                        if (!string.IsNullOrEmpty(nameQuery))
+                        {
+                            filteredSuppliers = filteredSuppliers.Where(s => 
+                            s.SupplierName.ToLower().Contains(nameQuery.ToLower())).ToList();
+                        }
+
+                        if (!string.IsNullOrEmpty(addressQuery))
+                        {
+                            filteredSuppliers = filteredSuppliers.Where(s =>
+                            s.SupplierAddress.ToLower().Contains(addressQuery.ToLower())).ToList();
+                        }
+
+                        if (!string.IsNullOrEmpty(phoneQuery))
+                        {
+                            filteredSuppliers = filteredSuppliers.Where(s =>
+                            s.SupplierPhone.ToLower().Contains(phoneQuery.ToLower())).ToList();
+                        }
+
+                        if (!string.IsNullOrEmpty(emailQuery))
+                        {
+                            filteredSuppliers = filteredSuppliers.Where(s =>
+                            s.SupplierEmail.ToLower().Contains(emailQuery.ToLower())).ToList();
+                        }
+
+                        if (showOnlyEnabled)
+                        {
+                            filteredSuppliers = filteredSuppliers.Where(s => 
+                            s.Enabled).ToList();
+                        }
+                    }
+                    // Pagination
+                    int totalItems = filteredSuppliers.Count();
+                    filteredSuppliers = filteredSuppliers.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+                    ViewBag.Page = page;
+                    ViewBag.PageSize = pageSize;
+                    ViewBag.TotalItems = totalItems;
+
+                    return View(new SupplierFilterViewModel
+                    {
+                        Suppliers = filteredSuppliers
+                    });
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem retrieving the suppliers, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+                return View();
+            }
+        }
+
+        public ActionResult SupplierLoadToScales()
+        {
+            try
+            {
+                    service.LoadSupplierToScales();
+
+                    TempData["Success"] = "Suppliers loaded to scales successfully.";
+                    return RedirectToAction("ListSuppliers");
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem loading the suppliers to scales, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+                return RedirectToAction("ListSuppliers");
+            }
         }
 
         public ActionResult CreateSupplier()
         {
-            if (Session["Username"] == null )
-            {
-                return RedirectToAction("NoPermission", "Login");
-            }
-            else
-            {
                 return View(new Supplier());
-            }
         }
 
         [HttpPost]
         public ActionResult CreateSupplier(Supplier info)
         {
-            if (Session["Username"] == null )
+            try 
             {
-                return RedirectToAction("NoPermission", "Login");
+                ModelHelpers.ReplaceNullStringsWithEmpty(info);
+
+                info = service.CreateSupplier(info);
+
+                if (info.Errors.Count == 0)
+                {
+                    TempData["Success"] = "Supplier created successfully.";
+                    return RedirectToAction("ListSuppliers");
+                }
+
+                return View(info);
             }
-            else
+            catch (Exception ex)
             {
-                ViewBag.Supplier = lookups.GetSuppliers();
+                TempData["Error"] = "There was a problem creating the supplier, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
 
-                if (string.IsNullOrEmpty(info.SupplierName) || string.IsNullOrWhiteSpace(info.SupplierName) || info.SupplierName.Length > 50)
-                {
-                    ViewBag.Msg = "Supplier Name is required.";
-                    return View(info);
-                }
-                if (string.IsNullOrEmpty(info.SupplierAddress))
-                {
-                    info.SupplierAddress = "";
-                }
-                if (string.IsNullOrEmpty(info.SupplierPhone))
-                {
-                    info.SupplierPhone = "";
-                }
-                if (string.IsNullOrEmpty(info.SupplierEmail))
-                {
-                    info.SupplierEmail = "";
-                }
-                if (!service.CreateSupplier(info))
-                {
-                    ViewBag.Msg = "There was a problem saving that Supplier, please try again or contact your system administrators.";
-                    return View(info);
-                }
-
-                return RedirectToAction("ListSuppliers");
+                return View(info);
             }
         }
 
         public ActionResult EditSupplier(int supplierID)
         {
-            if (Session["Username"] == null )
-            {
-                return RedirectToAction("NoPermission", "Login");
+            try {
+                    return View(service.GetSupplier(supplierID));
             }
-            else
+            catch (Exception ex)
             {
-                ViewBag.Supplier = lookups.GetSuppliers();
-                return View(service.GetSupplier(supplierID));
+                TempData["Error"] = "There was a problem retrieving the supplier, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+
+                return RedirectToAction("ListSuppliers");
             }
         }
 
         [HttpPost]
         public ActionResult EditSupplier(Supplier info)
         {
-            if (Session["Username"] == null)
+            try
             {
-                return RedirectToAction("NoPermission", "Login");
+                ModelHelpers.ReplaceNullStringsWithEmpty(info);
+
+                info = service.EditSupplier(info);
+
+                if (info.Errors.Count == 0)
+                {
+                    TempData["Success"] = "Supplier edited successfully.";
+                    return RedirectToAction("ListSuppliers");
+                }
+
+                return View(info);
             }
-            else
+            catch (Exception ex)
             {
-                ViewBag.Suppliers = lookups.GetSuppliers();
+                TempData["Error"] = "There was a problem editing the supplier, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
 
-                if (string.IsNullOrEmpty(info.SupplierName) || string.IsNullOrWhiteSpace(info.SupplierName) || info.SupplierName.Length > 50)
-                {
-                    ViewBag.Msg = "Supplier Name is required.";
-                    return View(info);
-                }
-                if (string.IsNullOrEmpty(info.SupplierAddress))
-                {
-                    info.SupplierAddress = "";
-                }
-                if (string.IsNullOrEmpty(info.SupplierPhone))
-                {
-                    info.SupplierPhone = "";
-                }
-                if (string.IsNullOrEmpty(info.SupplierEmail))
-                {
-                    info.SupplierEmail = "";
-                }
-                if (!service.EditSupplier(info))
-                {
-                    ViewBag.Msg = "There was a problem editing that Supplier, please try again or contact your system administrators.";
-                    return View(info);
-                }
-
-                return RedirectToAction("ListSuppliers");
-            }
-        }
-
-        public ActionResult GetSupplierDetails(int supplierID)
-        {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("NoPermission", "Login");
-            }
-            else
-            {
-                Supplier info = service.GetSupplier(supplierID);
-
-                return View();
-            }
-        }
-
-        [HttpPost]
-        public ActionResult GetSupplierDetails(Supplier info)
-        {
-            if (Session["UUsername"] == null )
-            {
-                return RedirectToAction("NoPermission", "Login");
-            }
-            else
-            {
-                if (string.IsNullOrEmpty(info.SupplierName) || string.IsNullOrWhiteSpace(info.SupplierName) || info.SupplierName.Length > 50)
-                {
-                    ViewBag.Msg = "Supplier Name is required!";
-                    return View(info);
-                }
-                if (info.Enabled != true)
-                {
-                    ViewBag.Msg = "Enabled is required!";
-                    return View(info);
-                }
-                if (!service.EditSupplier(info))
-                {
-                    ViewBag.Msg = "There was a problem!";
-                    return View(info);
-                }
-
-                return RedirectToAction("Index", "Setup");
+                return View(info);
             }
         }
         #endregion
 
         #region Clients
 
-        public ActionResult ListClients()
+        public ActionResult ListClients(int idQuery = 0, string nameQuery = "",
+            string addressQuery = "", string phoneQuery = "", string emailQuery = "",
+            bool showOnlyEnabled = false, int page = 1, int pageSize = 10)
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
+            try
+            {
+                    List<Client> filteredClients = new List<Client>();
+                    filteredClients = service.GetClients();
 
+                    nameQuery = nameQuery?.TrimStart() ?? "";
+                    addressQuery = addressQuery?.TrimStart() ?? "";
+                    phoneQuery = phoneQuery?.Trim() ?? "";
+                    emailQuery = emailQuery?.Trim() ?? "";
 
-            return View(service.GetClients());
+                    bool searchDone = idQuery > 0 ||
+                        !string.IsNullOrEmpty(nameQuery) ||
+                        !string.IsNullOrEmpty(addressQuery) ||
+                        !string.IsNullOrEmpty(phoneQuery) ||
+                        !string.IsNullOrEmpty(emailQuery)
+                        || showOnlyEnabled;
+
+                    ViewBag.SearchDone = searchDone;
+
+                    if (idQuery > 0)
+                    {
+                        filteredClients = filteredClients.Where(c =>
+                        c.ClientID == idQuery).ToList();
+                    }
+                    else
+                    {
+
+                        if (!string.IsNullOrEmpty(nameQuery))
+                        {
+                            filteredClients = filteredClients.Where(c =>
+                            c.ClientName.ToLower().Contains(nameQuery.ToLower())).ToList();
+                        }
+
+                        if (!string.IsNullOrEmpty(addressQuery))
+                        {
+                            filteredClients = filteredClients.Where(c =>
+                            c.ClientAddress.ToLower().Contains(addressQuery.ToLower())).ToList();
+                        }
+
+                        if (!string.IsNullOrEmpty(phoneQuery))
+                        {
+                            filteredClients = filteredClients.Where(c =>
+                            c.ClientPhone.ToLower().Contains(phoneQuery.ToLower())).ToList();
+                        }
+
+                        if (!string.IsNullOrEmpty(emailQuery))
+                        {
+                            filteredClients = filteredClients.Where(c =>
+                            c.ClientEmail.ToLower().Contains(emailQuery.ToLower())).ToList();
+                        }
+
+                        if (showOnlyEnabled)
+                        {
+                            filteredClients = filteredClients.Where(s =>
+                            s.Enabled).ToList();
+                        }
+                    }
+                    // Pagination
+                    int totalItems = filteredClients.Count();
+                    filteredClients = filteredClients.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+                    ViewBag.Page = page;
+                    ViewBag.PageSize = pageSize;
+                    ViewBag.TotalItems = totalItems;
+
+                    return View(new ClientFilterViewModel
+                    {
+                        Clients = filteredClients
+                    });
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem retrieving the clients, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+                return View();
+            }
         }
 
         public ActionResult CreateClient()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("NoPermission", "Login");
-            }
-            else
-            {
                 return View(new Client());
-            }
         }
 
         [HttpPost]
         public ActionResult CreateClient(Client info)
         {
-            if (Session["Username"] == null)
+            try
             {
-                return RedirectToAction("NoPermission", "Login");
+                ModelHelpers.ReplaceNullStringsWithEmpty(info);
+
+                info = service.CreateClient(info);
+
+                if (info.Errors.Count == 0)
+                {
+                    TempData["Success"] = "Client created successfully.";
+                    return RedirectToAction("ListClients");
+                }
+
+                return View(info);
             }
-            else
+            catch (Exception ex)
             {
-                ViewBag.Client = lookups.GetClients();
+                TempData["Error"] = "There was a problem creating the client, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
 
-                if (string.IsNullOrEmpty(info.ClientName) || string.IsNullOrWhiteSpace(info.ClientName) || info.ClientName.Length > 50)
-                {
-                    ViewBag.Msg = "Client Name is required.";
-                    return View(info);
-                }
-                if (string.IsNullOrEmpty(info.ClientAddress))
-                {
-                    info.ClientAddress = "";
-                }
-                if (string.IsNullOrEmpty(info.ClientPhone))
-                {
-                    info.ClientPhone = "";
-                }
-                if (string.IsNullOrEmpty(info.ClientEmail))
-                {
-                    info.ClientEmail = "";
-                }
-                if (!service.CreateClient(info))
-                {
-                    ViewBag.Msg = "There was a problem saving that Client, please try again or contact your system administrators.";
-                    return View(info);
-                }
-
-                return RedirectToAction("ListClients");
+                return View(info);
             }
         }
 
-        public ActionResult EditClient(int ClientID)
+        public ActionResult EditClient(int clientID)
         {
-            if (Session["Username"] == null)
+            try
             {
-                return RedirectToAction("NoPermission", "Login");
+                    return View(service.GetClient(clientID));
             }
-            else
+            catch (Exception ex)
             {
-                ViewBag.Client = lookups.GetClients();
-                return View(service.GetClient(ClientID));
+                TempData["Error"] = "There was a problem retrieving the client, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+
+                return RedirectToAction("ListClients");
             }
         }
 
         [HttpPost]
         public ActionResult EditClient(Client info)
         {
-            if (Session["Username"] == null)
+            try
             {
-                return RedirectToAction("NoPermission", "Login");
+                ModelHelpers.ReplaceNullStringsWithEmpty(info);
+
+                info = service.EditClient(info);
+
+                if (info.Errors.Count == 0)
+                {
+                    TempData["Success"] = "Client edited successfully.";
+                    return RedirectToAction("ListClients");
+                }
+
+                return View(info);
             }
-            else
+            catch (Exception ex)
             {
-                ViewBag.Clients = lookups.GetClients();
+                TempData["Error"] = "There was a problem editing the client, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
 
-                if (string.IsNullOrEmpty(info.ClientName) || string.IsNullOrWhiteSpace(info.ClientName) || info.ClientName.Length > 50)
-                {
-                    ViewBag.Msg = "Client Name is required.";
-                    return View(info);
-                }
-                if (string.IsNullOrEmpty(info.ClientAddress))
-                {
-                    info.ClientAddress = "";
-                }
-                if (string.IsNullOrEmpty(info.ClientPhone))
-                {
-                    info.ClientPhone = "";
-                }
-                if (string.IsNullOrEmpty(info.ClientEmail))
-                {
-                    info.ClientEmail = "";
-                }
-                if (!service.EditClient(info))
-                {
-                    ViewBag.Msg = "There was a problem editing that Client, please try again or contact your system administrators.";
-                    return View(info);
-                }
-
-                return RedirectToAction("ListClients");
-            }
-        }
-
-        public ActionResult GetClientDetails(int ClientID)
-        {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("NoPermission", "Login");
-            }
-            else
-            {
-                Client info = service.GetClient(ClientID);
-
-                return View();
-            }
-        }
-
-        [HttpPost]
-        public ActionResult GetClientDetails(Client info)
-        {
-            if (Session["UUsername"] == null)
-            {
-                return RedirectToAction("NoPermission", "Login");
-            }
-            else
-            {
-                if (string.IsNullOrEmpty(info.ClientName) || string.IsNullOrWhiteSpace(info.ClientName) || info.ClientName.Length > 50)
-                {
-                    ViewBag.Msg = "Client Name is required!";
-                    return View(info);
-                }
-                if (info.Enabled != true)
-                {
-                    ViewBag.Msg = "Enabled is required!";
-                    return View(info);
-                }
-                if (!service.EditClient(info))
-                {
-                    ViewBag.Msg = "There was a problem!";
-                    return View(info);
-                }
-
-                return RedirectToAction("Index", "Setup");
+                return View(info);
             }
         }
         #endregion
@@ -340,17 +376,11 @@ namespace WebFrontEnd.Controllers
         #region Product
         public ActionResult ProductSetup()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             return View();
         }
                             
         public ActionResult ProductLoadToScales()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             service.LoadProdToScales();
 
             return View("ListProduct", service.GetProducts());
@@ -363,9 +393,6 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ListProduct()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             return View(service.GetProducts());
         }
 

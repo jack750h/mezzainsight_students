@@ -70,28 +70,39 @@ namespace Repository
             return PopulateLocationObj(dt.Rows[0]);
         }
 
-        public bool InsertLocation(InventoryLocation info)
+        public InventoryLocation InsertLocation(InventoryLocation info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
-                new ParmStruct("@LocationID", SqlDbType.Int, 0, info.LocationID, ParameterDirection.Input),
+                //new ParmStruct("@LocationID", SqlDbType.Int, 0, info.LocationID, ParameterDirection.Input),
                 new ParmStruct("@LocationDescription", SqlDbType.VarChar, 255, info.LocationDescription, ParameterDirection.Input)
             };
 
-            try
+            int affected = db.SendData("spInsertInventoryLocation", parms);
+
+            if (affected < 0)
             {
-                db.SendData("spInsertInventoryLocation", parms);
-                return true;
+                info.AddError(new ValidationError(
+                    "There was a problem creating the inventory location, " +
+                    "please contact your system administrators.",
+                    ErrorType.System));
             }
-            catch (SqlException ex)
-            {
-                // Log the error or handle it as needed
-                Console.WriteLine($"Error inserting location: {ex.Message}");
-                return false;
-            }
+
+            return info;
         }
 
-        public bool UpdateLocation(InventoryLocation info)
+        public bool DoesLocationIDExist(int locationID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@LocationID", SqlDbType.Int, 0, locationID, 
+                ParameterDirection.Input)
+            };
+
+            return (int)db.GetValue("spDoesLocationIDExist", parms) > 0;
+        }
+
+        public InventoryLocation UpdateLocation(InventoryLocation info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -99,17 +110,17 @@ namespace Repository
                 new ParmStruct("@LocationDescription", SqlDbType.VarChar, 255, info.LocationDescription, ParameterDirection.Input)
             };
 
-            try
+            int affected = db.SendData("spUpdateInventoryLocation", parms);
+
+            if (affected < 0)
             {
-                db.SendData("spUpdateInventoryLocation", parms);
-                return true;
+                info.AddError(new ValidationError("There was a problem editing the inventory location, " +
+                        "please screenshot this entire page and submit a ticket at: " +
+                        "https://advateksupport.azurewebsites.net/Home",
+                    ErrorType.System));
             }
-            catch (SqlException ex)
-            {
-                // Log the error or handle it as needed
-                Console.WriteLine($"Error updating location: {ex.Message}");
-                return false;
-            }
+
+            return info;
         }
 
         private static InventoryLocation PopulateLocationObj(DataRow row)
