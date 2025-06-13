@@ -230,14 +230,6 @@
         $('[data-toggle="tooltip"]').tooltip()
     });
 
-    var errorSearchAlert = document.getElementById('errorSearchAlert');
-    if (errorSearchAlert) {
-        setTimeout(function () {
-            var bootstrapSearchAlert = new bootstrap.Alert(errorSearchAlert);
-            bootstrapSearchAlert.close();
-        }, 7000);
-    }
-
     const params = new URLSearchParams(window.location.search);
 
     var searchForm = document.querySelector("#searchForm");

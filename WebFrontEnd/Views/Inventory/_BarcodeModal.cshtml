@@ -41,6 +41,7 @@
                     });
             });
         });
+    });
 
         function createBarcode(loc) {
             document.querySelector("#barcodeLabel").innerText =
@@ -50,16 +51,18 @@
             document.querySelector("#loc").innerText = loc.LocationDescription || "-";
         }
 
-        window.printBarcode = function () {
-            const width = 600;
-            const height = 400;
-            const left = (screen.width / 2) - (width / 2);
-            const top = (screen.height / 2) - (height / 2);
+    window.printBarcode = function () {
+        const width = screen.availWidth * 0.9;
+        const height = screen.availHeight * 0.9;
+        const left = (screen.availWidth - width) / 2;
+        const top = (screen.availHeight - height) / 2;
 
-            let html = `
+        const barcodeHTML = document.querySelector("#barcodeScreen").innerHTML;
+
+        const html = `
         <html>
             <head>
-                <link rel='stylesheet' href='/Content/Barcode.css'>
+                <link rel="stylesheet" href="/Content/Barcode.css">
                 <style>
                     body {
                         display: flex;
@@ -75,15 +78,22 @@
                 </style>
             </head>
             <body>
-                ${document.querySelector("#barcodeScreen").innerHTML}
+                <div id="barcodeScreen">
+                    ${barcodeHTML}
+                </div>
             </body>
-        </html>`;
+        </html>
+    `;
 
-            const printWin = window.open('', '', `width=${width},height=${height},top=${top},left=${left},resizable=yes`);
-            printWin.document.write(html);
-            printWin.document.close();
-            printWin.focus(); // Bring to front
-            printWin.print();
-            printWin.close();
-        };
+        const features = `width=${width},height=${height},top=${top},left=${left},resizable=yes,scrollbars=no`;
+        const printWin = window.open('', '', features);
+
+        printWin.document.write(html);
+        printWin.document.close();
+        printWin.focus();
+        printWin.print();
+        printWin.close();
+    };
+
+
 </script>
