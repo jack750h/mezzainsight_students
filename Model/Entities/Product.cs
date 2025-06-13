@@ -52,6 +52,9 @@ namespace Model
         [Display(Name = "Maximum Weight (kg)")]
         public decimal ProdMaxWgt { get; set; }
 
+        [Display(Name = "Target Weight (kg)")]
+        public decimal ProdTargetWgt { get; set; }
+
         [Display(Name = "Group Type")]
         public string GroupType { get; set; }
 

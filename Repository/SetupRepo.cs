@@ -198,6 +198,7 @@ namespace Repository
                 new ParmStruct("@Tare", SqlDbType.Decimal, 0, Convert.ToDecimal(info.Tare), ParameterDirection.Input),
                 new ParmStruct("@ProdMinWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMinWgt), ParameterDirection.Input),
                 new ParmStruct("@ProdMaxWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMaxWgt), ParameterDirection.Input),
+                new ParmStruct("@ProdTargetWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdTargetWgt), ParameterDirection.Input),
                 new ParmStruct("GroupType", SqlDbType.VarChar, 10, info.GroupType, ParameterDirection.Input),
                 new ParmStruct("Allergen", SqlDbType.VarChar, 75, info.Allergen, ParameterDirection.Input)
             };
@@ -228,6 +229,7 @@ namespace Repository
                 new ParmStruct("@Tare", SqlDbType.Decimal, 0, Convert.ToDecimal(info.Tare), ParameterDirection.Input),
                 new ParmStruct("@ProdMinWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMinWgt), ParameterDirection.Input),
                 new ParmStruct("@ProdMaxWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMaxWgt), ParameterDirection.Input),
+                new ParmStruct("@ProdTargetWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdTargetWgt), ParameterDirection.Input),
                 new ParmStruct("GroupType", SqlDbType.VarChar, 10, info.GroupType, ParameterDirection.Input),
                 new ParmStruct("Allergen", SqlDbType.VarChar, 75, info.Allergen, ParameterDirection.Input)
             };
@@ -254,6 +256,7 @@ namespace Repository
                 Tare = Convert.ToDecimal(row["Tare"]),
                 ProdMinWgt = Convert.ToDecimal(row["ProdMinWgt"]),
                 ProdMaxWgt = Convert.ToDecimal(row["ProdMaxWgt"]),
+                ProdTargetWgt = Convert.ToDecimal(row["ProdTargetWgt"]),
                 GroupType = row["GroupType"].ToString(),
                 Allergen = row["Allergen"].ToString(),
             };

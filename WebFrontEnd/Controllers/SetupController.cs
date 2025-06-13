@@ -437,6 +437,18 @@ namespace WebFrontEnd.Controllers
                 {
                     info.Tare = 0;
                 }
+                if (string.IsNullOrEmpty(info.ProdMinWgt.ToString()))
+                {
+                    info.ProdMinWgt = 0;
+                }
+                if (string.IsNullOrEmpty(info.ProdMaxWgt.ToString()))
+                {
+                    info.ProdMaxWgt = 0;
+                }
+                if (string.IsNullOrEmpty(info.ProdTargetWgt.ToString()))
+                {
+                    info.ProdTargetWgt = 0;
+                }
                 if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
                 {
                     info.GroupType = " ";
@@ -512,6 +524,18 @@ namespace WebFrontEnd.Controllers
                 if (string.IsNullOrEmpty(info.Tare.ToString()))
                 {
                     info.Tare = 0;
+                }
+                if (string.IsNullOrEmpty(info.ProdMinWgt.ToString()))
+                {
+                    info.ProdMinWgt = 0;
+                }
+                if (string.IsNullOrEmpty(info.ProdMaxWgt.ToString()))
+                {
+                    info.ProdMaxWgt = 0;
+                }
+                if (string.IsNullOrEmpty(info.ProdTargetWgt.ToString()))
+                {
+                    info.ProdTargetWgt = 0;
                 }
                 if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
                 {
