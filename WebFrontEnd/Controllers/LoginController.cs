@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.Mvc;
+using WebFrontEnd.Models;
+using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
@@ -116,160 +118,220 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
-        public ActionResult ManageAccounts()
+        [RequiredAdmin]
+        public ActionResult ManageAccounts(int idQuery = 0, string userNameQuery = "",
+            string fullNameQuery = "", int accessIDQuery = 0, int page = 1, 
+            int pageSize = 10)
         {
-            if (Session["Username"] == null || (int)Session["Access"] > 1)
-                return RedirectToAction("NoPermission", "Login");
+            try
+            {
+                List<Login> filteredAccounts = new List<Login>();
 
-            return View(service.GetAccounts());
+                ViewBag.AccessLevels = service.GetAccessLevels();
+
+                filteredAccounts = service.GetAccounts();
+
+                userNameQuery = userNameQuery?.TrimStart() ?? "";
+                fullNameQuery = fullNameQuery?.TrimStart() ?? "";
+
+                bool searchDone = idQuery > 0 ||
+                    !string.IsNullOrEmpty(userNameQuery) ||
+                    !string.IsNullOrEmpty(fullNameQuery) ||
+                     accessIDQuery > 0;
+
+                ViewBag.SearchDone = searchDone;
+
+                if (idQuery > 0)
+                {
+                    filteredAccounts = filteredAccounts.Where(u =>
+                    u.UserID == idQuery).ToList();
+                }
+                else
+                {
+
+                    if (!string.IsNullOrEmpty(fullNameQuery))
+                    {
+                        filteredAccounts = filteredAccounts.Where(u =>
+                        u.FullName.Trim().ToLower().Contains(fullNameQuery.ToLower())).ToList();
+                    }
+                    
+                    if (!string.IsNullOrEmpty(userNameQuery))
+                    {
+                        filteredAccounts = filteredAccounts.Where(u =>
+                        u.Username.ToLower().Contains(userNameQuery.ToLower())).ToList();
+                    }
+
+                    if (accessIDQuery > 0)
+                    {
+                        filteredAccounts = filteredAccounts.Where(u =>
+                        u.AccessID == accessIDQuery).ToList();
+                    }
+
+
+                }
+                // Pagination
+                int totalItems = filteredAccounts.Count();
+                filteredAccounts = filteredAccounts.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+                ViewBag.Page = page;
+                ViewBag.PageSize = pageSize;
+                ViewBag.TotalItems = totalItems;
+
+                return View(new LoginFilterViewModel
+                {
+                    Accounts = filteredAccounts
+                });
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem retrieving the accounts, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+                return View();
+            }
         }
 
+        [RequiredAdmin]
         public ActionResult CreateAccount()
         {
-            if (Session["Username"] == null || (int)Session["Access"] > 1)
-                return RedirectToAction("NoPermission", "Login");
+            try
+            {
+                ViewBag.AccessLevels = service.GetAccessLevels();
 
-            ViewBag.AccessLevels = service.GetAccessLevels();
+                return View(new Login());
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem retrieving the access levels, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
 
-            return View(new Login());
+                return RedirectToAction("ManageAccounts");
+            }
         }
 
+        [RequiredAdmin]
         [HttpPost]
         public ActionResult CreateAccount(Login info)
         {
-            if (Session["Username"] == null || (int)Session["Access"] > 1)
-                return RedirectToAction("NoPermission", "Login");
-
-            ViewBag.AccessLevels = service.GetAccessLevels();
-            Regex email = new Regex(@".+\@.+\..+");
-
-            if (string.IsNullOrEmpty(info.Username) || string.IsNullOrWhiteSpace(info.Username) || info.Username.Length > 50)
-            {
-                ViewBag.Msg = "Username is required and cannot be more than 50 characters!";
-                return View(info);
-            }
             try
             {
-                if (service.DoesUsernameExist(info.Username))
+                ViewBag.AccessLevels = service.GetAccessLevels();
+
+                ModelHelpers.ReplaceNullStringsWithEmpty(info);
+
+                var validationResults = service.ValidateLogin(info);
+
+                if (!validationResults.Any())
                 {
-                    ViewBag.Msg = "Username already exists! Please try another.";
-                    return View(info);
+                    service.CreateAccount(info);
+                    TempData["Success"] = "Account created successfully.";
+                    return RedirectToAction("ManageAccounts");
                 }
+
+                foreach (var error in validationResults)
+                {
+                    foreach (var member in error.MemberNames.DefaultIfEmpty(""))
+                    {
+                        ModelState.AddModelError(member, error.ErrorMessage);
+                    }
+                }
+
+                return View(info);
             }
             catch (Exception ex)
             {
-                ViewBag.Msg = $"{ex.Message}{Environment.NewLine}There was a problem creating that account, please contact your system administrators!";
-                return View(info);
-            }
-            if (string.IsNullOrEmpty(info.FirstName) || string.IsNullOrWhiteSpace(info.FirstName) || info.FirstName.Length > 100)
-            {
-                ViewBag.Msg = "First Name is required and cannot be more than 100 characters!";
-                return View(info);
-            }
-            if (string.IsNullOrEmpty(info.LastName) || string.IsNullOrWhiteSpace(info.LastName) || info.LastName.Length > 100)
-            {
-                ViewBag.Msg = "Last Name is required and cannot be more than 100 characters!";
-                return View(info);
-            }
-            if (string.IsNullOrEmpty(info.EmailAddress) || string.IsNullOrWhiteSpace(info.EmailAddress) || !email.IsMatch(info.EmailAddress))
-            {
-                ViewBag.Msg = "Email Address is required and must be in a valid format!";
-                return View(info);
-            }
-            if (string.IsNullOrEmpty(info.Password) || string.IsNullOrWhiteSpace(info.Password))
-            {
-                ViewBag.Msg = "Password is required!";
-                return View(info);
-            }
-            if (string.IsNullOrEmpty(info.ConfirmPassword) || string.IsNullOrWhiteSpace(info.ConfirmPassword))
-            {
-                ViewBag.Msg = "Confirm Password is required!";
-                return View(info);
-            }
-            if (info.Password != info.ConfirmPassword)
-            {
-                ViewBag.Msg = "Passwords do not match!";
-                return View(info);
-            }
-            try
-            {
-                if (!service.CreateAccount(info))
-                {
-                    ViewBag.Msg = "There was a problem creating that account, please screenshot this entire page and submit a ticket at: https://advateksupport.azurewebsites.net/Home/";
-                    return View(info);
-                }
-            }
-            catch (Exception ex)
-            {
-                ViewBag.Msg = $"{ex.Message}{Environment.NewLine}There was a problem creating that account, please screenshot this entire page and submit a ticket at: https://advateksupport.azurewebsites.net/Home/";
-                return View(info);
-            }
+                TempData["Error"] = "There was a problem creating the account, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
 
-            return RedirectToAction("ManageAccounts");
+                return View(info);
+            }
         }
 
+        [RequiredAdmin]
         public ActionResult EditAccount(int userID)
         {
-            if (Session["Username"] == null || (int)Session["Access"] > 1)
-                return RedirectToAction("NoPermission", "Login");
-
-            ViewBag.AccessLevels = service.GetAccessLevels();
-
-            return View(service.GetAccount(userID));
-        }
-
-        [HttpPost]
-        public ActionResult EditAccount(Login info)
-        {
-            if (Session["Username"] == null || (int)Session["Access"] > 1)
-                return RedirectToAction("NoPermission", "Login");
-
-            ViewBag.AccessLevels = service.GetAccessLevels();
-            Regex email = new Regex(@".+\@.+\..+");
-
-            if (string.IsNullOrEmpty(info.FirstName) || string.IsNullOrWhiteSpace(info.FirstName) || info.FirstName.Length > 100)
-            {
-                ViewBag.Msg = "First Name is required and cannot be more than 100 characters!";
-                return View(info);
-            }
-            if (string.IsNullOrEmpty(info.LastName) || string.IsNullOrWhiteSpace(info.LastName) || info.LastName.Length > 100)
-            {
-                ViewBag.Msg = "Last Name is required and cannot be more than 100 characters!";
-                return View(info);
-            }
-            if (string.IsNullOrEmpty(info.EmailAddress) || string.IsNullOrWhiteSpace(info.EmailAddress) || !email.IsMatch(info.EmailAddress))
-            {
-                ViewBag.Msg = "Email Address is required and must be in a valid format!";
-                return View(info);
-            }
-            if (!string.IsNullOrEmpty(info.Password) || !string.IsNullOrWhiteSpace(info.Password))
-            {
-                if (string.IsNullOrEmpty(info.ConfirmPassword) || string.IsNullOrWhiteSpace(info.ConfirmPassword))
-                {
-                    ViewBag.Msg = "Confirm Password is required!";
-                    return View(info);
-                }
-                if (info.Password != info.ConfirmPassword)
-                {
-                    ViewBag.Msg = "Passwords do not match!";
-                    return View(info);
-                }
-            }
             try
             {
-                if (!service.EditAccount(info))
+                ViewBag.AccessLevels = service.GetAccessLevels();
+
+                var model = service.GetAccount(userID);
+
+                var login = new LoginEditViewModel
                 {
-                    ViewBag.Msg = "There was a problem saving that account, please screenshot this entire page and submit a ticket at: https://advateksupport.azurewebsites.net/Home/";
-                    return View(info);
-                }
+                    UserID = model.UserID,
+                    Username = model.Username,
+                    FirstName = model.FirstName,
+                    LastName = model.LastName,
+                    EmailAddress = model.EmailAddress,
+                    AccessID = model.AccessID,
+                    AccessName = model.AccessName,
+                    LastLoggedIn = model.LastLoggedIn,
+                    SecretKey = model.SecretKey,
+                    IsAuthEnabled = model.IsAuthEnabled
+                };
+
+                return View(login);
             }
             catch (Exception ex)
             {
-                ViewBag.Msg = $"{ex.Message}{Environment.NewLine}There was a problem saving that account, please screenshot this entire page and submit a ticket at: https://advateksupport.azurewebsites.net/Home/";
+                TempData["Error"] = "There was a problem retrieving the access levels, " +
+                    "please contact your system administrators.";
+                Console.Write(ex.ToString());
+
+                return RedirectToAction("ManageAccounts");
+            }
+        }
+
+        [RequiredAdmin]
+        [HttpPost]
+        public ActionResult EditAccount(LoginEditViewModel info)
+        {
+            try
+            {
+                ViewBag.AccessLevels = service.GetAccessLevels();
+
+                var login = new Login
+                {
+                    UserID = info.UserID,
+                    Username = info.Username,
+                    FirstName = info.FirstName,
+                    LastName = info.LastName,
+                    EmailAddress = info.EmailAddress,
+                    Password = info.Password,
+                    ConfirmPassword = info.ConfirmPassword,
+                    AccessID = info.AccessID,
+                    LastLoggedIn = info.LastLoggedIn,
+                    SecretKey = info.SecretKey,
+                    IsAuthEnabled = info.IsAuthEnabled
+                };
+
+                ModelHelpers.ReplaceNullStringsWithEmpty(login);
+
+                login = service.EditAccount(login);
+
+                if (login.Errors.Count == 0)
+                {
+                    TempData["Success"] = "Account edited successfully.";
+                    return RedirectToAction("ManageAccounts");
+                }
+
+                info.Errors = login.Errors;
+
                 return View(info);
             }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem editing the account, " +
+                    "please contact your system administrators.";
+                Console.Write(ex.ToString());
 
-            return RedirectToAction("ManageAccounts");
+                return View(info);
+            }
         }
     }
 }

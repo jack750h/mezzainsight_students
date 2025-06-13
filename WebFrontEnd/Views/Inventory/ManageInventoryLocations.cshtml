@@ -54,7 +54,7 @@
                                 </div>
 
                                 <div class="row">
-                                    <div class="d-flex justify-content-center" style="margin: 0 auto;">
+                                    <div class="d-flex justify-content-center my-2" style="margin: 0 auto;">
                                         <button type="submit" class="btn btn-sitecolor" style="margin: 8px;">
                                             <i class="fas fa-search me-2"></i>Search
                                         </button>
@@ -68,18 +68,6 @@
                     </div>
                 </div>
             </div>
-
-            @{
-                var msg = ViewBag.ErrorMsg as string;
-            }
-
-            @if (!string.IsNullOrEmpty(msg))
-            {
-                <div id="errorSearchAlert" class="alert alert-danger alert-dismissible fade show" role="alert">
-                    @msg
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            }
 
             <div class="card border table-responsive">
                 <table class="table table-striped text-center">
@@ -96,7 +84,7 @@
                         </tr>
                     </thead>
 
-                    @if (TempData["Error"] == null)
+                    @if (Model != null)
                     {
                         if (Model.InventoryLocations.Count > 0)
                         {
