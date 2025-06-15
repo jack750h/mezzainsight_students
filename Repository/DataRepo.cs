@@ -131,6 +131,32 @@ namespace Repository
             }
         }
 
+        //public InsertResult InsertPalletLocation(PalletLocation info)
+        //{
+        //    List<ParmStruct> parms = new List<ParmStruct>()
+        //    {
+        //        new ParmStruct("@PalletLocationID", SqlDbType.Int, 0, info.PalletLocationID, ParameterDirection.Input),
+        //        new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
+        //        new ParmStruct("@LocationID", SqlDbType.Int, 0, info.LocationID, ParameterDirection.Input),
+        //        new ParmStruct("@ScanDateTime", SqlDbType.VarChar, 200, info.ScanDateTime, ParameterDirection.Input),
+        //        new ParmStruct("@DeleteFlag", SqlDbType.Bit, 0, info.DeleteFlag, ParameterDirection.Input),
+        //        new ParmStruct("@DeleteReason", SqlDbType.VarChar, 200, info.DeleteReason, ParameterDirection.Input)
+        //    };
+
+        //    try
+        //    {
+        //        int rowsAffected = db.SendData("spInsertAPIPalletLocation", parms);
+        //        return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+        //    }
+        //    catch (SqlException ex)
+        //    {
+        //        if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+        //            return InsertResult.AlreadyExists;
+        //        else
+        //            return InsertResult.OtherFailure;
+        //    }
+        //}
+
         public InsertResult InsertPalletLocation(PalletLocation info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
@@ -140,20 +166,34 @@ namespace Repository
                 new ParmStruct("@LocationID", SqlDbType.Int, 0, info.LocationID, ParameterDirection.Input),
                 new ParmStruct("@ScanDateTime", SqlDbType.VarChar, 200, info.ScanDateTime, ParameterDirection.Input),
                 new ParmStruct("@DeleteFlag", SqlDbType.Bit, 0, info.DeleteFlag, ParameterDirection.Input),
-                new ParmStruct("@DeleteReason", SqlDbType.VarChar, 200, info.DeleteReason, ParameterDirection.Input)
+                new ParmStruct("@DeleteReason", SqlDbType.VarChar, 200, info.DeleteReason, ParameterDirection.Input),
+                new ParmStruct("@Result", SqlDbType.Int, 0, null, ParameterDirection.Output)
             };
 
             try
             {
-                int rowsAffected = db.SendData("spInsertAPIPalletLocation", parms);
-                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+                //int rowsAffected = db.SendData("spInsertAPIPalletLocation", parms);
+                //return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+                db.SendData("spInsertAPIPalletLocation", parms);
+                int resultCode = (int)(parms.First(p => p.Name == "@Result").Value ?? -1);
+
+                switch (resultCode)
+                {
+                    case 1:
+                        return InsertResult.Success;
+                    case 2:
+                        return InsertResult.Success;
+                    case -1:
+                        return InsertResult.OtherFailure;
+                    default:
+                        return InsertResult.OtherFailure;
+                }
             }
             catch (SqlException ex)
             {
-                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
-                    return InsertResult.AlreadyExists;
-                else
-                    return InsertResult.OtherFailure;
+                // Log ex.Message and ex.Number
+                Console.WriteLine($"SQL Error: {ex.Number} - {ex.Message}");
+                return ex.Number == 2627 || ex.Number == 2601 ? InsertResult.AlreadyExists : InsertResult.OtherFailure;
             }
         }
 
