@@ -20,9 +20,140 @@ namespace WebFrontEnd.Controllers
         private readonly LookupsService lookups = new LookupsService();
         private readonly ITimeZoneDateTimeProvider _timeProvider = new AtlanticDateTimeProvider();
 
-        public ActionResult ManageInventory()
+        public ActionResult ManageInventory(InventoryFilterViewModel vm,
+            int activePage = 1, int activePageSize = 10, int deletedPage = 1, 
+            int deletedPageSize = 10)
         {
-            return View(service.GetInventory());
+            try
+            {
+                var model = service.GetInventory();
+
+                #region Active Inventory
+                List<Inventory> filteredActiveInventories = new List<Inventory>();
+                filteredActiveInventories = model.Where(i => !i.DeleteFlag).ToList();
+
+                vm.APalletNumberQuery = vm.APalletNumberQuery?.TrimStart() ?? "";
+                vm.AProductQuery = vm.AProductQuery?.TrimStart() ?? "";
+                vm.ALocationQuery = vm.ALocationQuery?.TrimStart() ?? "";
+                vm.AScanDateQuery = vm.AScanDateQuery?.TrimStart() ?? "";
+
+                bool activeSearchDone = vm.ATareWeightQuery > 0 || vm.ARemainingNetWeightQuery > 0 || 
+                    !string.IsNullOrEmpty(vm.APalletNumberQuery) ||
+                    !string.IsNullOrEmpty(vm.AProductQuery) ||
+                    !string.IsNullOrEmpty(vm.ALocationQuery) ||
+                    !string.IsNullOrEmpty(vm.AScanDateQuery);
+
+                ViewBag.ActiveSearchDone = activeSearchDone;
+
+                if (vm.ATareWeightQuery > 0)
+                {
+                    filteredActiveInventories = filteredActiveInventories.Where(i => 
+                    i.TareWeight == vm.ATareWeightQuery).ToList();
+                }
+
+                if (vm.ARemainingNetWeightQuery > 0)
+                {
+                    filteredActiveInventories = filteredActiveInventories.Where(i =>
+                    i.RemainingNetWeight == vm.ARemainingNetWeightQuery).ToList();
+                }
+
+                if (!string.IsNullOrEmpty(vm.APalletNumberQuery))
+                {
+                    filteredActiveInventories = filteredActiveInventories.Where(i =>
+                    i.PalletNumber.ToLower().Contains(vm.APalletNumberQuery.ToLower())).ToList();
+                }
+
+                if (!string.IsNullOrEmpty(vm.AProductQuery))
+                    {
+                        filteredActiveInventories = filteredActiveInventories.Where(i =>
+                        i.ProductName.ToLower().Contains(vm.AProductQuery.ToLower())).ToList();
+                    }
+
+                if (!string.IsNullOrEmpty(vm.ALocationQuery))
+                {
+                    filteredActiveInventories = filteredActiveInventories.Where(i =>
+                    i.LocationName.ToLower().Contains(vm.ALocationQuery.ToLower())).ToList();
+                }
+
+                if (!string.IsNullOrEmpty(vm.AScanDateQuery))
+                {
+                    filteredActiveInventories = filteredActiveInventories.Where(i =>
+                    i.ScanDateTime.ToLower().Contains(vm.AScanDateQuery.ToLower())).ToList();
+                }
+
+                // Pagination Active Inventory
+                int totalActiveItems = filteredActiveInventories.Count();
+                filteredActiveInventories = filteredActiveInventories.Skip((activePage - 1) * activePageSize).Take(activePageSize).ToList();
+
+                ViewBag.ActivePage = activePage;
+                ViewBag.ActivePageSize = activePageSize;
+                ViewBag.TotalActiveItems = totalActiveItems;
+                #endregion
+
+                #region Deleted Inventory
+                List<Inventory> filteredDeletedInventories = new List<Inventory>();
+                filteredDeletedInventories = model.Where(i => i.DeleteFlag).ToList();
+
+                vm.DPalletNumberQuery = vm.DPalletNumberQuery?.TrimStart() ?? "";
+                vm.DProductQuery = vm.DProductQuery?.TrimStart() ?? "";
+                vm.DScanDateQuery = vm.DScanDateQuery?.TrimStart() ?? "";
+                vm.DReasonQuery = vm.DReasonQuery?.TrimStart() ?? "";
+
+                bool deletedSearchDone = !string.IsNullOrEmpty(vm.DPalletNumberQuery) ||
+                    !string.IsNullOrEmpty(vm.DProductQuery) ||
+                    !string.IsNullOrEmpty(vm.DScanDateQuery) ||
+                    !string.IsNullOrEmpty(vm.DReasonQuery);
+
+                ViewBag.DeletedSearchDone = deletedSearchDone;
+
+                if (!string.IsNullOrEmpty(vm.DPalletNumberQuery))
+                {
+                    filteredDeletedInventories = filteredDeletedInventories.Where(i =>
+                    i.PalletNumber.ToLower().Contains(vm.DPalletNumberQuery.ToLower())).ToList();
+                }
+
+                if (!string.IsNullOrEmpty(vm.DProductQuery))
+                {
+                    filteredDeletedInventories = filteredDeletedInventories.Where(i =>
+                    i.ProductName.ToLower().Contains(vm.DProductQuery.ToLower())).ToList();
+                }
+
+                if (!string.IsNullOrEmpty(vm.DScanDateQuery))
+                {
+                    filteredDeletedInventories = filteredDeletedInventories.Where(i =>
+                    i.ScanDateTime.ToLower().Contains(vm.DScanDateQuery.ToLower())).ToList();
+                }
+
+                if (!string.IsNullOrEmpty(vm.DReasonQuery))
+                {
+                    filteredDeletedInventories = filteredDeletedInventories.Where(i =>
+                    i.DeleteReason.ToLower().Contains(vm.DReasonQuery.ToLower())).ToList();
+                }
+
+                // Pagination Deleted Inventory
+                int totalDeletedItems = filteredDeletedInventories.Count();
+                filteredDeletedInventories = filteredDeletedInventories.Skip((deletedPage - 1) * deletedPageSize).Take(deletedPageSize).ToList();
+
+                ViewBag.DeletedPage = deletedPage;
+                ViewBag.DeletedPageSize = deletedPageSize;
+                ViewBag.TotalDeletedItems = totalDeletedItems;
+                #endregion
+
+                return View(new InventoryFilterViewModel
+                {
+                    ActiveInventory = filteredActiveInventories,
+                    DeletedInventory = filteredDeletedInventories,
+                });
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem retrieving the active and deleted inventory, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+
+                return View();
+            }
         }
 
         public ActionResult ManageInventoryLocations(int idQuery = 0, string descQuery = "", 

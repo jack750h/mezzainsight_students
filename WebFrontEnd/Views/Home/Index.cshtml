@@ -82,7 +82,7 @@
             </div>
             <div class="modal-body text-center">
                 <div class="card-group">
-                    <div class="card  text-center">
+                    <div class="card  text-center card-hover">
                         <div class="card-body">
                             <i class="fas fa-warehouse fa-3x sitecolor"></i>
                             @Html.ActionLink("Go", "ManageInventory", "Inventory", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
@@ -93,7 +93,7 @@
                 </div>
                 <br />
                 <div class="card-group">
-                    <div class="card  text-center">
+                    <div class="card  text-center card-hover">
                         <div class="card-body">
                             <i class="fas fa-box fa-3x sitecolor"></i>
                             @Html.ActionLink("Go", "InventoryProducts", "Inventory", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
@@ -118,7 +118,7 @@
             </div>
             <div class="modal-body text-center">
                 <div class="card-group">
-                    <div class="card  text-center">
+                    <div class="card  text-center card-hover">
                         <div class="card-body">
                             <i class="fas fa-calendar-days fa-3x sitecolor"></i>
                             @Html.ActionLink("Go", "ProductionByDates", "Production", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
@@ -129,7 +129,7 @@
                 </div>
                 <br />
                 <div class="card-group">
-                    <div class="card  text-center">
+                    <div class="card  text-center card-hover">
                         <div class="card-body">
                             <i class="fas fa-door-open fa-3x sitecolor"></i>
                             @Html.ActionLink("Go", "ProductionByRoomAndDates", "Production", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
@@ -222,41 +222,37 @@
     </div>
 </div>
 
-<div class="modal fade" id="shippingModal" tabindex="-1" aria-labelledby="shippingModal" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+<div class="modal fade" id="shippingModal" tabindex="-1" aria-labelledby="shippingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="shippingModal">
-                    <i class="fas fa-cogs me-2 sitecolor"></i><b>Shipping</b>
+                <h5 class="modal-title" id="shippingModalLabel">
+                    <i class="fas fa-industry me-2 sitecolor"></i><b>Manage Shipping</b>
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">
-                <div class="row d-flex align-items-stretch">
-                    <div class="col-md-6 d-flex">
-                        <div class="card text-center flex-fill card-hover">
-                            <div class="card-body">
-                                <i class="fa-solid fa-right-left-large fa-3x sitecolor"></i>
-                                @Html.ActionLink("Go", "ListOrders", "Shipping", null, new { @class = "stretched-link", @style = "background: transparent; border: none !important; font-size: 0;" })
-                                <h5 class="card-title" style="margin-top: 12px;">Manage Orders</h5>
-                                <p class="card-text">View, add, edit, enable and disable Orders.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6 d-flex">
-                        <div class="card text-center flex-fill card-hover">
-                            <div class="card-body">
-                                <i class="fas fa-hand-holding-dollar fa-3x sitecolor"></i>
-                                @Html.ActionLink("Go", "ListShippingReports", "Shipping", null, new { @class = "stretched-link", @style = "background: transparent; border: none !important; font-size: 0;" })
-                                <h5 class="card-title" style="margin-top: 12px;">Manage Shipping Reports</h5>
-                                <p class="card-text">View Shipping Reports</p>
-                            </div>
+            <div class="modal-body text-center">
+                <div class="card-group">
+                    <div class="card  text-center card-hover">
+                        <div class="card-body">
+                            <i class="fa-solid fa-right-left-large fa-3x sitecolor"></i>
+                            @Html.ActionLink("Go", "ListOrders", "Shipping", null, new { @class = "stretched-link", @style = "background: transparent; border: none !important; font-size: 0;" })
+                            <h5 class="card-title" style="margin-top: 12px;">Manage Orders</h5>
+                            <p class="card-text">View, add, edit, enable and disable Orders.</p>
                         </div>
                     </div>
                 </div>
-
-  
+                <br />
+                <div class="card-group">
+                    <div class="card  text-center card-hover">
+                        <div class="card-body">
+                            <i class="fas fa-hand-holding-dollar fa-3x sitecolor"></i>
+                            @Html.ActionLink("Go", "ListShippingReports", "Shipping", null, new { @class = "stretched-link", @style = "background: transparent; border: none !important; font-size: 0;" })
+                            <h5 class="card-title" style="margin-top: 12px;">Manage Shipping Reports</h5>
+                            <p class="card-text">View Shipping Reports</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
