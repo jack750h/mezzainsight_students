@@ -2,108 +2,77 @@
     ViewBag.Title = "Home";
 }
 
-<div class="card">
-    <div class="card-body">
-        <div class="row g-4">
-            <div class="col-md-6">
-                <div class="card text-center card-hover h-100">
-                    <div class="card-body d-flex flex-column justify-content-center">
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#inventoryModal" class="stretched-link">
-                            <i class="fas fa-boxes-stacked fa-5x sitecolor"></i>
-                        </a>
-                        <h4 class="card-title mt-3">Manage Inventory</h4>
-                        <p class="card-text">View and export inventory reports for precise stock management.</p>
-                    </div>
-                </div>
-            </div>
 
-            <div class="col-md-6">
-                <div class="card text-center card-hover h-100">
-                    <div class="card-body d-flex flex-column justify-content-center">
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#productionModal" class="stretched-link">
-                            <i class="fas fa-industry fa-5x sitecolor"></i>
-                        </a>
-                        <h4 class="card-title mt-3">Manage Production</h4>
-                        <p class="card-text">View detailed production data and export reports for better insights and decision-making.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6">
-                <div class="card text-center card-hover h-100">
-                    <div class="card-body d-flex flex-column justify-content-center">
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#shippingModal" class="stretched-link">
-                            <i class="fas fa-cogs fa-5x sitecolor"></i>
-                        </a>
-                        <h4 class="card-title mt-3">Manage Shipping</h4>
-                        <p class="card-text">View detailed shipping data.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card text-center card-hover h-100">
-                    <div class="card-body d-flex flex-column justify-content-center">
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#setupModal" class="stretched-link">
-                            <i class="fas fa-cogs fa-5x sitecolor"></i>
-                        </a>
-                        <h4 class="card-title mt-3">Setup</h4>
-                        <p class="card-text">Configure system settings and manage various setup options.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="card-footer border-dark text-muted text-center">
-        @if (ViewBag.Username != null)
-        {
-            if (ViewBag.LastLoggedIn == null)
-            {
-                <span>You have not previously logged in.</span>
-            }
-            else
-            {
-                <span>Your last login was: <strong><em>@ViewBag.LastLoggedIn.ToString("MMMM dd, yyyy hh:mm tt")</em></strong></span>
-            }
-        }
-        else
-        {
-            <span class="text-danger">You are not currently logged in!</span>
-        }
-    </div>
-</div>
 
 @if (ViewBag.Username != null)
 {
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-        <div class="col">
-            <div class="card border-dark text-center h-100">
-                <div class="card-body">
-                    <i class="fa-solid fa-boxes-stacked fa-3x mb-3"></i>
-                    @Html.ActionLink("Go", "ManageInventory", "Inventory", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
-                    <h5 class="card-title">Manage Inventory</h5>
-                    <p class="card-text">View and export inventory reports for precise stock management.</p>
+    <div class="card">
+        <div class="card-body">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card text-center card-hover h-100">
+                        <div class="card-body d-flex flex-column justify-content-center">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#inventoryModal" class="stretched-link">
+                                <i class="fas fa-boxes-stacked fa-5x sitecolor"></i>
+                            </a>
+                            <h4 class="card-title mt-3">Manage Inventory</h4>
+                            <p class="card-text">View and export inventory reports for precise stock management.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card text-center card-hover h-100">
+                        <div class="card-body d-flex flex-column justify-content-center">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#productionModal" class="stretched-link">
+                                <i class="fas fa-industry fa-5x sitecolor"></i>
+                            </a>
+                            <h4 class="card-title mt-3">Manage Production</h4>
+                            <p class="card-text">View detailed production data and export reports for better insights and decision-making.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card text-center card-hover h-100">
+                        <div class="card-body d-flex flex-column justify-content-center">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#shippingModal" class="stretched-link">
+                                <i class="fas fa-cogs fa-5x sitecolor"></i>
+                            </a>
+                            <h4 class="card-title mt-3">Manage Shipping</h4>
+                            <p class="card-text">View detailed shipping data.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card text-center card-hover h-100">
+                        <div class="card-body d-flex flex-column justify-content-center">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#setupModal" class="stretched-link">
+                                <i class="fas fa-cogs fa-5x sitecolor"></i>
+                            </a>
+                            <h4 class="card-title mt-3">Setup</h4>
+                            <p class="card-text">Configure system settings and manage various setup options.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col">
-            <div class="card border-dark text-center h-100">
-                <div class="card-body">
-                    <i class="fa-solid fa-industry fa-3x mb-3"></i>
-                    @Html.ActionLink("Go", "ManageProduction", "Production", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
-                    <h5 class="card-title">Manage Production</h5>
-                    <p class="card-text">View detailed production data and export reports for better insights and decision-making.</p>
-                </div>
-            </div>
-        </div>
-        <div class="col">
-            <div class="card border-dark text-center h-100">
-                <div class="card-body">
-                    <i class="fa-solid fa-cogs fa-3x mb-3"></i>
-                    @Html.ActionLink("Go", "Index", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
-                    <h5 class="card-title">Setup</h5>
-                    <p class="card-text">Configure system settings and manage various setup options.</p>
-                </div>
-            </div>
+        <div class="card-footer border-dark text-muted text-center">
+            @if (ViewBag.Username != null)
+            {
+                if (ViewBag.LastLoggedIn == null)
+                {
+                    <span>You have not previously logged in.</span>
+                }
+                else
+                {
+                    <span>Your last login was: <strong><em>@ViewBag.LastLoggedIn.ToString("MMMM dd, yyyy hh:mm tt")</em></strong></span>
+                }
+            }
+            else
+            {
+                <span class="text-danger">You are not currently logged in!</span>
+            }
         </div>
     </div>
 }
