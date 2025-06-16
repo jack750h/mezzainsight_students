@@ -15,8 +15,6 @@
 </head>
 
 <body>
-    @if (Session["Access"] != null && (int)Session["Access"] != 0)
-    {
         <nav class="navbar navbar-expand-lg bg-body">
             <div class="container-fluid">
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -29,94 +27,97 @@
                         </a>
                     </span>
 
-                    <ul class="navbar-nav mb-2 mb-lg-0 me-auto">
-                        <li class="nav-item dropdown" style="margin: auto 0;">
-                            <a class="nav-link dropdown-toggle" href="#" role="button"
-                               data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="fa-solid fa-box"></i> Suppliers
-                            </a>
-                            <ul class="dropdown-menu">
-                                <li>
-                                    <a href="@Url.Action("ListSuppliers", "Setup", new { area = "" })"
-                                       class="dropdown-item">
-                                        <i class="bi bi-list"></i> View Suppliers
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="@Url.Action("CreateSupplier", "Setup", new { area = "" })"
-                                       class="dropdown-item">
-                                        <i class="bi bi-plus-circle"></i> Create New Supplier
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-
-                        <li class="nav-item dropdown" style="margin: auto 0;">
-                            <a class="nav-link dropdown-toggle" href="#" role="button"
-                               data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="fas fa-people-group"></i> Clients
-                            </a>
-                            <ul class="dropdown-menu">
-                                <li>
-                                    <a href="@Url.Action("ListClients", "Setup", new { area = "" })"
-                                       class="dropdown-item">
-                                        <i class="bi bi-list"></i> View Clients
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="@Url.Action("CreateClient", "Setup", new { area = "" })"
-                                       class="dropdown-item">
-                                        <i class="bi bi-plus-circle"></i> Create New Client
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-
-                        <li class="nav-item dropdown" style="margin: auto 0;">
-                            <a class="nav-link dropdown-toggle" href="#" role="button"
-                               data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="fas fa-location-crosshairs"></i> Inventory Locations
-                            </a>
-                            <ul class="dropdown-menu">
-                                <li>
-                                    <a href="@Url.Action("ManageInventoryLocations", "Inventory", new { area = "" })"
-                                       class="dropdown-item">
-                                        <i class="bi bi-list"></i> View Inventory Locations
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="@Url.Action("AddInventoryLocation", "Inventory", new { area = "" })"
-                                       class="dropdown-item">
-                                        <i class="bi bi-plus-circle"></i> Create New Inventory Location
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-
-                        @if ((int)Session["Access"] == 1)
-                        {
+                    @if (Session["Access"] != null)
+                    {
+                        <ul class="navbar-nav mb-2 mb-lg-0 me-auto">
                             <li class="nav-item dropdown" style="margin: auto 0;">
                                 <a class="nav-link dropdown-toggle" href="#" role="button"
                                    data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="fas fa-users-gear"></i> Accounts
+                                    <i class="fa-solid fa-box"></i> Suppliers
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li>
-                                        <a href="@Url.Action("ManageAccounts", "Login", new { area = "" })"
+                                        <a href="@Url.Action("ListSuppliers", "Setup", new { area = "" })"
                                            class="dropdown-item">
-                                            <i class="bi bi-list"></i> View Accounts
+                                            <i class="bi bi-list"></i> View Suppliers
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="@Url.Action("CreateAccount", "Login", new { area = "" })"
+                                        <a href="@Url.Action("CreateSupplier", "Setup", new { area = "" })"
                                            class="dropdown-item">
-                                            <i class="bi bi-plus-circle"></i> Create New Account
+                                            <i class="bi bi-plus-circle"></i> Create New Supplier
                                         </a>
                                     </li>
                                 </ul>
                             </li>
-                        }
-                    </ul>
+
+                            <li class="nav-item dropdown" style="margin: auto 0;">
+                                <a class="nav-link dropdown-toggle" href="#" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-people-group"></i> Clients
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a href="@Url.Action("ListClients", "Setup", new { area = "" })"
+                                           class="dropdown-item">
+                                            <i class="bi bi-list"></i> View Clients
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="@Url.Action("CreateClient", "Setup", new { area = "" })"
+                                           class="dropdown-item">
+                                            <i class="bi bi-plus-circle"></i> Create New Client
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown" style="margin: auto 0;">
+                                <a class="nav-link dropdown-toggle" href="#" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-location-crosshairs"></i> Inventory Locations
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a href="@Url.Action("ManageInventoryLocations", "Inventory", new { area = "" })"
+                                           class="dropdown-item">
+                                            <i class="bi bi-list"></i> View Inventory Locations
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="@Url.Action("AddInventoryLocation", "Inventory", new { area = "" })"
+                                           class="dropdown-item">
+                                            <i class="bi bi-plus-circle"></i> Create New Inventory Location
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            @if ((int)Session["Access"] == 1)
+                            {
+                                <li class="nav-item dropdown" style="margin: auto 0;">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button"
+                                       data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fas fa-users-gear"></i> Accounts
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a href="@Url.Action("ManageAccounts", "Login", new { area = "" })"
+                                               class="dropdown-item">
+                                                <i class="bi bi-list"></i> View Accounts
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="@Url.Action("CreateAccount", "Login", new { area = "" })"
+                                               class="dropdown-item">
+                                                <i class="bi bi-plus-circle"></i> Create New Account
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            }
+                        </ul>
+                    }
                 </div>
 
                 <div class="collapse navbar-collapse justify-content-end">
@@ -124,38 +125,36 @@
                         <li class="nav-item">
                             <a class="nav-link" href="https://www.ordermezza.com/"
                                target="_blank" rel="noopener noreferrer"
-                               title="Visit Spring Brook Farms website">
+                               title="Visit the Mezza website">
                                 <i class="fas fa-up-right-from-square"></i> Visit Website
                             </a>
                         </li>
-                        <li class="nav-item dropdown custom-user-dropdown" style="margin: auto 0;">
-                            <a class="nav-link dropdown-toggle" href="#" role="button"
-                               data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="fas fa-user-circle"></i> Hi, @Session["Username"]!
+                        @if (Session["Access"] != null)
+                        {
+                            <li class="nav-item dropdown custom-user-dropdown" style="margin: auto 0;">
+                                <a class="nav-link dropdown-toggle" href="#" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-user-circle"></i> Hi, @Session["Username"]!
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a href="@Url.Action("Index", "Login")"
+                                           class="dropdown-item">
+                                            <i class="fas fa-arrow-right-from-bracket"></i> Logout
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("Index", "Login")" class="btn btn-success border-dark pull-right text-right justify-content-end" style="float:right;">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                <span>
+                                    Login
+                                </span>
                             </a>
-                            <ul class="dropdown-menu dropdown-menu-end">
-                                <li>
-                                    <a href="@Url.Action("Index", "Login")"
-                                       class="dropdown-item">
-                                        <i class="fas fa-arrow-right-from-bracket"></i> Logout
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-            }
-            else
-            {
-                <div class="collapse navbar-collapse justify-content-end">
-                    <a href="@Url.Action("Index", "Login")" class="btn btn-success border-dark pull-right text-right justify-content-end" style="float:right;">
-                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                        <span>
-                            Login
-                        </span>
-                    </a>
-                </div>
-            }
+                        }
         </div>
     </nav>
 

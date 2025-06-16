@@ -12,7 +12,10 @@ C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\Mez
 C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\MezzaInsight_Students\Model\obj\Debug\Model.pdb
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\Model\bin\Debug\Model.dll
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\Model\bin\Debug\Model.pdb
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\Model\bin\Debug\Types.dll
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\Model\bin\Debug\Types.pdb
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\Model\obj\Debug\Model.csproj.AssemblyReference.cache
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\Model\obj\Debug\Model.csproj.CoreCompileInputs.cache
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\Model\obj\Debug\Model.csproj.Up2Date
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\Model\obj\Debug\Model.dll
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\Model\obj\Debug\Model.pdb

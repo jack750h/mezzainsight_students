@@ -347,6 +347,7 @@ C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\Mez
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\x86\SqlServerSpatial160.dll
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\x64\SqlServerSpatial160.dll
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Reports\ProductionReport.rdlc
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Reports\InventoryProductsReport.rdlc
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\WebFrontEnd.dll.config
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\WebFrontEnd.dll
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\WebFrontEnd.pdb
