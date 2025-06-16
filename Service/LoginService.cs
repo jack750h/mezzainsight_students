@@ -2,9 +2,11 @@
 using Repository;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Types;
 
 namespace Service
 {
@@ -47,19 +49,36 @@ namespace Service
             return repo.DoesUsernameExist(username);
         }
 
-        public bool CreateAccount(Login info)
+        public Login CreateAccount(Login info)
         {
             return repo.CreateAccount(info);
         }
 
-        public bool EditAccount(Login info)
+        public Login EditAccount(Login info)
         {
-            return repo.EditAccount(info);
+                return repo.EditAccount(info);
         }
 
         public bool UpdateSecretKey(int userID, string key)
         {
             return repo.UpdateSecretKey(userID, key);
         }
+
+        #region Validations
+        public List<ValidationResult> ValidateLogin(Login login)
+        {
+            var results = new List<ValidationResult>();
+
+            if (!string.IsNullOrWhiteSpace(login.Username) && login.UserID == 0)
+            {
+                if (DoesUsernameExist(login.Username))
+                {
+                    results.Add(new ValidationResult("This username is already taken. Please choose a different one.", new[] { nameof(login.Username) }));
+                }
+            }
+
+            return results;
+        }
+        #endregion
     }
 }

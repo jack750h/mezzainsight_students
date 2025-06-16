@@ -80,8 +80,16 @@ namespace Model
         [Display(Name = "Pallet Number")]
         public string PalletNumber { get; set; }
 
+        [Display(Name = "Product ID")]
+        public int ProductID { get; set; }
         [Display(Name = "Product Name")]
         public string ProductName { get; set; }
+
+        [Display(Name = "Tare Weight")]
+        public decimal TareWeight { get; set; }
+
+        [Display(Name = "Remaining Net Weight")]
+        public decimal RemainingNetWeight { get; set; }
 
         [Display(Name = "Location ID")]
         public int LocationID { get; set; }

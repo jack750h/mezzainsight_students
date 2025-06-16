@@ -24,4 +24,11 @@ namespace Types
         public SqlDbType DataType;
         public ParameterDirection Direction;
     }
+
+    public enum ErrorType
+    {
+        Model,
+        Business,
+        System
+    }
 }

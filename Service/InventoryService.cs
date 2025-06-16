@@ -2,6 +2,7 @@
 using Repository;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Linq;
 using System.Text;
@@ -39,14 +40,54 @@ namespace Service
             return repo.GetInventoryLocation(locationID);
         }
 
-        public bool InsertLocation(InventoryLocation info)
+        public InventoryLocation InsertLocation(InventoryLocation info)
         {
             return repo.InsertLocation(info);
         }
 
-        public bool UpdateLocation(InventoryLocation info)
+        public bool DoesLocationIDExist(int locationID)
+        {
+            return repo.DoesLocationIDExist(locationID);
+        }
+
+        public InventoryLocation UpdateLocation(InventoryLocation info)
         {
             return repo.UpdateLocation(info);
         }
+
+        #region Validations
+        public List<ValidationResult> ValidateInventoryLocation(InventoryLocation i)
+        {
+            var results = new List<ValidationResult>();
+            var context = new ValidationContext(i);
+            Validator.TryValidateObject(i, context, results, true);
+
+            if (i.LocationID > 0)
+            {
+                if (DoesLocationIDExist(i.LocationID))
+                {
+                    results.Add(new ValidationResult("This Location ID is already taken. Please choose a different one.", new[] { nameof(i.LocationID) }));
+                }
+            }
+
+            return results;
+        }
+
+        //public List<ValidationResult> ValidateUpdateInventoryLocation(InventoryLocation i)
+        //{
+        //    List<ValidationResult> results = new List<ValidationResult>();
+        //    Validator.TryValidateObject(i, new ValidationContext(i), results, true);
+
+        //    if (i.LocationID > 0 && i.LocationID != i.StoredLocationID)
+        //    {
+        //        if (DoesLocationIDExist(i.LocationID))
+        //        {
+        //            results.Add(new ValidationResult("This Location ID is already taken. Please choose a different one.", new[] { nameof(i.LocationID) }));
+        //        }
+        //    }
+
+        //    return results;
+        //}
+        #endregion
     }
 }
