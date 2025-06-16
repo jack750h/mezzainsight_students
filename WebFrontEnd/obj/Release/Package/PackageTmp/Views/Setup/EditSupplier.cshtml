@@ -4,65 +4,87 @@
     ViewBag.Title = "Edit Supplier";
 }
 
-@Html.ActionLink("Back", "ListSuppliers", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
-<h2>Edit Supplier</h2>
-<br />
-@using (Html.BeginForm())
-{
-    @Html.AntiForgeryToken()
-    @Html.HiddenFor(Model => Model.SupplierID)
+<div class="card border">
+    <div class="card-body">
+        <div>
+            <a href="@Url.Action("ListSuppliers", "Setup")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                <i class="fas fa-arrow-left me-2"></i> Go Back
+            </a>
+        </div>
+        <h2 class="text-center my-4">Edit Supplier</h2>
 
-<div class="form-horizontal">
-    <div class="form-group">
-        @Html.LabelFor(model => model.SupplierName, htmlAttributes: new { @class = "control-label col" })
-        <div class="col">
-            @Html.EditorFor(model => model.SupplierName, new { htmlAttributes = new { @class = "form-control" } })
-        </div>
-    </div>
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(Model => Model.SupplierID)
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.SupplierAddress, htmlAttributes: new { @class = "control-label col" })
-        <div class="col">
-            @Html.EditorFor(model => model.SupplierAddress, new { htmlAttributes = new { @class = "form-control" } })
-        </div>
-    </div>
+    <div class="form-horizontal">
+        <div class="row">
+            <div class="form-group col-md-6 my-3">
+                @Html.LabelFor(model => model.SupplierName, htmlAttributes: new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.SupplierName, new { @class = "form-control border-dark" })
+                @Html.ValidationMessageFor(model => model.SupplierName, "", new { @class = "text-danger" })
+            </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.SupplierPhone, htmlAttributes: new { @class = "control-label col" })
-        <div class="col">
-            @Html.EditorFor(model => model.SupplierPhone, new { htmlAttributes = new { @class = "form-control" } })
-        </div>
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.SupplierEmail, htmlAttributes: new { @class = "control-label col" })
-        <div class="col">
-            @Html.EditorFor(model => model.SupplierEmail, new { htmlAttributes = new { @class = "form-control" } })
-        </div>
-    </div>
-    <br />
-    <div class="row align-items-center mb-3">
-        <div class="col-auto">
-            <label for="Enabled" class="control-label">
-                <i class="fas fa-toggle-on"></i> Enabled
-            </label>
-        </div>
-        <div class="col">
-            <div class="form-check form-switch">
-                @Html.CheckBoxFor(model => model.Enabled, new { @class = "form-check-input", id = "autoReEnableAlerts" })
-                <label class="form-check-label" for="autoReEnableAlerts"></label>
+            <div class="form-group col-md-6 my-3">
+                @Html.LabelFor(model => model.SupplierPhone, htmlAttributes: new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.SupplierPhone, new
+                {
+                    @class = "form-control border-dark",
+                    @id = "SupplierPhone",
+                    maxlength = "14"
+                })
+                @Html.ValidationMessageFor(model => model.SupplierPhone, "", new { @class = "text-danger" })
             </div>
         </div>
-    </div>
-    <br />
-    <div class="text-danger">
-        @ViewBag.Msg
-    </div>
-    <br />
-    <div class="form-group">
-        <div class="col">
-            <input type="submit" value="Save" class="btn btn-success" />
+
+        <div class="row">
+            <div class="form-group col-md-6 my-3">
+                @Html.LabelFor(model => model.SupplierEmail, htmlAttributes: new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.SupplierEmail, new { @class = "form-control border-dark" })
+                @Html.ValidationMessageFor(model => model.SupplierEmail, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6 my-3">
+                @Html.LabelFor(model => model.SupplierAddress, htmlAttributes: new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.SupplierAddress, new { @class = "form-control border-dark" })
+            </div>
+        </div>
+
+        <div class="form-group col-md-6 d-flex my-3 align-items-center">
+                <div class="form-check form-switch d-flex align-items-center ms-1">
+                    @Html.CheckBoxFor(model => model.Enabled, new
+                    {
+                        @class = "form-check-input border-dark",
+                        @id = "enabled"
+                    })
+                    @Html.LabelFor(model => model.Enabled, htmlAttributes: new
+                    {
+                        @class = "form-check-label fw-bold ms-2 mt-1",
+                        @for = "enabled"
+                    })
+                </div>
+            </div>
+
+        <div class="form-group text-center my-4">
+            <button type="submit" class="btn btn-sitecolor">
+                <i class="fas fa-save me-2"></i> Save
+            </button>
         </div>
     </div>
+        }
+    </div>
 </div>
+
+@section Scripts {
+    @Html.Partial("_ValidationScriptsPartial");
+
+    <script>
+        $(function () {
+            console.log("jQuery and mask loaded.");
+            $('#SupplierPhone').mask('(000) 000-0000');
+        });
+    </script>
 }
+
+
