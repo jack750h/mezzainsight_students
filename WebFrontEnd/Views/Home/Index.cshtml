@@ -2,9 +2,56 @@
     ViewBag.Title = "Home";
 }
 
-<div class="card border-dark my-4">
-    <div class="card-body text-center">
-        <p class="card-text">Welcome back, <strong>@(ViewBag.Username ?? "Guest")</strong>! <i class="fa-regular fa-face-laugh"></i></p>
+<div class="card">
+    <div class="card-body">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card text-center card-hover h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#inventoryModal" class="stretched-link">
+                            <i class="fas fa-boxes-stacked fa-5x sitecolor"></i>
+                        </a>
+                        <h4 class="card-title mt-3">Manage Inventory</h4>
+                        <p class="card-text">View and export inventory reports for precise stock management.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card text-center card-hover h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#productionModal" class="stretched-link">
+                            <i class="fas fa-industry fa-5x sitecolor"></i>
+                        </a>
+                        <h4 class="card-title mt-3">Manage Production</h4>
+                        <p class="card-text">View detailed production data and export reports for better insights and decision-making.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card text-center card-hover h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#shippingModal" class="stretched-link">
+                            <i class="fas fa-cogs fa-5x sitecolor"></i>
+                        </a>
+                        <h4 class="card-title mt-3">Manage Shipping</h4>
+                        <p class="card-text">View detailed shipping data.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card text-center card-hover h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#setupModal" class="stretched-link">
+                            <i class="fas fa-cogs fa-5x sitecolor"></i>
+                        </a>
+                        <h4 class="card-title mt-3">Setup</h4>
+                        <p class="card-text">Configure system settings and manage various setup options.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
     <div class="card-footer border-dark text-muted text-center">
         @if (ViewBag.Username != null)
