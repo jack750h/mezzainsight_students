@@ -137,7 +137,7 @@ namespace Repository
                 UnitID = Convert.ToInt32(row["UnitID"]),
                 Unit = row["Unit"].ToString(),
                 UnitQty = Convert.ToDecimal(row["UnitQty"]),
-                TypeName = row["MeasurementTypeName"].ToString(),
+                TypeName = row["TypeName"].ToString(),
                 Enabled = Convert.ToBoolean(row["Enabled"]),
                 BBD = Convert.ToInt32(row["BBD"]),
                 Tare = Convert.ToDecimal(row["Tare"])
