@@ -412,7 +412,7 @@ namespace WebFrontEnd.Controllers
             //}
             //else
             {
-                ViewBag.MeasurementType = lookups.GetMeasurementTypes();
+                ViewBag.MeasurementTypes = lookups.GetMeasurementTypes();
                 ViewBag.Units = recipeService.GetUnitTypes();
                 ViewBag.ProdCategory = lookups.GetProductCategorys().Where(c => c.Enabled);
                 return View(new Product());
@@ -495,7 +495,7 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult EditProduct(int productID)
+        public ActionResult EditProduct(int? productID)
         {
             if (Session["Username"] == null)
             {
@@ -503,10 +503,15 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
+                if (productID == null)
+                {
+                    return RedirectToAction("ListProduct");
+                }
+
                 ViewBag.MeasurementType = lookups.GetMeasurementTypes();
                 ViewBag.Units = recipeService.GetUnitTypes();
                 ViewBag.ProdCategory = lookups.GetProductCategorys();
-                return View(service.GetProduct(productID));
+                return View(service.GetProduct(productID.Value));
             }
         }
 
@@ -568,7 +573,7 @@ namespace WebFrontEnd.Controllers
                         return View(info);
                     }
 
-                    return RedirectToAction("ListProduct");
+                    return RedirectToAction("EditProduct", new { productID = info.ProductID });
                 }
 
                 return View(info);
@@ -627,7 +632,7 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult EditCategory(int CategoryID)
+        public ActionResult EditCategory(int? CategoryID)
         {
             if (Session["Username"] == null)
             {
@@ -635,8 +640,20 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
-                ViewBag.ProdCategory = lookups.GetProductCategorys().Where(c => c.Enabled);
-                return View(service.GetCategory(CategoryID));
+                if (CategoryID == null)
+                {
+                    return RedirectToAction("ListCategory");
+                }
+
+                var category = service.GetCategory(CategoryID.Value);
+
+                if (category == null)
+                {
+                    return RedirectToAction("ListCategory");
+                }
+
+                ViewBag.ProdCategory = lookups.GetProductCategorys();
+                return View(category);
             }
         }
 

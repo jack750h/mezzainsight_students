@@ -30,7 +30,7 @@ namespace Model
 
         [Required(ErrorMessage = "A measuring type is required.")]
         [Display(Name = "Measurement Type")]
-        public int MeasurementType { get; set; }
+        public int MeasurementTypeID { get; set; }
 
         [Display(Name = "Measuring Type Name")]
         public string TypeName { get; set; }

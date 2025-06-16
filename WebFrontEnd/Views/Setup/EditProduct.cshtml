@@ -144,9 +144,9 @@
 
     <div class="form-group">
         <div class="col">
-            @Html.LabelFor(model => model.MeasurementType, htmlAttributes: new { @class = "control-label col" })
-            @Html.DropDownListFor(model => model.MeasurementType, new SelectList(ViewBag.MeasurementType, "MeasurementTypeID", "TypeName", "MeasurementTypeID"), "-- Select a Measurement Type --", new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.MeasurementType, "", new { @class = "text-danger" })
+            @Html.LabelFor(model => model.MeasurementTypeID, htmlAttributes: new { @class = "control-label col" })
+            @Html.DropDownListFor(model => model.MeasurementTypeID, new SelectList(ViewBag.MeasurementType, "MeasurementTypeID", "TypeName", "MeasurementTypeID"), "-- Select a Measurement Type --", new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.MeasurementTypeID, "", new { @class = "text-danger" })
         </div>
         <div class="col">
             @Html.LabelFor(model => model.UnitID, htmlAttributes: new { @class = "control-label col" })
