@@ -92,10 +92,41 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+        //[Route("insertPalletLocation")]
+        //[HttpPost]
+        //public IHttpActionResult InsertPalletLocation([FromBody] PalletLocation info)
+        //{
+        //    try
+        //    {
+        //        var result = service.InsertPalletLocation(info);
+        //        switch (result)
+        //        {
+        //            case InsertResult.Success:
+        //                return Ok();
+        //            case InsertResult.AlreadyExists:
+        //                return Conflict();
+        //            case InsertResult.OtherFailure:
+        //                return BadRequest();
+        //            default:
+        //                return BadRequest();
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return InternalServerError(ex);
+        //    }
+        //}
+
         [Route("insertPalletLocation")]
         [HttpPost]
         public IHttpActionResult InsertPalletLocation([FromBody] PalletLocation info)
         {
+            if (info == null)
+                return BadRequest("Invalid or missing JSON payload.");
+
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
             try
             {
                 var result = service.InsertPalletLocation(info);

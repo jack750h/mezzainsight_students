@@ -91,18 +91,6 @@
                 </div>
             </div>
 
-            @{
-                var msg = ViewBag.ErrorMsg as string;
-            }
-
-            @if (!string.IsNullOrEmpty(msg))
-            {
-                <div id="errorSearchAlert" class="alert alert-danger alert-dismissible fade show" role="alert">
-                    @msg
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            }
-
             <div class="card border table-responsive">
                 <table class="table table-striped text-center">
                     <thead class="bg-black text-white">

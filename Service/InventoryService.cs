@@ -52,10 +52,7 @@ namespace Service
 
         public InventoryLocation UpdateLocation(InventoryLocation info)
         {
-            if(ValidateUpdateInventoryLocation(info))
-                return repo.UpdateLocation(info);
-
-            return info;
+            return repo.UpdateLocation(info);
         }
 
         #region Validations
@@ -74,20 +71,6 @@ namespace Service
             }
 
             return results;
-        }
-
-        public bool ValidateUpdateInventoryLocation(InventoryLocation i)
-        {
-            // Validate Entity
-            List<ValidationResult> results = new List<ValidationResult>();
-            Validator.TryValidateObject(i, new ValidationContext(i), results, true);
-
-            foreach (ValidationResult e in results)
-            {
-                i.AddError(new ValidationError(e.ErrorMessage, ErrorType.Model));
-            }
-
-            return i.Errors.Count == 0;
         }
 
         //public List<ValidationResult> ValidateUpdateInventoryLocation(InventoryLocation i)

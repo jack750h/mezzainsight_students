@@ -133,8 +133,6 @@ namespace WebFrontEnd.Controllers
             {
                 var model = service.GetInventoryLocation(locationID);
                 
-                //model.StoredLocationID = model.LocationID;
-
                 return View(model);
             }
             catch (Exception ex)
@@ -159,7 +157,7 @@ namespace WebFrontEnd.Controllers
 
                 if (info.Errors.Count == 0)
                 {
-                    TempData["Success"] = "Inventory Location edited successfully";
+                    TempData["Success"] = "Inventory Location edited successfully.";
                     return RedirectToAction("ManageInventoryLocations");
                 }
 

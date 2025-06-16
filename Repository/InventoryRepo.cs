@@ -138,7 +138,10 @@ namespace Repository
             {
                 PalletLocationID = Convert.ToInt32(row["PalletLocationID"]),
                 PalletNumber = row["PalletNumber"].ToString(),
-                ProductName = row["ProductName"].ToString(),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductName = Convert.ToInt32(row["ProductID"]).ToString() + " - " + row["ProductName"].ToString(),
+                TareWeight = Convert.ToDecimal(row["TareWeight"]),
+                RemainingNetWeight = Convert.ToDecimal(row["RemainingNetWeight"]),
                 LocationID = Convert.ToInt32(row["LocationID"]),
                 LocationName = Convert.ToInt32(row["LocationID"]).ToString() + " - " + row["LocationDescription"].ToString(),
                 ScanDateTime = row["ScanDateTime"].ToString(),

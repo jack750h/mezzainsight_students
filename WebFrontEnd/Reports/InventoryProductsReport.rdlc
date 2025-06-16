@@ -1643,7 +1643,6 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox32</rd:DefaultName>
-              <Top>0.30566in</Top>
               <Left>0.02588cm</Left>
               <Height>0.96449cm</Height>
               <Width>37.62188cm</Width>
@@ -1686,8 +1685,8 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox32</rd:DefaultName>
-              <Top>0.21166cm</Top>
-              <Left>0.02591cm</Left>
+              <Top>0.84695cm</Top>
+              <Left>0.06588cm</Left>
               <Height>0.96449cm</Height>
               <Width>37.62185cm</Width>
               <ZIndex>1</ZIndex>

@@ -1,15 +1,24 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap'); 
+﻿@import url('https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+:root {
+    --site-color: #4E2447;
+    --btn-bg-color: #919A3E;
+}
 
 html{
     height: 100%;
 }
 
 .navbar {
-    background-color: #4E2447 !important;
+    background-color: var(--site-color) !important;
 }
 
 .navbar-nav .nav-link {
     color: white !important;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='white' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
 }
 
 body {
@@ -23,7 +32,16 @@ body {
 
 footer {
     text-align: center;
+    background-color: white;
+    padding: 12px 0;
+    margin-top: 2px;
+    box-shadow: 3px 3px 10px #1b213c;
 }
+
+    footer p {
+        color: var(--site-color);
+        margin: 0;
+    }
 
 .custom-user-dropdown {
     margin-left: 0;
@@ -67,11 +85,7 @@ a {
 }
 
 hr {
-    color: #919A3E;
-}
-
-footer p {
-    color: #fff;
+    color: var(--btn-bg-color);
 }
 
 .control-label {
@@ -80,7 +94,7 @@ footer p {
 }
 
 .dropdown-menu .dropdown-item:hover {
-    background-color: #919A3E !important;
+    background-color: var(--btn-bg-color) !important;
 }
 
 .dropdown-menu .dropdown-item:focus, .dropdown-menu .dropdown-item:active {
@@ -118,11 +132,11 @@ h4 .card-title {
 }
 
 .sitecolor {
-    color: #4E2447;
+    color: var(--site-color);
 }
 
 .btn-sitecolor {
-    background-color: #919A3E;
+    background-color: var(--btn-bg-color);
     color: white;
 }
 
@@ -130,6 +144,29 @@ h4 .card-title {
         background-color: #A0A865;
         color: white;
     }
+
+.pagination .page-item .page-link {
+    color: var(--site-color) !important;
+    background-color: white !important;}
+
+.pagination .page-item.active .page-link {
+    color: white !important;
+    background-color: var(--site-color) !important;
+    border-color: var(--site-color) !important;
+}
+
+.pagination .page-item:hover .page-link,
+.pagination .page-item:focus .page-link {
+    color: white !important;
+    background-color: var(--site-color) !important;
+    border-color: var(--site-color) !important;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: gray !important;
+    background-color: #f7f7f7 !important;
+    border-color: lightgray !important;
+}
 
 .hidden {
     display: none;
