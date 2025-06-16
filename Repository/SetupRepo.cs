@@ -241,7 +241,7 @@ namespace Repository
                 new ParmStruct("ProductCategory", SqlDbType.Int, 0, info.ProductCategory, ParameterDirection.Input),
                 new ParmStruct("ProductCode", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
                 new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
-                new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementType, ParameterDirection.Input),
+                new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementTypeID, ParameterDirection.Input),
                 new ParmStruct("UnitID", SqlDbType.Int, 0, info.UnitID, ParameterDirection.Input),
                 new ParmStruct("UnitQty", SqlDbType.Decimal, 0, info.UnitQty, ParameterDirection.Input),
                 new ParmStruct("@BBD", SqlDbType.Int, 0, Convert.ToInt32(info.BBD), ParameterDirection.Input),
@@ -271,7 +271,7 @@ namespace Repository
                 new ParmStruct("ProductCategory", SqlDbType.Int, 0, info.ProductCategory, ParameterDirection.Input),
                 new ParmStruct("ProductCode", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
                 new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
-                new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementType, ParameterDirection.Input),
+                new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementTypeID, ParameterDirection.Input),
                 new ParmStruct("UnitID", SqlDbType.Int, 0, info.UnitID, ParameterDirection.Input),
                 new ParmStruct("UnitQty", SqlDbType.Decimal, 0, info.UnitQty, ParameterDirection.Input),
                 new ParmStruct("@Enabled", SqlDbType.Int, 0, Convert.ToInt32(info.Enabled), ParameterDirection.Input),
@@ -296,7 +296,7 @@ namespace Repository
                 CategoryName = row["CategoryName"].ToString(),
                 ProductCode = row["ProductCode"].ToString(),
                 ProductName = row["ProductName"].ToString(),
-                MeasurementType = Convert.ToInt32(row["MeasurementType"]),
+                MeasurementTypeID = Convert.ToInt32(row["MeasurementType"]),
                 UnitID = Convert.ToInt32(row["UnitID"]),
                 Unit = row["Unit"].ToString(),
                 UnitQty = Convert.ToDecimal(row["UnitQty"]),
@@ -344,11 +344,22 @@ namespace Repository
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("ProductCategory", SqlDbType.VarChar, 50, info.ProductCategory, ParameterDirection.Input),
+                new ParmStruct("@ProductCategory", SqlDbType.VarChar, 50, info.ProductCategory, ParameterDirection.Input),
 
             };
 
             return db.SendData("spCreateCategory", parms) > 0;
+        }
+
+        public bool EnableDisableCategory(int categoryID, bool enableDisable)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@CategoryID", SqlDbType.Int, 0, categoryID, ParameterDirection.Input),
+                new ParmStruct("@EnableDisable", SqlDbType.Bit, 0, enableDisable, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEnableDisableCategory", parms) > 0;
         }
 
         public bool EditCategory(Category info)
@@ -367,8 +378,9 @@ namespace Repository
             return new Category
             {
                 ProductCategoryID = Convert.ToInt32(row["ProductCategoryID"]),
-                ProductCategory = row["ProductCategory"].ToString()
-
+                ProductCategory = row["ProductCategory"].ToString(),
+                Enabled = Convert.ToBoolean(row["Enabled"]),
+                ProductCount = Convert.ToInt32(row["ProductCount"])
             };
         }
         #endregion
@@ -389,6 +401,23 @@ namespace Repository
             return info;
         }
 
+        public Groups GetGroup(int groupID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@GroupID", SqlDbType.Int, 0, groupID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetGroup", parms);
+
+            if (dt.Rows.Count > 0)
+            {
+                return PopulateGroupObj(dt.Rows[0]);
+            }
+
+            return null;
+        }
+
         private static Groups PopulateGroupObj(DataRow row)
         {
             return new Groups
@@ -397,6 +426,16 @@ namespace Repository
                 GroupName = row["GroupName"].ToString()
 
             };
+        }
+
+        public bool CreateGroup(Groups group)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@GroupName", SqlDbType.VarChar, 50, group.GroupName, ParameterDirection.Input)
+            };
+
+            return db.SendData("spCreateGroup", parms) > 0;
         }
 
         public List<Grouping> GetGrouping(int groupID)
@@ -441,6 +480,29 @@ namespace Repository
                 ProdName= row["ProdName"].ToString(),
                 InGroup = Convert.ToInt32(row["InGroup"])
             };
+        }
+
+        public bool IsProductInGroup(int productID, int groupID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, productID, ParameterDirection.Input),
+                new ParmStruct("@GroupID", SqlDbType.Int, 0, groupID, ParameterDirection.Input)
+            };
+
+            return Convert.ToBoolean(db.GetValue("spIsProductInGroup", parms));
+        }
+
+        public bool AddRemoveFromGroup(int productID, int groupID, bool addRemove)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, productID, ParameterDirection.Input),
+                new ParmStruct("@GroupID", SqlDbType.Int, 0, groupID, ParameterDirection.Input),
+                new ParmStruct("@AddRemove", SqlDbType.Bit, 0, addRemove, ParameterDirection.Input)
+            };
+
+            return db.SendData("spAddRemoveFromGroup", parms) > 0;
         }
         #endregion
 

@@ -1,0 +1,116 @@
+﻿@model IEnumerable<Model.Inventory>
+
+@{
+    ViewBag.Title = "ManageInventory";
+}
+
+<div class="container-fluid mt-2">
+    <div class="card border">
+        <div class="card-body">
+            <div>
+                <a href="@Url.Action("Index", "Home")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                    <i class="fas fa-arrow-left me-2"></i> Go Back
+                </a>
+            </div>
+            <br />
+            <div style="overflow-y:scroll; height:60vh;" class="p-1">
+                <h2 class="my-4">Active Inventory</h2>
+                <div class="card border table-responsive">
+                    <table class="table table-striped text-center">
+                        <thead class="bg-black text-white">
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.PalletNumber)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ProductName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.LocationName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.TareWeight)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.RemainingNetWeight)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ScanDateTime)
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model.Where(i => i.DeleteFlag == false))
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.PalletNumber)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ProductName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.LocationName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.TareWeight)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.RemainingNetWeight)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ScanDateTime)
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="overflow-y:scroll; height:60vh; margin-top:20px;" class="p-1">
+                <h2 class="my-4">Deleted Inventory</h2>
+                <div class="card border table-responsive">
+                    <table class="table table-striped text-center">
+                        <thead class="bg-black text-white">
+                            <tr class="bg-danger">
+                                <th>
+                                    @Html.DisplayNameFor(model => model.PalletNumber)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ProductName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ScanDateTime)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.DeleteReason)
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Where(i => i.DeleteFlag == true))
+                            {
+                                <tr class="table-danger">
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.PalletNumber)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ProductName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ScanDateTime)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.DeleteReason)
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

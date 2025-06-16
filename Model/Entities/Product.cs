@@ -9,56 +9,72 @@ namespace Model
 {
     public class Product
     {
+        [Display(Name = "Product ID")]
         public int ProductID { get; set; }
 
+        [Required]
+        [Display(Name = "Product Name")]
+        [MaxLength(50)]
+        public string ProductName { get; set; }
+
+        [Required(ErrorMessage = "A category is required.")]
         [Display(Name = "Category")]
         public int ProductCategory { get; set; }
 
-        [Display(Name = "Category Name")]
+        [Display(Name = "Category")]
         public string CategoryName { get; set; }
 
+        [Required]
         [Display(Name = "Code")]
         public string ProductCode { get; set; }
 
-        [Display(Name = "Name")]
-        public string ProductName { get; set; }
-
+        [Required(ErrorMessage = "A measuring type is required.")]
         [Display(Name = "Measurement Type")]
-        public int MeasurementType { get; set; }
+        public int MeasurementTypeID { get; set; }
 
-        [Display(Name = "Unit")]
-        public int UnitID { get; set; }
+        [Display(Name = "Measuring Type Name")]
+        public string TypeName { get; set; }
 
+        [Required(ErrorMessage = "A unit is required.")]
         [Display(Name = "Unit")]
+        public int? UnitID { get; set; }
+
         public string Unit { get; set; }
 
+        [Required]
         [Display(Name = "Unit Quantity")]
-        public decimal UnitQty { get; set; }
-
-        [Display(Name = "Mesur. type Name")]
-        public string TypeName { get; set; }
+        public decimal? UnitQty { get; set; }
 
         public bool Enabled { get; set; }
 
+        [Required]
         [Display(Name = "BBD (Number of Days)")]
-        public int BBD { get; set; }
+        public int? BBD { get; set; }
 
+        [Required]
         [Display(Name = "Tare (kg)")]
-        public decimal Tare { get; set; }
+        public decimal? Tare { get; set; }
 
+        [Required]
         [Display(Name = "Minimum Weight (kg)")]
-        public decimal ProdMinWgt { get; set; }
+        public decimal? ProdMinWgt { get; set; }
 
+        [Required]
         [Display(Name = "Maximum Weight (kg)")]
-        public decimal ProdMaxWgt { get; set; }
+        public decimal? ProdMaxWgt { get; set; }
 
+        [Required]
         [Display(Name = "Target Weight (kg)")]
-        public decimal ProdTargetWgt { get; set; }
+        public decimal? ProdTargetWgt { get; set; }
 
+        [Required]
         [Display(Name = "Group Type")]
+        [MaxLength(50)]
         public string GroupType { get; set; }
 
+        [Required]
         [Display(Name = "Allergen")]
+        [MaxLength(50)]
         public string Allergen { get; set; }
     }
 }

@@ -133,11 +133,11 @@ namespace Repository
                 CategoryName = row["CategoryName"].ToString(),
                 ProductCode = row["ProductCode"].ToString(),
                 ProductName = row["ProductName"].ToString(),
-                MeasurementType = Convert.ToInt32(row["MeasurementType"]),
+                MeasurementTypeID = Convert.ToInt32(row["MeasurementType"]),
                 UnitID = Convert.ToInt32(row["UnitID"]),
                 Unit = row["Unit"].ToString(),
                 UnitQty = Convert.ToDecimal(row["UnitQty"]),
-                TypeName = row["TypeName"].ToString(),
+                TypeName = row["MeasurementTypeName"].ToString(),
                 Enabled = Convert.ToBoolean(row["Enabled"]),
                 BBD = Convert.ToInt32(row["BBD"]),
                 Tare = Convert.ToDecimal(row["Tare"])
@@ -150,11 +150,11 @@ namespace Repository
             {
                 ProductID = Convert.ToInt32(row["ProductID"]),
                 ProductCategory = Convert.ToInt32(row["ProductCategory"]),
-                CategoryName = row["CategoryName"].ToString(),
+                //CategoryName = row["CategoryName"].ToString(),
                 ProductCode = row["ProductCode"].ToString(),
                 ProductName = row["ProductName"].ToString(),
-                MeasurementType = Convert.ToInt32(row["MeasurementType"]),
-                TypeName = row["TypeName"].ToString(),
+                MeasurementTypeID = Convert.ToInt32(row["MeasurementType"]),
+                //TypeName = row["TypeName"].ToString(),
                 Enabled = Convert.ToBoolean(row["Enabled"]),
                 BBD = Convert.ToInt32(row["BBD"]),
                 Tare = Convert.ToDecimal(row["Tare"])
@@ -222,7 +222,8 @@ namespace Repository
             return new ProductCategory
             {
                 ProductCategoryID = Convert.ToInt32(row["ProductCategoryID"]),
-                CategoryName = row["ProductCategory"].ToString()
+                CategoryName = row["ProductCategory"].ToString(),
+                Enabled = Convert.ToBoolean(row["Enabled"])
             };
         }
 

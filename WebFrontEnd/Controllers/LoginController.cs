@@ -18,6 +18,11 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult NoPermission()
         {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Index");
+            }
+
             return View();
         }
 

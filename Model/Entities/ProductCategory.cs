@@ -9,9 +9,11 @@ namespace Model
 {
     public class ProductCategory
     {
+        [Display(Name = "Category ID")]
         public int ProductCategoryID { get; set; }
 
-        [Display(Name = "Category Name")]
+        [Display(Name = "Category")]
         public string CategoryName { get; set; }
+        public bool Enabled { get; set; }
     }
 }

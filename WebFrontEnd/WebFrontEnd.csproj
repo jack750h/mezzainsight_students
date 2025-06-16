@@ -227,6 +227,8 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\GroupingListVM.cs" />
+    <Compile Include="Models\ProductListVM.cs" />
     <Compile Include="Models\LoginFilterViewModel.cs" />
     <Compile Include="Models\LoginEditViewModel.cs" />
     <Compile Include="Models\InventoryLocationFilterViewModel.cs" />

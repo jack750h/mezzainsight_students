@@ -1,0 +1,92 @@
+﻿@model WebFrontEnd.Models.LoginEditViewModel
+
+@{
+    ViewBag.Title = "Edit Account";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        <div>
+            <a href="@Url.Action("ManageAccounts", "Login")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                <i class="fas fa-arrow-left me-2"></i> Go Back
+            </a>
+        </div>
+        <h2 class="text-center my-2">Edit Account</h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(model => model.UserID)
+            @Html.HiddenFor(model => model.Username)
+            <div class="form-horizontal">
+                <div class="row">
+                    <div class="form-group col-md-6 my-2">
+                        @Html.LabelFor(model => model.Username, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.Username, new
+                   {
+                       @class = "form-control border-dark",
+                       @disabled = "disabled",
+                       id = "Username_display"
+                   })
+                    </div>
+
+                    <div class="form-group col-md-6 my-2">
+                        @Html.LabelFor(model => model.FirstName, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control border-dark" })
+                        @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-md-6 my-2">
+                        @Html.LabelFor(model => model.LastName, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.LastName, new { @class = "form-control border-dark" })
+                        @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group col-md-6 my-2">
+                        @Html.LabelFor(model => model.EmailAddress, htmlAttributes: new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.EmailAddress, new { @class = "form-control border-dark" })
+                        @Html.ValidationMessageFor(model => model.EmailAddress, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-md-6 my-2">
+                        @Html.LabelFor(model => model.Password, htmlAttributes: new { @class = "control-label" })
+                        @Html.PasswordFor(model => model.Password, new { @class = "form-control border-dark", data_val = "false" })
+                        @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                        <span class="small mt-1 d-block">
+                            <i class="fas fa-info-circle me-1"></i> Leave blank to keep your current password.
+                        </span>
+                    </div>
+
+                    <div class="form-group col-md-6 my-2">
+                        @Html.LabelFor(model => model.ConfirmPassword, htmlAttributes: new { @class = "control-label" })
+                        @Html.PasswordFor(model => model.ConfirmPassword, new { @class = "form-control border-dark" })
+                        @Html.ValidationMessageFor(model => model.ConfirmPassword, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-md-6 my-2">
+                        @Html.LabelFor(model => model.AccessID, htmlAttributes: new { @class = "control-label" })
+                        <div class="col">
+                            @Html.DropDownList("AccessID", new SelectList(ViewBag.AccessLevels, "AccessID", "AccessName"), new { @class = "form-control border-dark" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group text-center my-2">
+                    <button type="submit" class="btn btn-sitecolor">
+                        <i class="fas fa-save me-2"></i> Save
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Html.Partial("_ValidationScriptsPartial");
+}

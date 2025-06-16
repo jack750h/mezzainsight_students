@@ -1,0 +1,292 @@
+﻿@model WebFrontEnd.Models.ProductListVM
+
+@{
+    ViewBag.Title = "List Products";
+}
+
+@Html.ActionLink("Back", "ProductSetup", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+
+@Html.ActionLink("Load To Scales", "ProductLoadToScales", "Setup", null, new { @class = "btn btn-warning mb-3", @style = "display:block;" })
+
+<h2>List of Products</h2>
+<br />
+<p>
+    <a href="@Url.Action("CreateProduct", "Setup")" class="btn btn-dark border-dark">
+        <i class="fa-solid fa-plus"></i>
+        <span>
+            Create Product
+        </span>
+    </a>
+</p>
+
+<div class="position-relative d-flex">
+    <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="btn btn-secondary">
+        <i class="fas fa-filter"></i> Filter
+    </a>
+</div>
+
+<div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="filterModalLabel">
+                    <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Products</b>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="" method="get" id="searchForm">
+                    <div class="row" style="margin: 0 auto;">
+                        <div class="col">
+                            <label class="d-block text-start py-2">Product ID</label>
+                            @Html.EditorFor(model => model.ProductIDQuery, new { htmlAttributes = new { @class = "form-control search-text", @placeholder = "Product ID" }})
+                            @*@Html.EditorFor(model => model.IDQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Product ID", @id = "idQuery" } })*@
+                        </div>
+                        <div class="col">
+                            <label class="d-block text-start py-2">Product Name</label>
+                            @Html.EditorFor(model => model.ProductNameQuery, new { htmlAttributes = new { @class = "form-control search-text", @placeholder = "Product Name" } })
+                            @*@Html.EditorFor(model => model.NameQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Product Name", @id = "nameQuery" } })*@
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin: 0 auto;">
+                        <div class="col">
+                            <label class="d-block text-start py-2">Category</label>
+                            @Html.DropDownList("CategoryQuery", new SelectList(ViewBag.Categories, "ProductCategoryID", "ProductCategory"), "-- Select a Category --", new { @class = "form-control", id = "catDropdown" })
+                        </div>
+                        <div class="col">
+                            <label class="d-block text-start py-2">Enabled</label>
+                            @Html.DropDownListFor(model => model.EnabledQuery,
+                            new List<SelectListItem> {
+                                new SelectListItem { Text = "Yes", Value = "Y" },
+                                new SelectListItem { Text = "No", Value = "N" }
+                            }, "-- Select a Status --", new { @class = "form-control search-text" })
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="d-flex justify-content-center" style="margin: 0 auto;">
+                            <button type="submit" class="btn btn-primary" style="margin: 20px;">
+                                <i class="fas fa-search me-2"></i>Search
+                            </button>
+                            <button id="clearFiltersBtn" type="button" class="btn btn-secondary" style="margin: 20px;">
+                                <i class="fas fa-broom me-2"></i>Clear Filters
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div style="max-height: 62vh;" class="overflow-scroll">
+    <table id="productsTable" class="table table-striped">
+        <thead class="sticky-top">
+            <tr>
+                <th class="sortable" data-sort="number">
+                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductID)
+                    <span class="sort-icon"></span>
+                </th>
+                <th class="sortable" data-sort="string">
+                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductName)
+                    <span class="sort-icon"></span>
+                </th>
+                <th class="sortable" data-sort="string">
+                    @Html.DisplayNameFor(model => model.DisplayProduct.CategoryName)
+                    <span class="sort-icon"></span>
+                </th>
+                <th class="sortable" data-sort="string">
+                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductCode)
+                    <span class="sort-icon"></span>
+                </th>
+                <th class="sortable" data-sort="string">
+                    @Html.DisplayNameFor(model => model.DisplayProduct.TypeName)
+                    <span class="sort-icon"></span>
+                </th>
+                <th class="sortable" data-sort="number">
+                    @Html.DisplayNameFor(model => model.DisplayProduct.BBD)
+                    <span class="sort-icon"></span>
+                </th>
+                <th class="sortable" data-sort="number">
+                    @Html.DisplayNameFor(model => model.DisplayProduct.Tare)
+                    <span class="sort-icon"></span>
+                </th>
+                <th class="sortable" data-sort="string">
+                    @Html.DisplayNameFor(model => model.DisplayProduct.GroupType)
+                    <span class="sort-icon"></span>
+                </th>
+                <th class="sortable" data-sort="string">
+                    @Html.DisplayNameFor(model => model.DisplayProduct.Allergen)
+                    <span class="sort-icon"></span>
+                </th>
+                <th class="sortable" data-sort="boolean">
+                    @Html.DisplayNameFor(model => model.DisplayProduct.Enabled)
+                    <span class="sort-icon"></span>
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Products)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.ProductID)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ProductName)</td>
+                    <td>@Html.DisplayFor(modelItem => item.CategoryName)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ProductCode)</td>
+                    <td>@Html.DisplayFor(modelItem => item.TypeName)</td>
+                    <td>@Html.DisplayFor(modelItem => item.BBD)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Tare)</td>
+                    <td>@Html.DisplayFor(modelItem => item.GroupType)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Allergen)</td>
+                    <td>
+                        @if (item.Enabled)
+                        {
+                            <i class="fas fa-check fa-lg text-success" title="Yes"></i>
+                        }
+                        else
+                        {
+                            <i class="fas fa-times fa-lg text-danger" title="No"></i>
+                        }
+                    </td>
+                    <td style="position: sticky; right: 0;">
+                        <div class="d-flex flex-row gap-1 z-3">
+                            <a href="@Url.Action("EditProduct", new { productID = item.ProductID })"
+                               class="btn btn-sm btn-warning"
+                               title="Order Details / Edit"
+                               data-toggle="tooltip">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </a>
+                            <a href="@Url.Action("DeleteProduct", new { productID = item.ProductID })"
+                               class="btn btn-sm btn-danger"
+                               title="Delete Order"
+                               data-toggle="tooltip"
+                               onclick="return confirm(`Are you sure you'd like to delete @(item.ProductName))?`)">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .sortable {
+        cursor: pointer;
+        position: relative;
+    }
+
+    .sort-icon::after {
+        content: '↕';
+        margin-left: 5px;
+        opacity: 0.3;
+    }
+
+    .sorting-asc .sort-icon::after {
+        content: '↑';
+        opacity: 1;
+    }
+
+    .sorting-desc .sort-icon::after {
+        content: '↓';
+        opacity: 1;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const table = document.getElementById('productsTable');
+        const headers = table.querySelectorAll('th.sortable');
+
+        headers.forEach(header => {
+            header.addEventListener('click', function () {
+                const sortType = this.getAttribute('data-sort');
+                const columnIndex = Array.from(this.parentElement.children).indexOf(this);
+
+                // Toggle sort direction
+                const isAscending = !this.classList.contains('sorting-asc');
+
+                // Remove sorting classes from all headers
+                headers.forEach(h => {
+                    h.classList.remove('sorting-asc', 'sorting-desc');
+                });
+
+                // Add sorting class to clicked header
+                this.classList.add(isAscending ? 'sorting-asc' : 'sorting-desc');
+
+                // Get table rows and convert to array for sorting
+                const tbody = table.querySelector('tbody');
+                const rows = Array.from(tbody.querySelectorAll('tr'));
+
+                // Sort rows
+                rows.sort((a, b) => {
+                    let aValue = a.children[columnIndex].textContent.trim();
+                    let bValue = b.children[columnIndex].textContent.trim();
+
+                    switch (sortType) {
+                        case 'number':
+                            aValue = parseFloat(aValue) || 0;
+                            bValue = parseFloat(bValue) || 0;
+
+                            console.log(aValue);
+                            console.log(bValue);
+
+                            break;
+                        case 'date':
+                            aValue = new Date(aValue);
+                            bValue = new Date(bValue);
+
+                            console.log(aValue);
+                            console.log(bValue);
+
+                            break;
+                        case 'boolean':
+                            aValue = aValue.toLowerCase() === 'true';
+                            bValue = bValue.toLowerCase() === 'true';
+
+                            console.log(aValue);
+                            console.log(bValue);
+
+                            break;
+                        default: // string
+                            aValue = aValue.toLowerCase();
+                            bValue = bValue.toLowerCase();
+
+                            console.log(aValue);
+                            console.log(bValue);
+                    }
+
+                    if (aValue < bValue) return isAscending ? -1 : 1;
+                    if (aValue > bValue) return isAscending ? 1 : -1;
+                    return 0;
+                });
+
+                // Re-append sorted rows
+                rows.forEach(row => tbody.appendChild(row));
+            });
+        });
+    });
+</script>
+
+<script>
+    var clearFiltersBtn = document.querySelector("#clearFiltersBtn");
+
+    function clearFilters() {
+        var searchTextInputs = document.querySelectorAll(".search-text");
+        var categoryDropdown = document.querySelector("#catDropdown");
+
+        for (input of searchTextInputs) {
+            input.value = "";
+        }
+
+        categoryDropdown.value = null;
+
+        searchForm.submit();
+    }
+
+    clearFiltersBtn.addEventListener("click", clearFilters)
+</script>
