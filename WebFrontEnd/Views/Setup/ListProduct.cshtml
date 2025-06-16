@@ -153,13 +153,13 @@
                     </td>
                     <td style="position: sticky; right: 0;">
                         <div class="d-flex flex-row gap-1 z-3">
-                            <a href="@Url.Action("OrderEditDetails", new { productID = item.ProductID })"
+                            <a href="@Url.Action("EditProduct", new { productID = item.ProductID })"
                                class="btn btn-sm btn-warning"
                                title="Order Details / Edit"
                                data-toggle="tooltip">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </a>
-                            <a href="@Url.Action("DeleteOrder", new { productID = item.ProductID })"
+                            <a href="@Url.Action("DeleteProduct", new { productID = item.ProductID })"
                                class="btn btn-sm btn-danger"
                                title="Delete Order"
                                data-toggle="tooltip"

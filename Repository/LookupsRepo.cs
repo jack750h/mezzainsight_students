@@ -222,7 +222,8 @@ namespace Repository
             return new ProductCategory
             {
                 ProductCategoryID = Convert.ToInt32(row["ProductCategoryID"]),
-                CategoryName = row["ProductCategory"].ToString()
+                CategoryName = row["ProductCategory"].ToString(),
+                Enabled = Convert.ToBoolean(row["Enabled"])
             };
         }
 

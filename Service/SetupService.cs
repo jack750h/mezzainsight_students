@@ -110,6 +110,11 @@ namespace Service
         {
             return repo.EditCategory(info);
         }
+
+        public bool EnableDisableCategory(int categoryID, bool enableDisable)
+        {
+            return repo.EnableDisableCategory(categoryID, enableDisable);
+        }
         #endregion
 
         #region Grouping

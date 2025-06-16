@@ -13,20 +13,20 @@
     <script src="https://kit.fontawesome.com/94bbd66ab0.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    @if (Session["Username"] != null)
-    {
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div class="container-fluid">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            @Html.ActionLink("MezzaInsight", "Index", "Home", new { area = "" }, new { @class = "navbar-brand nav-link active" })
-                        </li>
-                    </ul>
-                </div>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        @Html.ActionLink("MezzaInsight", "Index", "Home", new { area = "" }, new { @class = "navbar-brand nav-link active" })
+                    </li>
+                </ul>
+            </div>
+            @if (Session["Username"] != null)
+            {
                 <div class="collapse navbar-collapse justify-content-end">
                     <a href="@Url.Action("Index", "Login")" class="btn btn-danger border-dark pull-right text-right justify-content-end" style="float:right;">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
@@ -35,9 +35,20 @@
                         </span>
                     </a>
                 </div>
-            </div>
-        </nav>
-    }
+            }
+            else
+            {
+                <div class="collapse navbar-collapse justify-content-end">
+                    <a href="@Url.Action("Index", "Login")" class="btn btn-success border-dark pull-right text-right justify-content-end" style="float:right;">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>
+                            Login
+                        </span>
+                    </a>
+                </div>
+            }
+        </div>
+    </nav>
 
     <div class="container body-content">
         <br />
