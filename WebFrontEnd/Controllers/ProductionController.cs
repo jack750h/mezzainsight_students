@@ -14,6 +14,7 @@ using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
+    [AllUsersAuthorize]
     public class ProductionController : Controller
     {
         private readonly ProductionService service = new ProductionService();
@@ -22,18 +23,11 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ManageProduction()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             return View();
         }
 
         public ActionResult ProductionByDates()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
-
             ViewBag.StartDate = _timeProvider.NowInAtlantic();
             ViewBag.EndDate = _timeProvider.NowInAtlantic();
 
@@ -43,10 +37,6 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult ProductionByDates(DateTime? startDate, DateTime? endDate)
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
-
             ViewBag.StartDate = _timeProvider.NowInAtlantic();
             ViewBag.EndDate = _timeProvider.NowInAtlantic();
 
@@ -83,17 +73,11 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ProductionReport()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             return View();
         }
 
         public ActionResult ProductionByRoomAndDates()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             ViewBag.Devices = service.GetProductionDevices();
             ViewBag.StartDate = _timeProvider.NowInAtlantic();
             ViewBag.EndDate = _timeProvider.NowInAtlantic();
@@ -103,10 +87,6 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult ProductionByRoomAndDates(int deviceID, DateTime? startDate, DateTime? endDate)
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
-
             ViewBag.StartDate = _timeProvider.NowInAtlantic();
             ViewBag.EndDate = _timeProvider.NowInAtlantic();
 

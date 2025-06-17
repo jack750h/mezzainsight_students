@@ -1,60 +1,50 @@
 ﻿using System.Web.Mvc;
 using System.Web.Routing;
+using WebFrontEnd.Authorization;
 
 namespace WebFrontEnd.Utilities
 {
-    public static class SessionHelpers
+    public class AllUsersAuthorizeAttribute : AuthorizeAttribute
     {
-        public static bool IsUser()
+        public AllUsersAuthorizeAttribute()
         {
-            var context = System.Web.HttpContext.Current;
-            return context?.Session["Username"] != null && 
-                (int?)context.Session["Access"] > 0;
+            Roles = string.Join(",", Authorization.Roles.Admin, Authorization.Roles.User);
         }
 
-        public static bool IsAdmin()
+        protected override void HandleUnauthorizedRequest(AuthorizationContext filterContext)
         {
-            var context = System.Web.HttpContext.Current;
-            return context?.Session["Username"] != null &&
-                (int?)context.Session["Access"] == 1;
-        }
-    }
-
-    public class RequiredUserAttribute : ActionFilterAttribute
-    {
-        public override void OnActionExecuting(ActionExecutingContext filterContext)
-        {
-            if (!SessionHelpers.IsUser())
+            if (filterContext.HttpContext.User.Identity.IsAuthenticated)
             {
-                filterContext.Result = new RedirectToRouteResult(
-                    new RouteValueDictionary(new
-                    {
-                        controller = "Login",
-                        action = "NoPermission"
-                    }));
+                // Authenticated but not authorized
+                filterContext.Result = new RedirectResult("/Login/NoPermission");
             }
-
-            base.OnActionExecuting(filterContext);
-        }
-    }
-
-    public class RequiredAdminAttribute : ActionFilterAttribute
-    {
-        public override void OnActionExecuting(ActionExecutingContext filterContext)
-        {
-            if (!SessionHelpers.IsAdmin())
+            else
             {
-                filterContext.Result = new RedirectToRouteResult(
-                    new RouteValueDictionary(new
-                    {
-                        controller = "Login",
-                        action = "NoPermission"
-                    }));
+                // Not authenticated
+                base.HandleUnauthorizedRequest(filterContext);
             }
-
-            base.OnActionExecuting(filterContext);
         }
     }
 
+    public class AdminOnlyAuthorizeAttribute : AuthorizeAttribute
+    {
+        public AdminOnlyAuthorizeAttribute()
+        {
+            Roles = Authorization.Roles.Admin;
+        }
 
+        protected override void HandleUnauthorizedRequest(AuthorizationContext filterContext)
+        {
+            if (filterContext.HttpContext.User.Identity.IsAuthenticated)
+            {
+                // Authenticated but not authorized
+                filterContext.Result = new RedirectResult("/Login/NoPermission");
+            }
+            else
+            {
+                // Not authenticated
+                base.HandleUnauthorizedRequest(filterContext);
+            }
+        }
+    }
 }

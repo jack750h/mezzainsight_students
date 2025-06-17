@@ -7,13 +7,14 @@ using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
-    [RequiredUser]
+    [AllUsersAuthorize]
     public class HomeController : Controller
     {
         public ActionResult Index()
         {
-            ViewBag.Username = Session["Username"];
-            ViewBag.LastLoggedIn = Session["LastLoggedIn"];
+            var identity = (System.Security.Claims.ClaimsIdentity)User.Identity; 
+            ViewBag.Username = identity.Name;
+            ViewBag.LastLoggedIn = identity.FindFirst("LastLoggedIn")?.Value;
 
             return View();
         }

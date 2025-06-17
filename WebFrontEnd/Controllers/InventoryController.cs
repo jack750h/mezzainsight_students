@@ -13,7 +13,7 @@ using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
-    [RequiredUser]
+    [AllUsersAuthorize]
     public class InventoryController : Controller
     {
         private readonly InventoryService service = new InventoryService();
