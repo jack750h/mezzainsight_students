@@ -10,14 +10,11 @@ namespace WebFrontEnd.Controllers
     {
         public ActionResult Index()
         {
-            //if (Session["Username"] == null)
-            //    return RedirectToAction("Index", "Login");
+            if (Session["Username"] == null)
+                return RedirectToAction("Index", "Login");
 
-            if (Session["Username"] != null)
-            {
-                ViewBag.Username = Session["Username"];
-                ViewBag.LastLoggedIn = Session["LastLoggedIn"];
-            }
+            ViewBag.Username = Session["Username"];
+            ViewBag.LastLoggedIn = Session["LastLoggedIn"];
 
             return View();
         }
