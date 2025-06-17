@@ -4,7 +4,7 @@
 }
 @Html.ActionLink("Back", "Index", "Recipe", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
 <br />
-<h2>Recipe Details for <strong style="color:tomato">@ViewBag.RecipeName</strong> which creates <strong style="color:tomato">@ViewBag.BaseQuantity</strong> portions.</h2>
+<h2>Recipe Details for <strong class="sitecolor">@ViewBag.RecipeName</strong> which creates <strong class="sitecolor">@ViewBag.BaseQuantity</strong> portion@(ViewBag.BaseQuantity != 1 ? "s" : "").</h2>
 <br />
 <div class="card border-dark">
     <div class="card-body text-center">
@@ -16,19 +16,23 @@
                 <div class="col-md-3">
                     <div class="form-group">
                         @Html.LabelFor(m => m.Item2.ProductID, htmlAttributes: new { @class = "control-label" })
-                        @Html.DropDownListFor(m => m.Item2.ProductID, new SelectList(ViewBag.Products, "ProductID", "ProductName"), "Select Product", new { @class = "form-control" })
+                        @Html.DropDownListFor(m => m.Item2.ProductID, new SelectList(ViewBag.Products, "ProductID", "ProductName"), "-- Select a Product --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.Item2.ProductID, "", new { @class = "text-danger" })
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="form-group">
                         @Html.LabelFor(m => m.Item2.Quantity, htmlAttributes: new { @class = "control-label" })
                         @Html.EditorFor(m => m.Item2.Quantity, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(m => m.Item2.Quantity, "", new { @class = "text-danger" })
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="form-group">
                         @Html.LabelFor(m => m.Item2.UnitID, htmlAttributes: new { @class = "control-label" })
-                        @Html.DropDownListFor(m => m.Item2.UnitID, new SelectList(ViewBag.UnitTypes, "UnitID", "Unit"), "Select Unit", new { @class = "form-control" })
+                        @Html.DropDownListFor(m => m.Item2.UnitID, new SelectList(ViewBag.UnitTypes, "UnitID", "Unit"), "-- Select a Unit --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.Item2.UnitID, "", new { @class = "text-danger" })
+
                     </div>
                 </div>
                 <div class="col-md-3">
