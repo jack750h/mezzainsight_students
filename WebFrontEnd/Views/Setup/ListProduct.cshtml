@@ -4,24 +4,28 @@
     ViewBag.Title = "List Products";
 }
 
-@Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+<a href="@Url.Action("Index", "Home")" class="btn btn-secondary">
+    <i class="fa-solid fa-arrow-left me-2"></i> Go Back
+</a>
 
-@Html.ActionLink("Load To Scales", "ProductLoadToScales", "Setup", null, new { @class = "btn btn-warning mb-3", @style = "display:block;" })
-
-<h2>List of Products</h2>
+<h2 class="text-center">
+    <i class="fa-solid fa-bowl-food sitecolor"></i> <b>Products List</b>
+</h2>
 <br />
-<p>
-    <a href="@Url.Action("CreateProduct", "Setup")" class="btn btn-dark border-dark">
-        <i class="fa-solid fa-plus"></i>
-        <span>
-            Create Product
-        </span>
-    </a>
-</p>
 
-<div class="position-relative d-flex">
-    <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="btn btn-secondary">
-        <i class="fas fa-filter"></i> Filter
+<div class="position-relative d-flex flex-row justify-content-between mb-3">
+    <div>
+        <a href="@Url.Action("CreateProduct", "Setup")" class="btn btn-sitecolor">
+            <i class="fa-solid fa-plus me-2"></i> Create Product
+        </a>
+
+        <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="btn btn-secondary">
+            <i class="fas fa-filter me-2"></i> Filter
+        </a>
+    </div>
+
+    <a href="@Url.Action("ProductLoadToScales", "Setup")" class="btn btn-warning">
+        <i class="fa-solid fa-weight-scale me-2"></i> Load Products to Scales
     </a>
 </div>
 
@@ -163,7 +167,7 @@
                                class="btn btn-sm btn-danger"
                                title="Delete Order"
                                data-toggle="tooltip"
-                               onclick="return confirm(`Are you sure you'd like to delete @(item.ProductName))?`)">
+                               onclick="return confirm(`Are you sure you'd like to delete @(item.ProductName)?`)">
                                 <i class="fas fa-trash"></i>
                             </a>
                         </div>

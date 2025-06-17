@@ -19,6 +19,9 @@ namespace WebFrontEnd.Controllers
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
+            if (TempData["ErrorMsg"] != null)
+                ViewBag.ErrorMsg = TempData["ErrorMsg"];
+
             return View(service.GetRecipes());
         }
 
@@ -124,6 +127,21 @@ namespace WebFrontEnd.Controllers
             }
 
             return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
+        }
+
+        public ActionResult DeleteRecipe(int recipeID)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            if (service.DeleteRecipe(recipeID)) {
+                return RedirectToAction("Index");
+            }
+
+            var recipe = service.GetRecipe(recipeID);
+            TempData["ErrorMsg"] = $"An error occurred while deleting recipe #{recipeID}: {recipe.ProductName}";
+
+            return RedirectToAction("Index");
         }
 
         public ActionResult DeleteIngredient(int recipeID, int ingredientID)
