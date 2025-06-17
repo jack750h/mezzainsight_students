@@ -11,7 +11,7 @@
                 <i class="fas fa-arrow-left me-2"></i> Go Back
             </a>
         </div>
-        <h2 class="text-center my-2">Create Account</h2>
+        <h1 class="text-center my-2 sitecolor">Create Account</h1>
 
         @using (Html.BeginForm())
         {
@@ -19,13 +19,13 @@
 
             <div class="form-horizontal">
                 <div class="row">
-                    <div class="form-group col-md-6 my-2">
+                    <div class="form-group col-md-6 my-3">
                         @Html.LabelFor(model => model.Username, htmlAttributes: new { @class = "control-label" })
                         @Html.TextBoxFor(model => model.Username, new { @class = "form-control border-dark" })
                         @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger" })
                     </div>
 
-                    <div class="form-group col-md-6 my-2">
+                    <div class="form-group col-md-6 my-3">
                         @Html.LabelFor(model => model.FirstName, htmlAttributes: new { @class = "control-label" })
                         @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control border-dark" })
                         @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
@@ -33,13 +33,13 @@
                 </div>
 
                 <div class="row">
-                    <div class="form-group col-md-6 my-2">
+                    <div class="form-group col-md-6 my-3">
                         @Html.LabelFor(model => model.LastName, htmlAttributes: new { @class = "control-label" })
                         @Html.TextBoxFor(model => model.LastName, new { @class = "form-control border-dark" })
                         @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
                     </div>
 
-                    <div class="form-group col-md-6 my-2">
+                    <div class="form-group col-md-6 my-3">
                         @Html.LabelFor(model => model.EmailAddress, htmlAttributes: new { @class = "control-label" })
                         @Html.TextBoxFor(model => model.EmailAddress, new { @class = "form-control border-dark" })
                         @Html.ValidationMessageFor(model => model.EmailAddress, "", new { @class = "text-danger" })
@@ -47,13 +47,13 @@
                 </div>
 
                 <div class="row">
-                    <div class="form-group col-md-6 my-2">
+                    <div class="form-group col-md-6 my-3">
                         @Html.LabelFor(model => model.Password, htmlAttributes: new { @class = "control-label" })
                         @Html.PasswordFor(model => model.Password, new { @class = "form-control border-dark" })
                         @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
                     </div>
 
-                    <div class="form-group col-md-6 my-2">
+                    <div class="form-group col-md-6 my-3">
                         @Html.LabelFor(model => model.ConfirmPassword, htmlAttributes: new { @class = "control-label" })
                         @Html.PasswordFor(model => model.ConfirmPassword, new { @class = "form-control border-dark" })
                         @Html.ValidationMessageFor(model => model.ConfirmPassword, "", new { @class = "text-danger" })
@@ -61,7 +61,7 @@
                 </div>
 
                 <div class="row">
-                    <div class="form-group col-md-6 my-2">
+                    <div class="form-group col-md-6 my-3">
                         @Html.LabelFor(model => model.AccessID, htmlAttributes: new { @class = "control-label" })
                         <div class="col">
                             @Html.DropDownList("AccessID", new SelectList(ViewBag.AccessLevels, "AccessID", "AccessName"), new { @class = "form-control border-dark" })
@@ -69,7 +69,7 @@
                     </div>
                 </div>
 
-                <div class="form-group text-center my-2">
+                <div class="form-group text-center my-4">
                     <button type="submit" class="btn btn-sitecolor">
                         <i class="fas fa-save me-2"></i> Save
                     </button>
