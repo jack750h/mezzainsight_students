@@ -13,7 +13,7 @@ using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
-    [RequiredUser]
+    [AllUsersAuthorize]
     public class SetupController : Controller
     {
         private readonly SetupService service = new SetupService();
@@ -33,73 +33,73 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                    List<Supplier> filteredSuppliers = new List<Supplier>();
-                    filteredSuppliers = service.GetSuppliers();
+                List<Supplier> filteredSuppliers = new List<Supplier>();
+                filteredSuppliers = service.GetSuppliers();
 
-                    nameQuery = nameQuery?.TrimStart() ?? "";
-                    addressQuery = addressQuery?.TrimStart() ?? ""; 
-                    phoneQuery = phoneQuery?.Trim() ?? "";
-                    emailQuery = emailQuery?.Trim() ?? "";
+                nameQuery = nameQuery?.TrimStart() ?? "";
+                addressQuery = addressQuery?.TrimStart() ?? "";
+                phoneQuery = phoneQuery?.Trim() ?? "";
+                emailQuery = emailQuery?.Trim() ?? "";
 
-                    bool searchDone = idQuery > 0 || 
-                        !string.IsNullOrEmpty(nameQuery) || 
-                        !string.IsNullOrEmpty(addressQuery) || 
-                        !string.IsNullOrEmpty(phoneQuery) || 
-                        !string.IsNullOrEmpty(emailQuery) 
-                        || showOnlyEnabled;
+                bool searchDone = idQuery > 0 ||
+                    !string.IsNullOrEmpty(nameQuery) ||
+                    !string.IsNullOrEmpty(addressQuery) ||
+                    !string.IsNullOrEmpty(phoneQuery) ||
+                    !string.IsNullOrEmpty(emailQuery)
+                    || showOnlyEnabled;
 
-                    ViewBag.SearchDone = searchDone;
+                ViewBag.SearchDone = searchDone;
 
-                    if (idQuery > 0)
+                if (idQuery > 0)
+                {
+                    filteredSuppliers = filteredSuppliers.Where(s =>
+                    s.SupplierID == idQuery).ToList();
+                }
+                else
+                {
+
+                    if (!string.IsNullOrEmpty(nameQuery))
                     {
-                        filteredSuppliers = filteredSuppliers.Where(s => 
-                        s.SupplierID == idQuery).ToList();
+                        filteredSuppliers = filteredSuppliers.Where(s =>
+                        s.SupplierName.ToLower().Contains(nameQuery.ToLower())).ToList();
                     }
-                    else
+
+                    if (!string.IsNullOrEmpty(addressQuery))
                     {
-
-                        if (!string.IsNullOrEmpty(nameQuery))
-                        {
-                            filteredSuppliers = filteredSuppliers.Where(s => 
-                            s.SupplierName.ToLower().Contains(nameQuery.ToLower())).ToList();
-                        }
-
-                        if (!string.IsNullOrEmpty(addressQuery))
-                        {
-                            filteredSuppliers = filteredSuppliers.Where(s =>
-                            s.SupplierAddress.ToLower().Contains(addressQuery.ToLower())).ToList();
-                        }
-
-                        if (!string.IsNullOrEmpty(phoneQuery))
-                        {
-                            filteredSuppliers = filteredSuppliers.Where(s =>
-                            s.SupplierPhone.ToLower().Contains(phoneQuery.ToLower())).ToList();
-                        }
-
-                        if (!string.IsNullOrEmpty(emailQuery))
-                        {
-                            filteredSuppliers = filteredSuppliers.Where(s =>
-                            s.SupplierEmail.ToLower().Contains(emailQuery.ToLower())).ToList();
-                        }
-
-                        if (showOnlyEnabled)
-                        {
-                            filteredSuppliers = filteredSuppliers.Where(s => 
-                            s.Enabled).ToList();
-                        }
+                        filteredSuppliers = filteredSuppliers.Where(s =>
+                        s.SupplierAddress.ToLower().Contains(addressQuery.ToLower())).ToList();
                     }
-                    // Pagination
-                    int totalItems = filteredSuppliers.Count();
-                    filteredSuppliers = filteredSuppliers.Skip((page - 1) * pageSize).Take(pageSize).ToList();
 
-                    ViewBag.Page = page;
-                    ViewBag.PageSize = pageSize;
-                    ViewBag.TotalItems = totalItems;
-
-                    return View(new SupplierFilterViewModel
+                    if (!string.IsNullOrEmpty(phoneQuery))
                     {
-                        Suppliers = filteredSuppliers
-                    });
+                        filteredSuppliers = filteredSuppliers.Where(s =>
+                        s.SupplierPhone.ToLower().Contains(phoneQuery.ToLower())).ToList();
+                    }
+
+                    if (!string.IsNullOrEmpty(emailQuery))
+                    {
+                        filteredSuppliers = filteredSuppliers.Where(s =>
+                        s.SupplierEmail.ToLower().Contains(emailQuery.ToLower())).ToList();
+                    }
+
+                    if (showOnlyEnabled)
+                    {
+                        filteredSuppliers = filteredSuppliers.Where(s =>
+                        s.Enabled).ToList();
+                    }
+                }
+                // Pagination
+                int totalItems = filteredSuppliers.Count();
+                filteredSuppliers = filteredSuppliers.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+                ViewBag.Page = page;
+                ViewBag.PageSize = pageSize;
+                ViewBag.TotalItems = totalItems;
+
+                return View(new SupplierFilterViewModel
+                {
+                    Suppliers = filteredSuppliers
+                });
             }
             catch (Exception ex)
             {
@@ -115,10 +115,10 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                    service.LoadSupplierToScales();
+                service.LoadSupplierToScales();
 
-                    TempData["Success"] = "Suppliers loaded to scales successfully.";
-                    return RedirectToAction("ListSuppliers");
+                TempData["Success"] = "Suppliers loaded to scales successfully.";
+                return RedirectToAction("ListSuppliers");
             }
             catch (Exception ex)
             {
@@ -132,13 +132,13 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult CreateSupplier()
         {
-                return View(new Supplier());
+            return View(new Supplier());
         }
 
         [HttpPost]
         public ActionResult CreateSupplier(Supplier info)
         {
-            try 
+            try
             {
                 ModelHelpers.ReplaceNullStringsWithEmpty(info);
 
@@ -165,8 +165,9 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult EditSupplier(int supplierID)
         {
-            try {
-                    return View(service.GetSupplier(supplierID));
+            try
+            {
+                return View(service.GetSupplier(supplierID));
             }
             catch (Exception ex)
             {
@@ -216,73 +217,73 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                    List<Client> filteredClients = new List<Client>();
-                    filteredClients = service.GetClients();
+                List<Client> filteredClients = new List<Client>();
+                filteredClients = service.GetClients();
 
-                    nameQuery = nameQuery?.TrimStart() ?? "";
-                    addressQuery = addressQuery?.TrimStart() ?? "";
-                    phoneQuery = phoneQuery?.Trim() ?? "";
-                    emailQuery = emailQuery?.Trim() ?? "";
+                nameQuery = nameQuery?.TrimStart() ?? "";
+                addressQuery = addressQuery?.TrimStart() ?? "";
+                phoneQuery = phoneQuery?.Trim() ?? "";
+                emailQuery = emailQuery?.Trim() ?? "";
 
-                    bool searchDone = idQuery > 0 ||
-                        !string.IsNullOrEmpty(nameQuery) ||
-                        !string.IsNullOrEmpty(addressQuery) ||
-                        !string.IsNullOrEmpty(phoneQuery) ||
-                        !string.IsNullOrEmpty(emailQuery)
-                        || showOnlyEnabled;
+                bool searchDone = idQuery > 0 ||
+                    !string.IsNullOrEmpty(nameQuery) ||
+                    !string.IsNullOrEmpty(addressQuery) ||
+                    !string.IsNullOrEmpty(phoneQuery) ||
+                    !string.IsNullOrEmpty(emailQuery)
+                    || showOnlyEnabled;
 
-                    ViewBag.SearchDone = searchDone;
+                ViewBag.SearchDone = searchDone;
 
-                    if (idQuery > 0)
+                if (idQuery > 0)
+                {
+                    filteredClients = filteredClients.Where(c =>
+                    c.ClientID == idQuery).ToList();
+                }
+                else
+                {
+
+                    if (!string.IsNullOrEmpty(nameQuery))
                     {
                         filteredClients = filteredClients.Where(c =>
-                        c.ClientID == idQuery).ToList();
+                        c.ClientName.ToLower().Contains(nameQuery.ToLower())).ToList();
                     }
-                    else
+
+                    if (!string.IsNullOrEmpty(addressQuery))
                     {
-
-                        if (!string.IsNullOrEmpty(nameQuery))
-                        {
-                            filteredClients = filteredClients.Where(c =>
-                            c.ClientName.ToLower().Contains(nameQuery.ToLower())).ToList();
-                        }
-
-                        if (!string.IsNullOrEmpty(addressQuery))
-                        {
-                            filteredClients = filteredClients.Where(c =>
-                            c.ClientAddress.ToLower().Contains(addressQuery.ToLower())).ToList();
-                        }
-
-                        if (!string.IsNullOrEmpty(phoneQuery))
-                        {
-                            filteredClients = filteredClients.Where(c =>
-                            c.ClientPhone.ToLower().Contains(phoneQuery.ToLower())).ToList();
-                        }
-
-                        if (!string.IsNullOrEmpty(emailQuery))
-                        {
-                            filteredClients = filteredClients.Where(c =>
-                            c.ClientEmail.ToLower().Contains(emailQuery.ToLower())).ToList();
-                        }
-
-                        if (showOnlyEnabled)
-                        {
-                            filteredClients = filteredClients.Where(s =>
-                            s.Enabled).ToList();
-                        }
+                        filteredClients = filteredClients.Where(c =>
+                        c.ClientAddress.ToLower().Contains(addressQuery.ToLower())).ToList();
                     }
-                    // Pagination
-                    int totalItems = filteredClients.Count();
-                    filteredClients = filteredClients.Skip((page - 1) * pageSize).Take(pageSize).ToList();
 
-                    ViewBag.Page = page;
-                    ViewBag.PageSize = pageSize;
-                    ViewBag.TotalItems = totalItems;
-
-                    return View(new ClientFilterViewModel
+                    if (!string.IsNullOrEmpty(phoneQuery))
                     {
-                        Clients = filteredClients
-                    });
+                        filteredClients = filteredClients.Where(c =>
+                        c.ClientPhone.ToLower().Contains(phoneQuery.ToLower())).ToList();
+                    }
+
+                    if (!string.IsNullOrEmpty(emailQuery))
+                    {
+                        filteredClients = filteredClients.Where(c =>
+                        c.ClientEmail.ToLower().Contains(emailQuery.ToLower())).ToList();
+                    }
+
+                    if (showOnlyEnabled)
+                    {
+                        filteredClients = filteredClients.Where(s =>
+                        s.Enabled).ToList();
+                    }
+                }
+                // Pagination
+                int totalItems = filteredClients.Count();
+                filteredClients = filteredClients.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+                ViewBag.Page = page;
+                ViewBag.PageSize = pageSize;
+                ViewBag.TotalItems = totalItems;
+
+                return View(new ClientFilterViewModel
+                {
+                    Clients = filteredClients
+                });
             }
             catch (Exception ex)
             {
@@ -296,7 +297,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult CreateClient()
         {
-                return View(new Client());
+            return View(new Client());
         }
 
         [HttpPost]
@@ -331,7 +332,7 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                    return View(service.GetClient(clientID));
+                return View(service.GetClient(clientID));
             }
             catch (Exception ex)
             {
@@ -378,7 +379,7 @@ namespace WebFrontEnd.Controllers
         {
             return View();
         }
-                            
+
         public ActionResult ProductLoadToScales()
         {
             service.LoadProdToScales();
@@ -393,11 +394,8 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ListProduct(int? productIDQuery, string productNameQuery, int? categoryQuery, string enabledQuery)
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             var products = service.GetProducts();
-            
+
             if (productIDQuery != null)
             {
                 products = products.Where(prod => prod.ProductID == productIDQuery).ToList();
@@ -435,290 +433,226 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult CreateProduct()
         {
-            //if (Session["Username"] == null)
-            //{
-            //    return RedirectToAction("NoPermission", "Login");
-            //}
-            //else
-            {
-                ViewBag.MeasurementTypes = lookups.GetMeasurementTypes();
-                ViewBag.Units = recipeService.GetUnitTypes();
-                ViewBag.ProdCategory = lookups.GetProductCategorys().Where(c => c.Enabled);
-                return View(new Product());
-            }
+            ViewBag.MeasurementTypes = lookups.GetMeasurementTypes();
+            ViewBag.Units = recipeService.GetUnitTypes();
+            ViewBag.ProdCategory = lookups.GetProductCategorys().Where(c => c.Enabled);
+            return View(new Product());
         }
 
         [HttpPost]
         public ActionResult CreateProduct(Product info)
         {
-            //if (Session["Username"] == null)
+            ViewBag.Units = recipeService.GetUnitTypes();
+            ViewBag.ProdCategory = lookups.GetProductCategorys().Where(c => c.Enabled);
+            ViewBag.MeasurementType = lookups.GetMeasurementTypes();
+
+            //if (string.IsNullOrEmpty(info.ProductName) || string.IsNullOrWhiteSpace(info.ProductName) || info.ProductName.Length > 50)
             //{
-            //    return RedirectToAction("NoPermission", "Login");
+            //    ViewBag.Msg = "Product Name is required.";
+            //    return View(info);
             //}
-            //else
+            //if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
+            //{
+            //    ViewBag.Msg = "Group Type is required.";
+            //    return View(info);
+            //}
+            //if (string.IsNullOrEmpty(info.Allergen) || string.IsNullOrWhiteSpace(info.Allergen) || info.Allergen.Length > 50)
+            //{
+            //    ViewBag.Msg = "Allergen is required. enter a space or N/A if none";
+            //    return View(info);
+            //}
+            //if (string.IsNullOrEmpty(info.ProductCategory.ToString()))
+            //{
+            //    info.ProductCategory = 0;
+            //}
+            //if (string.IsNullOrEmpty(info.ProductCode))
+            //{
+            //    info.ProductCode = "";
+            //}
+            //if (string.IsNullOrEmpty(info.MeasurementType.ToString()))
+            //{
+            //    info.MeasurementType = 0;
+            //}
+            //if (string.IsNullOrEmpty(info.BBD.ToString()))
+            //{
+            //    info.BBD = 0;
+            //}
+            //if (string.IsNullOrEmpty(info.Tare.ToString()))
+            //{
+            //    info.Tare = 0;
+            //}
+            //if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
+            //{
+            //    info.GroupType = " ";
+            //    ViewBag.Msg = "Group Type is required.";
+            //    return View(info);
+            //}
+            //if (string.IsNullOrEmpty(info.Allergen) || info.Allergen.Length > 50)
+            //{
+            //    info.Allergen = " ";
+            //    ViewBag.Msg = "Allergen is required. enter a space or N/A if none";
+            //    return View(info);
+            //}
+
+            if (ModelState.IsValid)
             {
-                ViewBag.Units = recipeService.GetUnitTypes();
-                ViewBag.ProdCategory = lookups.GetProductCategorys().Where(c => c.Enabled);
-                ViewBag.MeasurementType = lookups.GetMeasurementTypes();
-
-                //if (string.IsNullOrEmpty(info.ProductName) || string.IsNullOrWhiteSpace(info.ProductName) || info.ProductName.Length > 50)
-                //{
-                //    ViewBag.Msg = "Product Name is required.";
-                //    return View(info);
-                //}
-                //if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
-                //{
-                //    ViewBag.Msg = "Group Type is required.";
-                //    return View(info);
-                //}
-                //if (string.IsNullOrEmpty(info.Allergen) || string.IsNullOrWhiteSpace(info.Allergen) || info.Allergen.Length > 50)
-                //{
-                //    ViewBag.Msg = "Allergen is required. enter a space or N/A if none";
-                //    return View(info);
-                //}
-                //if (string.IsNullOrEmpty(info.ProductCategory.ToString()))
-                //{
-                //    info.ProductCategory = 0;
-                //}
-                //if (string.IsNullOrEmpty(info.ProductCode))
-                //{
-                //    info.ProductCode = "";
-                //}
-                //if (string.IsNullOrEmpty(info.MeasurementType.ToString()))
-                //{
-                //    info.MeasurementType = 0;
-                //}
-                //if (string.IsNullOrEmpty(info.BBD.ToString()))
-                //{
-                //    info.BBD = 0;
-                //}
-                //if (string.IsNullOrEmpty(info.Tare.ToString()))
-                //{
-                //    info.Tare = 0;
-                //}
-                //if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
-                //{
-                //    info.GroupType = " ";
-                //    ViewBag.Msg = "Group Type is required.";
-                //    return View(info);
-                //}
-                //if (string.IsNullOrEmpty(info.Allergen) || info.Allergen.Length > 50)
-                //{
-                //    info.Allergen = " ";
-                //    ViewBag.Msg = "Allergen is required. enter a space or N/A if none";
-                //    return View(info);
-                //}
-
-                if (ModelState.IsValid)
+                if (!service.CreateProduct(info))
                 {
-                    if (!service.CreateProduct(info))
-                    {
-                        ViewBag.Msg = "There was a problem saving that Product, please try again or contact your system administrators.";
-                        return View(info);
-                    }
-
-                    return RedirectToAction("ListProduct");
+                    ViewBag.Msg = "There was a problem saving that Product, please try again or contact your system administrators.";
+                    return View(info);
                 }
 
-                return View(info);
+                return RedirectToAction("ListProduct");
             }
+
+            return View(info);
         }
 
         public ActionResult EditProduct(int? productID)
         {
-            if (Session["Username"] == null)
+            if (productID == null)
             {
-                return RedirectToAction("NoPermission", "Login");
+                return RedirectToAction("ListProduct");
             }
-            else
-            {
-                if (productID == null)
-                {
-                    return RedirectToAction("ListProduct");
-                }
 
-                ViewBag.MeasurementType = lookups.GetMeasurementTypes();
-                ViewBag.Units = recipeService.GetUnitTypes();
-                ViewBag.ProdCategory = lookups.GetProductCategorys();
-                return View(service.GetProduct(productID.Value));
-            }
+            ViewBag.MeasurementType = lookups.GetMeasurementTypes();
+            ViewBag.Units = recipeService.GetUnitTypes();
+            ViewBag.ProdCategory = lookups.GetProductCategorys();
+            return View(service.GetProduct(productID.Value));
         }
 
         [HttpPost]
         public ActionResult EditProduct(Product info, string prodCategory, string measurementType)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("NoPermission", "Login");
-            }
-            else
-            {
-                ViewBag.Units = recipeService.GetUnitTypes();
-                ViewBag.ProdCategory = lookups.GetProductCategorys();
-                ViewBag.MeasurementType = lookups.GetMeasurementTypes();
+            ViewBag.Units = recipeService.GetUnitTypes();
+            ViewBag.ProdCategory = lookups.GetProductCategorys();
+            ViewBag.MeasurementType = lookups.GetMeasurementTypes();
 
-                //if (string.IsNullOrEmpty(info.ProductName) || string.IsNullOrWhiteSpace(info.ProductName) || info.ProductName.Length > 50)
-                //{
-                //    ViewBag.Msg = "Product Name is required.";
-                //    return View(info);
-                //}
-                //if (string.IsNullOrEmpty(info.ProductCategory.ToString()))
-                //{
-                //    info.ProductCategory = 0;
-                //}
-                //if (string.IsNullOrEmpty(info.ProductCode))
-                //{
-                //    info.ProductCode = "";
-                //}
-                //if (string.IsNullOrEmpty(info.MeasurementType.ToString()))
-                //{
-                //    info.MeasurementType = 0;
-                //}
-                //if (string.IsNullOrEmpty(info.BBD.ToString()))
-                //{
-                //    info.BBD = 0;
-                //}
-                //if (string.IsNullOrEmpty(info.Tare.ToString()))
-                //{
-                //    info.Tare = 0;
-                //}
-                //if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
-                //{
-                //    info.GroupType = " ";
-                //    ViewBag.Msg = "Group Type is required.";
-                //    return View(info);
-                //}
-                //if (string.IsNullOrEmpty(info.Allergen) || info.Allergen.Length > 50)
-                //{
-                //    info.Allergen = " ";
-                //    ViewBag.Msg = "Allergen is required. enter a space or N/A if none";
-                //    return View(info);
-                //}
-                if (ModelState.IsValid)
+            //if (string.IsNullOrEmpty(info.ProductName) || string.IsNullOrWhiteSpace(info.ProductName) || info.ProductName.Length > 50)
+            //{
+            //    ViewBag.Msg = "Product Name is required.";
+            //    return View(info);
+            //}
+            //if (string.IsNullOrEmpty(info.ProductCategory.ToString()))
+            //{
+            //    info.ProductCategory = 0;
+            //}
+            //if (string.IsNullOrEmpty(info.ProductCode))
+            //{
+            //    info.ProductCode = "";
+            //}
+            //if (string.IsNullOrEmpty(info.MeasurementType.ToString()))
+            //{
+            //    info.MeasurementType = 0;
+            //}
+            //if (string.IsNullOrEmpty(info.BBD.ToString()))
+            //{
+            //    info.BBD = 0;
+            //}
+            //if (string.IsNullOrEmpty(info.Tare.ToString()))
+            //{
+            //    info.Tare = 0;
+            //}
+            //if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
+            //{
+            //    info.GroupType = " ";
+            //    ViewBag.Msg = "Group Type is required.";
+            //    return View(info);
+            //}
+            //if (string.IsNullOrEmpty(info.Allergen) || info.Allergen.Length > 50)
+            //{
+            //    info.Allergen = " ";
+            //    ViewBag.Msg = "Allergen is required. enter a space or N/A if none";
+            //    return View(info);
+            //}
+            if (ModelState.IsValid)
+            {
+                if (!service.EditProduct(info))
                 {
-                    if (!service.EditProduct(info))
-                    {
-                        ViewBag.Msg = "There was a problem creating that Product, please try again or contact your system administrators.";
-                        return View(info);
-                    }
-
-                    return RedirectToAction("EditProduct", new { productID = info.ProductID });
+                    ViewBag.Msg = "There was a problem creating that Product, please try again or contact your system administrators.";
+                    return View(info);
                 }
 
-                return View(info);
+                return RedirectToAction("EditProduct", new { productID = info.ProductID });
             }
+
+            return View(info);
         }
         #endregion
 
         #region Category
         public ActionResult ListCategory()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             return View(service.GetCategorys());
         }
 
         public ActionResult CreateCategory()
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("NoPermission", "Login");
-            }
-            else
-            {
-                ViewBag.ProdCategory = lookups.GetProductCategorys();
-                return View(new Category());
-            }
+            ViewBag.ProdCategory = lookups.GetProductCategorys();
+            return View(new Category());
         }
 
         [HttpPost]
         public ActionResult CreateCategory(Category info)
         {
-            if (Session["Username"] == null)
+            ViewBag.Category = lookups.GetProductCategorys();
+
+
+            if (string.IsNullOrEmpty(info.ProductCategory) || string.IsNullOrWhiteSpace(info.ProductCategory) || info.ProductCategory.Length > 50)
             {
-                return RedirectToAction("NoPermission", "Login");
+                ViewBag.Msg = "Category Name is required.";
+                return View(info);
             }
-            else
+
+
+            if (!service.CreateCategory(info))
             {
-                ViewBag.Category = lookups.GetProductCategorys();
-
-
-                if (string.IsNullOrEmpty(info.ProductCategory) || string.IsNullOrWhiteSpace(info.ProductCategory) || info.ProductCategory.Length > 50)
-                {
-                    ViewBag.Msg = "Category Name is required.";
-                    return View(info);
-                }
-
-
-                if (!service.CreateCategory(info))
-                {
-                    ViewBag.Msg = "There was a problem saving that Category, please try again or contact your system administrators.";
-                    return View(info);
-                }
-
-                return RedirectToAction("ListCategory");
+                ViewBag.Msg = "There was a problem saving that Category, please try again or contact your system administrators.";
+                return View(info);
             }
+
+            return RedirectToAction("ListCategory");
         }
 
         public ActionResult EditCategory(int? CategoryID)
         {
-            if (Session["Username"] == null)
+            if (CategoryID == null)
             {
-                return RedirectToAction("NoPermission", "Login");
+                return RedirectToAction("ListCategory");
             }
-            else
+
+            var category = service.GetCategory(CategoryID.Value);
+
+            if (category == null)
             {
-                if (CategoryID == null)
-                {
-                    return RedirectToAction("ListCategory");
-                }
-
-                var category = service.GetCategory(CategoryID.Value);
-
-                if (category == null)
-                {
-                    return RedirectToAction("ListCategory");
-                }
-
-                ViewBag.ProdCategory = lookups.GetProductCategorys();
-                return View(category);
+                return RedirectToAction("ListCategory");
             }
+
+            ViewBag.ProdCategory = lookups.GetProductCategorys();
+            return View(category);
         }
 
         [HttpPost]
         public ActionResult EditCategory(Category info, string prodCategory, string measurementType)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("NoPermission", "Login");
-            }
-            else
-            {
-                ViewBag.Category = lookups.GetProductCategorys().Where(c => c.Enabled);
+            ViewBag.Category = lookups.GetProductCategorys().Where(c => c.Enabled);
 
-                if (string.IsNullOrEmpty(info.ProductCategory) || string.IsNullOrWhiteSpace(info.ProductCategory) || info.ProductCategory.Length > 50)
-                {
-                    ViewBag.Msg = "Category Name is required.";
-                    return View(info);
-                }
-                if (!service.EditCategory(info))
-                {
-                    ViewBag.Msg = "There was a problem creating that Category, please try again or contact your system administrators.";
-                    return View(info);
-                }
-
-                return RedirectToAction("ListCategory");
+            if (string.IsNullOrEmpty(info.ProductCategory) || string.IsNullOrWhiteSpace(info.ProductCategory) || info.ProductCategory.Length > 50)
+            {
+                ViewBag.Msg = "Category Name is required.";
+                return View(info);
             }
+            if (!service.EditCategory(info))
+            {
+                ViewBag.Msg = "There was a problem creating that Category, please try again or contact your system administrators.";
+                return View(info);
+            }
+
+            return RedirectToAction("ListCategory");
         }
 
         public ActionResult EnableDisableCategory(int categoryID, bool enableDisable)
         {
-            if (Session["Username"] == null)
-            {
-                return RedirectToAction("NoPermission", "Login");
-            }
-
             if (service.EnableDisableCategory(categoryID, enableDisable))
             {
                 return RedirectToAction("ListCategory");
@@ -733,18 +667,13 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ListGrouping()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
             ViewBag.Groups = service.GetGroups();
             return View();
         }
 
         [HttpPost]
         public ActionResult ListGrouping(Groups group)
-           {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
+        {
             if (ModelState.IsValid)
             {
                 if (service.CreateGroup(group))
@@ -759,9 +688,6 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ListGroupingInfo(int groupID)
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             if (groupID == 0)
                 return RedirectToAction("ListGrouping");
 
@@ -781,9 +707,6 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult Edit(int groupID, string groupName, int productID, int value)
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             service.EditGrouping(groupID, productID, value);
 
             return RedirectToAction("ListGroupingInfo", new { groupID, groupName });
@@ -791,9 +714,6 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult AddRemoveFromGrouping(int productID, int groupID)
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             service.AddRemoveFromGroup(productID, groupID,
                 !service.IsProductInGroup(productID, groupID));
 
