@@ -1,34 +1,22 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\DevelopmentStudent1\\Desktop\\MezzaInsight_Students\\",
+  "WorkspaceRootPath": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{37310FB6-6C32-435A-9960-38F60C3529C4}|Model\\Model.csproj|c:\\users\\developmentstudent1\\desktop\\mezzainsight_students\\model\\entities\\grouping.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{37310FB6-6C32-435A-9960-38F60C3529C4}|Model\\Model.csproj|solutionrelative:model\\entities\\grouping.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\users\\developmentstudent1\\desktop\\mezzainsight_students\\webfrontend\\views\\setup\\listproduct.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\setup\\listproduct.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\users\\developmentstudent1\\desktop\\mezzainsight_students\\webfrontend\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\webfrontend\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\users\\developmentstudent1\\desktop\\mezzainsight_students\\webfrontend\\views\\recipe\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\recipe\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\webfrontend\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\users\\developmentstudent1\\desktop\\mezzainsight_students\\webfrontend\\views\\setup\\listcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\setup\\listcategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\users\\developmentstudent1\\desktop\\mezzainsight_students\\webfrontend\\views\\setup\\listgrouping.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\setup\\listgrouping.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\users\\developmentstudent1\\desktop\\mezzainsight_students\\webfrontend\\controllers\\setupcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\webfrontend\\controllers\\setupcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\controllers\\setupcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\mezza\\mezza_webportal_students\\mezza-insight_students\\mezzainsight_students\\webfrontend\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,7 +26,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
@@ -46,40 +34,55 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Web.config",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Web.config",
+              "ToolTip": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Web.config",
+              "RelativeToolTip": "WebFrontEnd\\Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-06-17T13:41:52.903Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "SetupController.cs",
               "DocumentMoniker": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Controllers\\SetupController.cs",
               "RelativeDocumentMoniker": "WebFrontEnd\\Controllers\\SetupController.cs",
               "ToolTip": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Controllers\\SetupController.cs",
               "RelativeToolTip": "WebFrontEnd\\Controllers\\SetupController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAhAAAAAAAAAA==",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAAA0AAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-06-16T18:58:05.352Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Grouping.cs",
-              "DocumentMoniker": "C:\\Users\\DevelopmentStudent1\\Desktop\\MezzaInsight_Students\\Model\\Entities\\Grouping.cs",
-              "RelativeDocumentMoniker": "Model\\Entities\\Grouping.cs",
-              "ToolTip": "C:\\Users\\DevelopmentStudent1\\Desktop\\MezzaInsight_Students\\Model\\Entities\\Grouping.cs",
-              "RelativeToolTip": "Model\\Entities\\Grouping.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAhAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "WebFrontEnd\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-16T18:57:58.537Z"
+              "WhenOpened": "2025-06-16T18:57:58.537Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\DevelopmentStudent1\\Desktop\\MezzaInsight_Students\\WebFrontEnd\\Views\\Home\\Index.cshtml",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "WebFrontEnd\\Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\Users\\DevelopmentStudent1\\Desktop\\MezzaInsight_Students\\WebFrontEnd\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Views\\Home\\Index.cshtml",
               "RelativeToolTip": "WebFrontEnd\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAABQBAAAAAAAAAAAAACgBAABVAAAAAAAAAA==",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAAYAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-06-16T18:02:40.966Z"
+              "WhenOpened": "2025-06-16T18:02:40.966Z",
+              "EditorCaption": ""
             }
           ]
         }
