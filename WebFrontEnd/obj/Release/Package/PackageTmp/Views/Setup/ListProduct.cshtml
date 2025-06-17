@@ -4,7 +4,7 @@
     ViewBag.Title = "List Products";
 }
 
-@Html.ActionLink("Back", "ProductSetup", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+@Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
 
 @Html.ActionLink("Load To Scales", "ProductLoadToScales", "Setup", null, new { @class = "btn btn-warning mb-3", @style = "display:block;" })
 
@@ -39,7 +39,7 @@
                     <div class="row" style="margin: 0 auto;">
                         <div class="col">
                             <label class="d-block text-start py-2">Product ID</label>
-                            @Html.EditorFor(model => model.ProductIDQuery, new { htmlAttributes = new { @class = "form-control search-text", @placeholder = "Product ID" }})
+                            @Html.EditorFor(model => model.ProductIDQuery, new { htmlAttributes = new { @class = "form-control search-text", @placeholder = "Product ID" } })
                             @*@Html.EditorFor(model => model.IDQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Product ID", @id = "idQuery" } })*@
                         </div>
                         <div class="col">

@@ -93,6 +93,20 @@ hr {
     font-weight: bold;
 }
 
+.form-control:focus, .form-control:hover {
+    box-shadow: 0 0 0 0.2rem var(--site-color);
+    border-color: var(--site-color);
+    transition: all 0.3s ease-in-out;
+    background-color: white;
+    color: black !important;
+}
+
+.form-check-input:hover {
+    box-shadow: 0 0 0 0.2rem var(--site-color);
+    border-color: var(--site-color);
+    transition: all 0.3s ease-in-out;
+}
+
 .dropdown-menu .dropdown-item:hover {
     background-color: var(--btn-bg-color) !important;
 }

@@ -49,6 +49,13 @@ namespace WebFrontEnd.Controllers
         {
             return Ok(service.GetPalletLocations());
         }
+
+        [Route("getProducts")]
+        [HttpGet]
+        public IHttpActionResult GetProducts()
+        {
+            return Ok(service.GetProducts());
+        }
         #endregion
 
         #region Posts

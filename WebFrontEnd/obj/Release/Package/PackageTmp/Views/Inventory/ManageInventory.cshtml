@@ -1,7 +1,7 @@
-﻿@model IEnumerable<Model.Inventory>
+﻿@model WebFrontEnd.Models.InventoryFilterViewModel
 
 @{
-    ViewBag.Title = "ManageInventory";
+    ViewBag.Title = "Manage Inventory";
 }
 
 <div class="container-fluid mt-2">
@@ -14,103 +14,621 @@
             </div>
             <br />
             <div style="overflow-y:scroll; height:60vh;" class="p-1">
-                <h2 class="my-4">Active Inventory</h2>
+                <h1 class="mt-4 text-center">Active Inventory</h1>
+
+                <div class="d-flex justify-content-start gap-2 my-4">
+                    <div class="position-relative">
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#filterActiveModal" class="btn btn-secondary">
+                            <i class="fas fa-filter"></i> Filter
+                        </a>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="filterActiveModal" tabindex="-1" aria-labelledby="filterActiveModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="filterActiveModalLabel">
+                                    <i class="fas fa-filter me-2 text-secondary"></i><b>Filter</b>
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form method="get" id="activeSearchForm" action="@Url.Action("ManageInventory", "Inventory")">
+                                    <div class="row" style="margin: 0 auto;">
+                                        <div class="col">
+                                            @Html.EditorFor(model => model.APalletNumberQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  activeSearch-text", @placeholder = "Pallet Number", @id = "aPalletNumberQuery" } })
+                                        </div>
+                                        <div class="col">
+                                            @Html.EditorFor(model => model.AProductQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  activeSearch-text", @placeholder = "Product", @id = "aProductQuery" } })
+                                        </div>
+                                    </div>
+                                    <div class="row" style="margin: 0 auto;">
+                                        <div class="col">
+                                            @Html.EditorFor(model => model.ALocationQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  activeSearch-text", @placeholder = "Location", @id = "aLocationQuery" } })
+                                        </div>
+                                        <div class="col">
+                                            @Html.EditorFor(model => model.ATareWeightQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  activeSearch-text", @placeholder = "Tare Weight", @id = "aTareWeightQuery" } })
+                                        </div>
+                                    </div>
+                                    <div class="row" style="margin: 0 auto;">
+                                        <div class="col">
+                                            @Html.EditorFor(model => model.ARemainingNetWeightQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  activeSearch-text", @placeholder = "Net Weight", @id = "aRemainingNetWeightQuery" } })
+                                        </div>
+                                        <div class="col">
+                                            @Html.TextBoxFor(model => model.AScanDateQuery, new
+                                            {
+                                                @type = "date",
+                                                @style = "margin-top: 15px;",
+                                                @class = "form-control activeSearch-text",
+                                                @placeholder = "Scan Date",
+                                                @id = "aScanDateQuery"
+                                            })
+                                        </div>
+                                    </div>
+                                    @Html.HiddenFor(m => m.DPalletNumberQuery)
+                                    @Html.HiddenFor(m => m.DProductQuery)
+                                    @Html.HiddenFor(m => m.DScanDateQuery)
+                                    @Html.HiddenFor(m => m.DReasonQuery)
+                                    <div class="row">
+                                        <div class="d-flex justify-content-center my-2" style="margin: 0 auto;">
+                                            <button type="submit" class="btn btn-sitecolor" style="margin: 8px;">
+                                                <i class="fas fa-search me-2"></i>Search
+                                            </button>
+                                            <button id="clearActiveFiltersBtn" type="button" class="btn btn-secondary" style="margin: 8px;">
+                                                <i class="fas fa-broom me-2"></i>Clear Filters
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="card border table-responsive">
                     <table class="table table-striped text-center">
                         <thead class="bg-black text-white">
                             <tr>
                                 <th>
-                                    @Html.DisplayNameFor(model => model.PalletNumber)
+                                    @Html.DisplayNameFor(model => model.DisplayInventory.PalletNumber)
                                 </th>
                                 <th>
-                                    @Html.DisplayNameFor(model => model.ProductName)
+                                    @Html.DisplayNameFor(model => model.DisplayInventory.ProductName)
                                 </th>
                                 <th>
-                                    @Html.DisplayNameFor(model => model.LocationName)
+                                    @Html.DisplayNameFor(model => model.DisplayInventory.LocationName)
                                 </th>
                                 <th>
-                                    @Html.DisplayNameFor(model => model.TareWeight)
+                                    @Html.DisplayNameFor(model => model.DisplayInventory.TareWeight)
                                 </th>
                                 <th>
-                                    @Html.DisplayNameFor(model => model.RemainingNetWeight)
+                                    @Html.DisplayNameFor(model => model.DisplayInventory.RemainingNetWeight)
                                 </th>
                                 <th>
-                                    @Html.DisplayNameFor(model => model.ScanDateTime)
+                                    @Html.DisplayNameFor(model => model.DisplayInventory.ScanDateTime)
                                 </th>
                             </tr>
                         </thead>
 
-                        <tbody>
-                            @foreach (var item in Model.Where(i => i.DeleteFlag == false))
+                        @if (Model != null)
+                        {
+                            if (Model.ActiveInventory.Count > 0)
                             {
-                                <tr>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.PalletNumber)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.ProductName)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.LocationName)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.TareWeight)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.RemainingNetWeight)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.ScanDateTime)
-                                    </td>
-                                </tr>
+                                <tbody>
+                                    @foreach (var item in Model.ActiveInventory)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.PalletNumber)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.ProductName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.LocationName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.TareWeight)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.RemainingNetWeight)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.ScanDateTime)
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
                             }
-                        </tbody>
+                        }
                     </table>
+
+                    @if (TempData["Error"] == null && (Model == null || !Model.ActiveInventory.Any()))
+                    {
+                        if (ViewBag.ActiveSearchDone == true)
+                        {
+                            <div class="alert alert-primary" style="margin-top: 20px;">
+                                <p style="margin: 0 auto; text-align: center;">No active inventory found with the specified criteria.</p>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-primary" style="margin-top: 20px;">
+                                <p style="margin: 0 auto; text-align: center;">No active inventory found in the database.</p>
+                            </div>
+                        }
+                    }
                 </div>
+                @{
+                    int activePage = ViewBag.ActivePage ?? 1;
+                    int activePageSize = ViewBag.ActivePageSize ?? 10;
+                    int totalActiveItems = ViewBag.TotalActiveItems ?? 0;
+                    int totalActivePages = (int)Math.Ceiling((double)totalActiveItems / activePageSize);
+
+                    int visiblePages = 5; // Number of page numbers to show
+                    int activeStartPage = Math.Max(1, activePage - visiblePages / 2);
+                    int activeEndPage = Math.Min(totalActivePages, activeStartPage + visiblePages - 1);
+                    if (activeEndPage - activeStartPage < visiblePages - 1)
+                    {
+                        activeStartPage = Math.Max(1, activeEndPage - visiblePages + 1);
+                    }
+                    string aPalletNumberQuery = Request.QueryString["aPalletNumberQuery"];
+                    string aProductQuery = Request.QueryString["aProductQuery"];
+                    string aLocationQuery = Request.QueryString["aLocationQuery"];
+                    string aTareWeightQuery = Request.QueryString["aTareWeightQuery"];
+                    string aRemainingNetWeightQuery = Request.QueryString["aRemainingNetWeightQuery"];
+                    string aScanDateQuery = Request.QueryString["aScanDateQuery"];
+
+                    string dPalletNumberQuery = Request.QueryString["dPalletNumberQuery"];
+                    string dProductQuery = Request.QueryString["dProductQuery"];
+                    string dScanDateQuery = Request.QueryString["dScanDateQuery"];
+                    string dReasonQuery = Request.QueryString["dReasonQuery"];
+                }
+
+                @if (totalActivePages > 1)
+                {
+                    <nav aria-label="Inventory Location pagination" style="margin-top: 30px;">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item @(activePage == 1 ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("ManageInventory",
+                                                          new { aPalletNumberQuery = aPalletNumberQuery,
+                                                              aProductQuery = aProductQuery,
+                                                              aLocationQuery = aLocationQuery,
+                                                              aTareWeightQuery = aTareWeightQuery,
+                                                              aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+                                                              aScanDateQueryrQuery = aScanDateQuery,
+                                                              dPalletNumberQuery = dPalletNumberQuery,
+        dProductQuery = dProductQuery,
+        dScanDateQuery = dScanDateQuery,
+        dReasonQuery = dReasonQuery,
+                                                              page = 1,
+                                                              pageSize = activePageSize })" aria-label="First">
+                                    <span class="fas fa-angle-double-left"></span>
+                                </a>
+                            </li>
+                            <li class="page-item @(activePage == 1 ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("ManageInventory", new { aPalletNumberQuery = aPalletNumberQuery,
+    aProductQuery = aProductQuery,
+    aLocationQuery = aLocationQuery,
+    aTareWeightQuery = aTareWeightQuery,
+    aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+    aScanDateQueryrQuery = aScanDateQuery,
+                                                          dPalletNumberQuery = dPalletNumberQuery,
+        dProductQuery = dProductQuery,
+        dScanDateQuery = dScanDateQuery,
+        dReasonQuery = dReasonQuery,page = activePage - 1, pageSize = activePageSize })" aria-label="Previous">
+                                    <span class="fas fa-angle-left"></span>
+                                </a>
+                            </li>
+                            @if (activeStartPage > 1)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" href="@Url.Action("ManageInventory", new { aPalletNumberQuery = aPalletNumberQuery,
+    aProductQuery = aProductQuery,
+    aLocationQuery = aLocationQuery,
+    aTareWeightQuery = aTareWeightQuery,
+    aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+    aScanDateQueryrQuery = aScanDateQuery,
+                                                              dPalletNumberQuery = dPalletNumberQuery,
+        dProductQuery = dProductQuery,
+        dScanDateQuery = dScanDateQuery,
+        dReasonQuery = dReasonQuery,page = 1, pageSize = activePageSize })">1</a>
+                                </li>
+                                if (activeStartPage > 2)
+                                {
+                                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                                }
+                            }
+                            @for (int i = activeStartPage; i <= activeEndPage; i++)
+                            {
+                                <li class="page-item @(i == activePage ? "active" : "")">
+                                    <a class="page-link" href="@Url.Action("ManageInventory", new { aPalletNumberQuery = aPalletNumberQuery,
+    aProductQuery = aProductQuery,
+    aLocationQuery = aLocationQuery,
+    aTareWeightQuery = aTareWeightQuery,
+    aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+    aScanDateQueryrQuery = aScanDateQuery,
+                                                              dPalletNumberQuery = dPalletNumberQuery,
+        dProductQuery = dProductQuery,
+        dScanDateQuery = dScanDateQuery,
+        dReasonQuery = dReasonQuery,page = i, pageSize = activePageSize })">@i</a>
+    </li>
+}
+                            @if (activeEndPage < totalActivePages)
+                            {
+                                if (activeEndPage < totalActivePages - 1)
+                                {
+                                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                                }
+                                <li class="page-item">
+                                    <a class="page-link" href="@Url.Action("ManageInventory", new { aPalletNumberQuery = aPalletNumberQuery,
+    aProductQuery = aProductQuery,
+    aLocationQuery = aLocationQuery,
+    aTareWeightQuery = aTareWeightQuery,
+    aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+    aScanDateQueryrQuery = aScanDateQuery,
+                                                              dPalletNumberQuery = dPalletNumberQuery,
+        dProductQuery = dProductQuery,
+        dScanDateQuery = dScanDateQuery,
+        dReasonQuery = dReasonQuery,page = totalActivePages, pageSize = activePageSize })">@totalActivePages</a>
+    </li>
+}
+                            <li class="page-item @(activePage == totalActivePages ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("ManageInventory", new { aPalletNumberQuery = aPalletNumberQuery,
+    aProductQuery = aProductQuery,
+    aLocationQuery = aLocationQuery,
+    aTareWeightQuery = aTareWeightQuery,
+    aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+    aScanDateQueryrQuery = aScanDateQuery,
+                                                          dPalletNumberQuery = dPalletNumberQuery,
+        dProductQuery = dProductQuery,
+        dScanDateQuery = dScanDateQuery,
+        dReasonQuery = dReasonQuery,page = activePage + 1, pageSize = activePageSize })" aria-label="Next">
+                                    <span class="fas fa-angle-right"></span>
+                                </a>
+                            </li>
+                            <li class="page-item @(activePage == totalActivePages ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("ManageInventory", new { aPalletNumberQuery = aPalletNumberQuery,
+    aProductQuery = aProductQuery,
+    aLocationQuery = aLocationQuery,
+    aTareWeightQuery = aTareWeightQuery,
+    aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+    aScanDateQueryrQuery = aScanDateQuery,
+                                                          dPalletNumberQuery = dPalletNumberQuery,
+        dProductQuery = dProductQuery,
+        dScanDateQuery = dScanDateQuery,
+        dReasonQuery = dReasonQuery,page = totalActivePages, pageSize = activePageSize })" aria-label="Last">
+                                    <span class="fas fa-angle-double-right"></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                }
             </div>
 
             <div style="overflow-y:scroll; height:60vh; margin-top:20px;" class="p-1">
-                <h2 class="my-4">Deleted Inventory</h2>
+                <h1 class="mt-4 text-center">Deleted Inventory</h1>
+
+                <div class="d-flex justify-content-start gap-2 my-4">
+                    <div class="position-relative">
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#filterDeletedModal" class="btn btn-secondary">
+                            <i class="fas fa-filter"></i> Filter
+                        </a>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="filterDeletedModal" tabindex="-1" aria-labelledby="filterDeletedModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="filterDeletedModalLabel">
+                                    <i class="fas fa-filter me-2 text-secondary"></i><b>Filter</b>
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form method="get" id="deletedSearchForm" action="">
+                                    <div class="row" style="margin: 0 auto;">
+                                        <div class="col">
+                                            @Html.EditorFor(model => model.DPalletNumberQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  deletedSearch-text", @placeholder = "Pallet Number", @id = "dPalletNumberQuery" } })
+                                        </div>
+                                        <div class="col">
+                                            @Html.EditorFor(model => model.DProductQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  deletedSearch-text", @placeholder = "Product", @id = "dProductQuery" } })
+                                        </div>
+                                    </div>
+                                    <div class="row" style="margin: 0 auto;">
+                                        <div class="col">
+                                            @Html.TextBoxFor(model => model.DScanDateQuery, new
+                                            {
+                                                @type = "date",
+                                                @style = "margin-top: 15px;",
+                                                @class = "form-control deletedSearch-text",
+                                                @placeholder = "Scan Date",
+                                                @id = "dScanDateQuery"
+                                            })
+                                        </div>
+                                        <div class="col">
+                                            @Html.EditorFor(model => model.DReasonQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  deletedSearch-text", @placeholder = "Deleted Reason", @id = "dReasonQuery" } })
+                                        </div>
+                                    </div>
+                                    @Html.HiddenFor(m => m.APalletNumberQuery)
+                                    @Html.HiddenFor(m => m.AProductQuery)
+                                    @Html.HiddenFor(m => m.ALocationQuery)
+                                    @Html.HiddenFor(m => m.ATareWeightQuery)
+                                    @Html.HiddenFor(m => m.ARemainingNetWeightQuery)
+                                    @Html.HiddenFor(m => m.AScanDateQuery)
+                                    <div class="row">
+                                        <div class="d-flex justify-content-center my-2" style="margin: 0 auto;">
+                                            <button type="submit" class="btn btn-sitecolor" style="margin: 8px;">
+                                                <i class="fas fa-search me-2"></i>Search
+                                            </button>
+                                            <button id="clearDeletedFiltersBtn" type="button" class="btn btn-secondary" style="margin: 8px;">
+                                                <i class="fas fa-broom me-2"></i>Clear Filters
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="card border table-responsive">
                     <table class="table table-striped text-center">
                         <thead class="bg-black text-white">
                             <tr class="bg-danger">
                                 <th>
-                                    @Html.DisplayNameFor(model => model.PalletNumber)
+                                    @Html.DisplayNameFor(model => model.DisplayInventory.PalletNumber)
                                 </th>
                                 <th>
-                                    @Html.DisplayNameFor(model => model.ProductName)
+                                    @Html.DisplayNameFor(model => model.DisplayInventory.ProductName)
                                 </th>
                                 <th>
-                                    @Html.DisplayNameFor(model => model.ScanDateTime)
+                                    @Html.DisplayNameFor(model => model.DisplayInventory.ScanDateTime)
                                 </th>
                                 <th>
-                                    @Html.DisplayNameFor(model => model.DeleteReason)
+                                    @Html.DisplayNameFor(model => model.DisplayInventory.DeleteReason)
                                 </th>
                             </tr>
                         </thead>
-                        <tbody>
-                            @foreach (var item in Model.Where(i => i.DeleteFlag == true))
+                        @if (Model != null)
+                        {
+                            if (Model.DeletedInventory.Count > 0)
                             {
-                                <tr class="table-danger">
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.PalletNumber)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.ProductName)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.ScanDateTime)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.DeleteReason)
-                                    </td>
-                                </tr>
+                                <tbody>
+                                    @foreach (var item in Model.DeletedInventory)
+                                    {
+                                        <tr class="table-danger">
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.PalletNumber)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.ProductName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.ScanDateTime)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.DeleteReason)
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
                             }
-                        </tbody>
+                        }
                     </table>
+
+                    @if (TempData["Error"] == null && (Model == null || !Model.DeletedInventory.Any()))
+                    {
+                        if (ViewBag.DeletedSearchDone == true)
+                        {
+                            <div class="alert alert-primary" style="margin-top: 20px;">
+                                <p style="margin: 0 auto; text-align: center;">No deleted inventory found with the specified criteria.</p>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-primary" style="margin-top: 20px;">
+                                <p style="margin: 0 auto; text-align: center;">No deleted inventory found in the database.</p>
+                            </div>
+                        }
+                    }
                 </div>
+                @{
+                    int deletedPage = ViewBag.DeletedPage ?? 1;
+                    int deletedPageSize = ViewBag.DeletedPageSize ?? 10;
+                    int totalDeletedItems = ViewBag.TotalDeletedItems ?? 0;
+                    int totalDeletedPages = (int)Math.Ceiling((double)totalDeletedItems / deletedPageSize);
+
+                    int deletedStartPage = Math.Max(1, deletedPage - visiblePages / 2);
+                    int deletedEndPage = Math.Min(totalDeletedPages, deletedStartPage + visiblePages - 1);
+                    if (deletedEndPage - deletedStartPage < visiblePages - 1)
+                    {
+                        deletedStartPage = Math.Max(1, deletedEndPage - visiblePages + 1);
+                    }
+                }
+
+                @if (totalDeletedPages > 1)
+                {
+                    <nav aria-label="Inventory Location pagination" style="margin-top: 30px;">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item @(deletedPage == 1 ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("ManageInventory", new {
+                                    aPalletNumberQuery = aPalletNumberQuery,
+                                    aProductQuery = aProductQuery,
+                                    aLocationQuery = aLocationQuery,
+                                    aTareWeightQuery = aTareWeightQuery,
+                                    aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+                                    aScanDateQuery = aScanDateQuery,
+                                    dPalletNumberQuery = dPalletNumberQuery,
+                                    dProductQuery = dProductQuery,
+                                    dScanDateQuery = dScanDateQuery,
+                                    dReasonQuery = dReasonQuery,
+                                    page = 1,
+                                    pageSize = deletedPageSize })" aria-label="First">
+                                    <span class="fas fa-angle-double-left"></span>
+                                </a>
+                            </li>
+                            <li class="page-item @(deletedPage == 1 ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("ManageInventory", new {
+                                    aPalletNumberQuery = aPalletNumberQuery,
+                                    aProductQuery = aProductQuery,
+                                    aLocationQuery = aLocationQuery,
+                                    aTareWeightQuery = aTareWeightQuery,
+                                    aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+                                    aScanDateQuery = aScanDateQuery,
+                                    dPalletNumberQuery = dPalletNumberQuery,
+                                    dProductQuery = dProductQuery,
+                                    dScanDateQuery = dScanDateQuery,
+                                    dReasonQuery = dReasonQuery, page = deletedPage - 1, pageSize = deletedPageSize })" aria-label="Previous">
+                                    <span class="fas fa-angle-left"></span>
+                                </a>
+                            </li>
+                            @if (deletedStartPage > 1)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" href="@Url.Action("ManageInventory", new {
+                                    aPalletNumberQuery = aPalletNumberQuery,
+                                    aProductQuery = aProductQuery,
+                                    aLocationQuery = aLocationQuery,
+                                    aTareWeightQuery = aTareWeightQuery,
+                                    aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+                                    aScanDateQuery = aScanDateQuery,
+                                    dPalletNumberQuery = dPalletNumberQuery,
+                                    dProductQuery = dProductQuery,
+                                    dScanDateQuery = dScanDateQuery,
+                                    dReasonQuery = dReasonQuery, page = 1, pageSize = deletedPageSize })">1</a>
+                                </li>
+                                if (deletedStartPage > 2)
+                                {
+                                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                                }
+                            }
+                            @for (int i = deletedStartPage; i <= deletedEndPage; i++)
+                            {
+                                <li class="page-item @(i == deletedPage ? "deleted" : "")">
+                                    <a class="page-link" href="@Url.Action("ManageInventory", new {
+                                    aPalletNumberQuery = aPalletNumberQuery,
+                                    aProductQuery = aProductQuery,
+                                    aLocationQuery = aLocationQuery,
+                                    aTareWeightQuery = aTareWeightQuery,
+                                    aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+                                    aScanDateQuery = aScanDateQuery,
+                                    dPalletNumberQuery = dPalletNumberQuery,
+                                    dProductQuery = dProductQuery,
+                                    dScanDateQuery = dScanDateQuery,
+                                    dReasonQuery = dReasonQuery, page = i, pageSize = deletedPageSize })">@i</a>
+                            </li>
+                            }
+                            @if (deletedEndPage < totalDeletedPages)
+                            {
+                                if (deletedEndPage < totalDeletedPages - 1)
+                                {
+                                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                                }
+                                <li class="page-item">
+                                    <a class="page-link" href="@Url.Action("ManageInventory", new {
+                                    aPalletNumberQuery = aPalletNumberQuery,
+                                    aProductQuery = aProductQuery,
+                                    aLocationQuery = aLocationQuery,
+                                    aTareWeightQuery = aTareWeightQuery,
+                                    aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+                                    aScanDateQuery = aScanDateQuery,
+                                    dPalletNumberQuery = dPalletNumberQuery,
+                                    dProductQuery = dProductQuery,
+                                    dScanDateQuery = dScanDateQuery,
+                                    dReasonQuery = dReasonQuery, page = totalDeletedPages, pageSize = deletedPageSize })">@totalDeletedPages</a>
+                            </li>
+                            }
+                            <li class="page-item @(deletedPage == totalDeletedPages ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("ManageInventory", new {
+                                    aPalletNumberQuery = aPalletNumberQuery,
+                                    aProductQuery = aProductQuery,
+                                    aLocationQuery = aLocationQuery,
+                                    aTareWeightQuery = aTareWeightQuery,
+                                    aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+                                    aScanDateQuery = aScanDateQuery,
+                                    dPalletNumberQuery = dPalletNumberQuery,
+                                    dProductQuery = dProductQuery,
+                                    dScanDateQuery = dScanDateQuery,
+                                    dReasonQuery = dReasonQuery, page = deletedPage + 1, pageSize = deletedPageSize })" aria-label="Next">
+                                    <span class="fas fa-angle-right"></span>
+                                </a>
+                            </li>
+                            <li class="page-item @(deletedPage == totalDeletedPages ? "disabled" : "")">
+                                <a class="page-link" href="@Url.Action("ManageInventory", new {
+                                    aPalletNumberQuery = aPalletNumberQuery,
+                                    aProductQuery = aProductQuery,
+                                    aLocationQuery = aLocationQuery,
+                                    aTareWeightQuery = aTareWeightQuery,
+                                    aRemainingNetWeightQuery = aRemainingNetWeightQuery,
+                                    aScanDateQuery = aScanDateQuery,
+                                    dPalletNumberQuery = dPalletNumberQuery,
+                                    dProductQuery = dProductQuery,
+                                    dScanDateQuery = dScanDateQuery,
+                                    dReasonQuery = dReasonQuery, page = totalDeletedPages, pageSize = deletedPageSize })" aria-label="Last">
+                                    <span class="fas fa-angle-double-right"></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                }
             </div>
         </div>
     </div>
 </div>
+
+<script>
+    var activeSearchForm = document.querySelector("#activeSearchForm");
+
+    flatpickr("#aScanDateQuery", {
+        dateFormat: "Y-m-d"
+    });
+
+    var clearActiveFiltersBtn = document.querySelector("#clearActiveFiltersBtn");
+
+    function clearActiveFilters() {
+        var searchTextInputs = document.querySelectorAll(".activeSearch-text");
+
+        for (input of searchTextInputs) {
+            input.value = "";
+        }
+
+        activeSearchForm.submit();
+    }
+
+    clearActiveFiltersBtn.addEventListener("click", clearActiveFilters)
+
+    var aTareWeight = document.querySelector(`#aTareWeightQuery`);
+
+    if (aTareWeight.value == 0) {
+        aTareWeight.value = "";
+    }
+
+    var aRemainingNetWeight = document.querySelector(`#aRemainingNetWeightQuery`);
+
+    if (aRemainingNetWeight.value == 0) {
+        aRemainingNetWeight.value = "";
+    }
+
+    var deletedSearchForm = document.querySelector("#deletedSearchForm");
+
+    flatpickr("#dScanDateQuery", {
+        dateFormat: "Y-m-d"
+    });
+
+    var clearDeletedFiltersBtn = document.querySelector("#clearDeletedFiltersBtn");
+
+    function clearDeletedFilters() {
+        var searchTextInputs = document.querySelectorAll(".deletedSearch-text");
+
+        for (input of searchTextInputs) {
+            input.value = "";
+        }
+
+        deletedSearchForm.submit();
+    }
+
+    clearDeletedFiltersBtn.addEventListener("click", clearDeletedFilters)
+</script>
