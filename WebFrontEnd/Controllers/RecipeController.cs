@@ -108,32 +108,22 @@ namespace WebFrontEnd.Controllers
             ViewBag.BaseQuantity = info?.BaseQuantity ?? 0;
             var existingIngredients = service.GetRecipeIngredients(newIngredient.RecipeID);
 
-            if (newIngredient.RecipeID <= 0)
+            //if (newIngredient.RecipeID <= 0)
+            //{
+            //    ViewBag.Msg = "There was an issue creating that Recipe Ingredient, please screenshot this entire page and create a support ticket at: https://advateksupport.azurewebsites.net/";
+            //    return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
+            //}
+            if (ModelState.IsValid)
             {
-                ViewBag.Msg = "There was an issue creating that Recipe Ingredient, please screenshot this entire page and create a support ticket at: https://advateksupport.azurewebsites.net/";
-                return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
+                if (!service.AddRecipeIngredient(newIngredient))
+                {
+                    ViewBag.Msg = "There was an issue creating that Recipe Ingredient, please screenshot this entire page and create a support ticket at: https://advateksupport.azurewebsites.net/";
+                    return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
+                }
+                return RedirectToAction("RecipeDetails", new { recipeID = newIngredient.RecipeID });
             }
-            if (newIngredient.ProductID <= 0)
-            {
-                ViewBag.Msg = "Product is required!";
-                return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
-            }
-            if (newIngredient.Quantity <= 0.0m)
-            {
-                ViewBag.Msg = "Quantity is required and must be a positive number!";
-                return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
-            }
-            if (newIngredient.UnitID <= 0)
-            {
-                ViewBag.Msg = "Unit Type is required!";
-                return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
-            }
-            if (!service.AddRecipeIngredient(newIngredient))
-            {
-                ViewBag.Msg = "There was an issue creating that Recipe Ingredient, please screenshot this entire page and create a support ticket at: https://advateksupport.azurewebsites.net/";
-                return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
-            }
-            return RedirectToAction("RecipeDetails", new { recipeID = newIngredient.RecipeID });
+
+            return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
         }
 
         public ActionResult DeleteIngredient(int recipeID, int ingredientID)

@@ -32,7 +32,7 @@ namespace Model
         [Display(Name = "Measurement Type")]
         public int MeasurementTypeID { get; set; }
 
-        [Display(Name = "Measuring Type Name")]
+        [Display(Name = "Measuring Type")]
         public string TypeName { get; set; }
 
         [Required(ErrorMessage = "A unit is required.")]

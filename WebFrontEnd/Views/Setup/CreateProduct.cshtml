@@ -35,9 +35,9 @@
 
     <div class="form-group">
         <div class="col">
-            @Html.LabelFor(model => model.MeasurementType, htmlAttributes: new { @class = "control-label col" })
-            @Html.DropDownList("measurementType", new SelectList(ViewBag.MeasurementType, "MeasurementTypeID", "TypeName", "MeasurementTypeID"), "-- Select a Measurement Type --", new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.MeasurementType, "", new { @class = "text-danger" })
+            @Html.LabelFor(model => model.MeasurementTypeID, htmlAttributes: new { @class = "control-label col" })
+            @Html.DropDownListFor(model => model.MeasurementTypeID, new SelectList(ViewBag.MeasurementType, "MeasurementTypeID", "TypeName", "MeasurementTypeID"), "-- Select a Measurement Type --", new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.MeasurementTypeID, "", new { @class = "text-danger" })
         </div>
         <div class="col">
             @Html.LabelFor(model => model.UnitID, htmlAttributes: new { @class = "control-label col" })
@@ -86,13 +86,13 @@
         </div>
     </div>
     <div class="form-group">
-        @Html.LabelFor(model => model.ProdTargetWgt, htmlAttributes: new { @class = "control-label col" })
         <div class="col">
+            @Html.LabelFor(model => model.ProdTargetWgt, htmlAttributes: new { @class = "control-label col" })
             @Html.EditorFor(model => model.ProdTargetWgt, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.ProdTargetWgt, "", new { @class = "text-danger" })
         </div>
     </div>
     <div class="form-group">
-        @Html.LabelFor(model => model.GroupType, htmlAttributes: new { @class = "control-label col" })
         <div class="col">
             @Html.LabelFor(model => model.GroupType, htmlAttributes: new { @class = "control-label col" })
             @Html.EditorFor(model => model.GroupType, new { htmlAttributes = new { @class = "form-control" } })
