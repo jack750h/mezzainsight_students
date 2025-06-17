@@ -1,4 +1,6 @@
-﻿@{
+﻿@using System.Web.Mvc.Html;
+
+@{
     ViewBag.Title = "Home";
 }
 
@@ -209,9 +211,10 @@
                             <div class="card text-center flex-fill card-hover">
                                 <div class="card-body">
                                     <i class="fas fa-conveyor-belt-arm fa-3x sitecolor"></i>
-                                    @Html.ActionLink("Go", "ProductSetup", "Setup", null, new { @class = "stretched-link", @style = "background: transparent; border: none !important; font-size: 0;" })
-                                    <h5 class="card-title" style="margin-top: 12px;">Product Setup</h5>
-                                    <p class="card-text">Configure and manage products in the system.</p>
+                                    @*@Html.ActionLink("Go", "ProductSetup", "Setup", null, new { @class = "stretched-link", @style = "background: transparent; border: none !important; font-size: 0;" })*@
+                                    <a href="#" data-bs-toggle="modal" data-bs-target="#productSetupModal" class="stretched-link"></a>
+                                        <h5 class="card-title" style="margin-top: 12px;">Product Setup</h5>
+                                        <p class="card-text">Configure and manage products in the system.</p>
                                 </div>
                             </div>
                         </div>
@@ -250,6 +253,66 @@
                             @Html.ActionLink("Go", "ListShippingReports", "Shipping", null, new { @class = "stretched-link", @style = "background: transparent; border: none !important; font-size: 0;" })
                             <h5 class="card-title" style="margin-top: 12px;">Manage Shipping Reports</h5>
                             <p class="card-text">View Shipping Reports</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="productSetupModal" tabindex="-1" aria-labelledby="productSetupModalLabel" aria-hidden="false">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="productSetupModalLabel">
+                    <i class="fas fa-boxes-stacked me-2 sitecolor"></i><b>Product Setup</b>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row d-flex align-items-stretch row-gap-4">
+                    <div class="col-md-6 d-flex">
+                        <div class="card text-center flex-fill card-hover">
+                            <div class="card-body">
+                                <i class="fa-solid fa-bowl-food fa-3x sitecolor"></i>
+                                @Html.ActionLink("Go", "ListProduct", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                                <h5 class="card-title" style="margin-top: 12px;">Products List</h5>
+                                <p>View, add, edit, enable and disable Products.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 d-flex">
+                        <div class="card text-center flex-fill card-hover">
+                            <div class="card-body">
+                                <i class="fa-solid fa-list fa-3x sitecolor"></i>
+                                @Html.ActionLink("Go", "ListCategory", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                                <h5 class="card-title" style="margin-top: 12px;">Product Category</h5>
+                                <p>View, add, edit and delete Product Categories.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 d-flex">
+                        <div class="card text-center flex-fill card-hover">
+                            <div class="card-body">
+                                <i class="fa-solid fa-list fa-3x sitecolor"></i>
+                                @Html.ActionLink("Go", "ListGrouping", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                                <h5 class="card-title" style="margin-top: 12px;">Product Grouping</h5>
+                                <p>View, create and assign Product Groups.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 d-flex">
+                        <div class="card text-center flex-fill card-hover">
+                            <div class="card-body">
+                                <i class="fa-solid fa-pan-food fa-3x sitecolor"></i>
+                                @Html.ActionLink("Go", "Index", "Recipe", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                                <h5 class="card-title" style="margin-top: 12px;">Recipe List</h5>
+                                <p>View and create Recipes.</p>
+                            </div>
                         </div>
                     </div>
                 </div>

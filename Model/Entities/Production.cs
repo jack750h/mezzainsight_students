@@ -22,10 +22,10 @@ namespace Model
         public string ProductName { get; set; }
 
         [Display(Name = "PackDate")]
-        public string PackDate { get; set; }
+        public DateTime PackDate { get; set; }
 
         [Display(Name = "Best Before Date")]
-        public string BBD { get; set; }
+        public DateTime BBD { get; set; }
 
         [Display(Name = "Gross Wgt lbs")]
         public decimal GrossWgt { get; set; }
@@ -37,7 +37,7 @@ namespace Model
         public decimal NetWgt { get; set; }
 
         [Display(Name = "Record DateTime")]
-        public string RecDateTime { get; set; }
+        public DateTime RecDateTime { get; set; }
 
         [Display(Name = "Device ID")]
         public int DeviceID { get; set; }
