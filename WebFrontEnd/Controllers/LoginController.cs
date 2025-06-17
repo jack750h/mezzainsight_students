@@ -1,9 +1,11 @@
 ﻿using Google.Authenticator;
+using Microsoft.Owin.Security;
 using Model;
 using Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.Mvc;
@@ -16,6 +18,7 @@ namespace WebFrontEnd.Controllers
     {
         private readonly LoginService service = new LoginService();
 
+        [AllowAnonymous]
         public ActionResult NoPermission()
         {
             return View();
@@ -23,20 +26,16 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult Index()
         {
-            try
-            {
-                Session["Username"] = null;
-                Session["Access"] = null;
-                Session["LastLoggedIn"] = null;
-
-                return View();
-            }
-            catch (Exception ex)
-            {
-                ViewBag.Msg = $"{ex.Message}{Environment.NewLine}There was a server error, please screenshot this entire page and submit a ticket at: https://advateksupport.azurewebsites.net/Home/";
-                return View();
-            }
+            return View();
         }
+
+        public ActionResult Logout()
+        {
+            Request.GetOwinContext().Authentication.SignOut("ApplicationCookie");
+
+            return RedirectToAction("Index", "Login");
+        }
+
 
         [HttpPost]
         public ActionResult Index(string userID, string password, string authenticator)
@@ -67,9 +66,23 @@ namespace WebFrontEnd.Controllers
                         {
                             service.UpdateLoginTime(log.UserID);
 
-                            Session["Username"] = log.Username;
-                            Session["Access"] = log.AccessID;
-                            Session["LastLoggedIn"] = log.LastLoggedIn;
+                            var claims = new List<Claim>
+                            {
+                                new Claim(ClaimTypes.NameIdentifier, log.UserID.ToString()),
+                                new Claim(ClaimTypes.Name, log.Username),
+                                new Claim(ClaimTypes.Role, log.AccessName ?? "User"),
+                                new Claim("LastLoggedIn", log.LastLoggedIn.ToString()),
+                            };
+
+                            var identity = new ClaimsIdentity(claims, "ApplicationCookie");
+                            var ctx = Request.GetOwinContext();
+                            var authManager = ctx.Authentication;
+
+                            authManager.SignOut("ApplicationCookie");
+                            authManager.SignIn(new AuthenticationProperties
+                            {
+                                IsPersistent = false
+                            }, identity);
 
                             return RedirectToAction("Index", "Home");
                         }
@@ -83,9 +96,23 @@ namespace WebFrontEnd.Controllers
                     {
                         service.UpdateLoginTime(log.UserID);
 
-                        Session["Username"] = log.Username;
-                        Session["Access"] = log.AccessID;
-                        Session["LastLoggedIn"] = log.LastLoggedIn;
+                        var claims = new List<Claim>
+                            {
+                                new Claim(ClaimTypes.NameIdentifier, log.UserID.ToString()),
+                                new Claim(ClaimTypes.Name, log.Username),
+                                new Claim(ClaimTypes.Role, log.AccessName ?? "User"),
+                                new Claim("LastLoggedIn", log.LastLoggedIn.ToString()),
+                            };
+
+                        var identity = new ClaimsIdentity(claims, "ApplicationCookie");
+                        var ctx = Request.GetOwinContext();
+                        var authManager = ctx.Authentication;
+
+                        authManager.SignOut("ApplicationCookie");
+                        authManager.SignIn(new AuthenticationProperties
+                        {
+                            IsPersistent = false
+                        }, identity);
 
                         return RedirectToAction("Index", "Home");
                     }
@@ -118,7 +145,7 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
-        [RequiredAdmin]
+        [AdminOnlyAuthorize]
         public ActionResult ManageAccounts(int idQuery = 0, string userNameQuery = "",
             string fullNameQuery = "", int accessIDQuery = 0, int page = 1, 
             int pageSize = 10)
@@ -192,7 +219,7 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        [RequiredAdmin]
+        [AdminOnlyAuthorize]
         public ActionResult CreateAccount()
         {
             try
@@ -212,7 +239,7 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        [RequiredAdmin]
+        [AdminOnlyAuthorize]
         [HttpPost]
         public ActionResult CreateAccount(Login info)
         {
@@ -252,7 +279,7 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        [RequiredAdmin]
+        [AdminOnlyAuthorize]
         public ActionResult EditAccount(int userID)
         {
             try
@@ -287,7 +314,7 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        [RequiredAdmin]
+        [AdminOnlyAuthorize]
         [HttpPost]
         public ActionResult EditAccount(LoginEditViewModel info)
         {

@@ -163,15 +163,12 @@
                                         </td>
                                         <td style="position: sticky; right: 0;">
                                             <div class="d-flex flex-row gap-1">
-                                                @if ((int)Session["Access"] != 3)
-                                                {
                                                     <a href="@Url.Action("EditSupplier", new { supplierID = item.SupplierID })"
                                                        class="btn btn-sm btn-warning"
                                                        title="Edit"
                                                        data-toggle="tooltip">
                                                         <i class="fas fa-edit"></i>
                                                     </a>
-                                                }
                                             </div>
                                         </td>
                                     </tr>

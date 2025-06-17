@@ -19,7 +19,7 @@
 </head>
 
 <body>
-    @if (Session["Access"] != null && (int)Session["Access"] != 0)
+    @if (User.Identity.IsAuthenticated && ViewBag.HideNavbar != true)
     {
         <nav class="navbar navbar-expand-lg bg-body">
             <div class="container-fluid">
@@ -97,7 +97,7 @@
                             </ul>
                         </li>
 
-                        @if ((int)Session["Access"] == 1)
+                        @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
                         {
                             <li class="nav-item dropdown" style="margin: auto 0;">
                                 <a class="nav-link dropdown-toggle" href="#" role="button"
@@ -135,11 +135,11 @@
                         <li class="nav-item dropdown custom-user-dropdown" style="margin: auto 0;">
                             <a class="nav-link dropdown-toggle" href="#" role="button"
                                data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="fas fa-user-circle"></i> Hi, @Session["Username"]!
+                                <i class="fas fa-user-circle"></i> Hi, @User.Identity.Name!
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li>
-                                    <a href="@Url.Action("Index", "Login")"
+                                    <a href="@Url.Action("Logout", "Login")"
                                        class="dropdown-item">
                                         <i class="fas fa-arrow-right-from-bracket"></i> Logout
                                     </a>
@@ -162,14 +162,7 @@
             <b>
                 &copy; @DateTime.Now.Year -
                 <a href="https://www.advateksystems.ca/" target="_blank" rel="noopener noreferrer">
-                    @if (Session["TextColor"] != null && (string)Session["TextColor"] == "#000000")
-                    {
-                        <img src="~/Content/Images/advatek systemsw.png" width="80" />
-                    }
-                    else
-                    {
-                        <img src="~/Content/Images/advatek systems.png" width="80" />
-                    }
+                    <img src="~/Content/Images/advatek systems.png" width="80" />
                 </a>
             </b>
         </p>

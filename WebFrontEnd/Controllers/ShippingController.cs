@@ -11,9 +11,11 @@ using System.Web.Mvc;
 using System.Web.Services.Description;
 using System.Xml.Linq;
 using WebFrontEnd.Models;
+using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
+    [AllUsersAuthorize]
     public class ShippingController : Controller
     {
         private readonly ShippingService service = new ShippingService();

@@ -5,9 +5,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
+    [AllUsersAuthorize]
     public class RecipeController : Controller
     {
         public readonly RecipeService service = new RecipeService();
@@ -16,17 +18,11 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult Index()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             return View(service.GetRecipes());
         }
 
         public ActionResult CreateRecipe()
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             ViewBag.FinishedProducts = lookupService.GetFinishedProducts();
 
             return View(new Recipe());
@@ -35,9 +31,6 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult CreateRecipe(Recipe info)
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             ViewBag.FinishedProducts = lookupService.GetFinishedProducts();
 
             if (info.ProductID <= 0)
@@ -61,9 +54,6 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult RecipeDetails(int recipeID)
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             ViewBag.Products = setupService.GetProducts();
             ViewBag.UnitTypes = service.GetUnitTypes();
             ViewBag.RecipeID = recipeID;
@@ -128,9 +118,6 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult DeleteIngredient(int recipeID, int ingredientID)
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
             service.DeleteIngredient(ingredientID);
 
             ViewBag.Products = setupService.GetProducts();
