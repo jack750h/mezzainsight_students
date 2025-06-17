@@ -12,10 +12,12 @@ namespace Repository
     public class DataRepo
     {
         private readonly DataAccess db;
+        private readonly SetupRepo setupRep;
 
         public DataRepo()
         {
             db = new DataAccess();
+            setupRep = new SetupRepo();
         }
 
         #region Gets
@@ -73,6 +75,11 @@ namespace Repository
             }
 
             return info;
+        }
+
+        public List<Product> GetProducts()
+        {
+            return setupRep.GetProducts();
         }
 
         public List<PalletLocation> GetPalletLocations()
