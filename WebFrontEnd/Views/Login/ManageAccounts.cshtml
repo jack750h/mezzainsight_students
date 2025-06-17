@@ -15,8 +15,10 @@
                 </div>
             </div>
 
-
-            <h1 class="mt-4 text-center">Manage Clients</h1>
+            <h1 class="mt-4 text-center sitecolor">
+                <i class="fa-solid fa-users-gear fa-1x me-2"></i>
+                Manage Accounts
+            </h1>
 
             <div class="d-flex justify-content-start gap-2 my-4">
                 <div class="position-relative">
@@ -36,7 +38,7 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title" id="filterModalLabel">
-                                <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Clients</b>
+                                <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Accounts</b>
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
@@ -178,7 +180,7 @@
                 string userNameQuery = Request.QueryString["userNameQuery"];
                 string fullNameQuery = Request.QueryString["fullNameQuery"];
                 string accessIDQuery = Request.QueryString["accessIDQuery"];
-                }
+            }
 
             @if (totalPages > 1)
             {

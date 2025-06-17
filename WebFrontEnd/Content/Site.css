@@ -93,7 +93,8 @@ hr {
     font-weight: bold;
 }
 
-.form-control:focus, .form-control:hover {
+.form-control:not(:disabled):hover,
+.form-control:not(:disabled):focus {
     box-shadow: 0 0 0 0.2rem var(--site-color);
     border-color: var(--site-color);
     transition: all 0.3s ease-in-out;
