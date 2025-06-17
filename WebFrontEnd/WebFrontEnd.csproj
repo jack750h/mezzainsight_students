@@ -170,6 +170,7 @@
     <Content Include="Content\Images\advatek systems.jpg" />
     <Content Include="Content\Images\advatek systems.png" />
     <Content Include="Content\Images\advatek systemsw.png" />
+    <Content Include="Content\Images\favicon.ico" />
     <Content Include="Content\Images\logo.png" />
     <Content Include="Content\Barcode.css" />
     <Content Include="Content\Site.css" />
@@ -227,6 +228,7 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\InventoryFilterViewModel.cs" />
     <Compile Include="Models\GroupingListVM.cs" />
     <Compile Include="Models\ProductListVM.cs" />
     <Compile Include="Models\LoginFilterViewModel.cs" />

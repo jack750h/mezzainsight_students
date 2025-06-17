@@ -50,12 +50,12 @@ namespace Repository
                 BatchNo = row["BatchNo"].ToString(),
                 ProductID = Convert.ToInt32(row["ProductID"]),
                 ProductName = row["ProductName"].ToString(),
-                PackDate = row["PackDate"].ToString(),
-                BBD = row["BBD"].ToString(),
+                PackDate = Convert.ToDateTime(row["PackDate"]),
+                BBD = Convert.ToDateTime(row["BBD"]),
                 GrossWgt = Convert.ToDecimal(row["GrossWgt"]),
                 TareWgt = Convert.ToDecimal(row["TareWgt"]),
                 NetWgt = Convert.ToDecimal(row["NetWgt"]),
-                RecDateTime = row["RecDateTime"].ToString(),
+                RecDateTime = Convert.ToDateTime(row["RecDateTime"]),
                 DeviceID = Convert.ToInt32(row["DeviceID"]),
                 DeviceName = row["DeviceName"].ToString()
 
