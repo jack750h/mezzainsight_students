@@ -433,7 +433,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult CreateProduct()
         {
-            ViewBag.MeasurementTypes = lookups.GetMeasurementTypes();
+            ViewBag.MeasurementType = lookups.GetMeasurementTypes();
             ViewBag.Units = recipeService.GetUnitTypes();
             ViewBag.ProdCategory = lookups.GetProductCategorys().Where(c => c.Enabled);
             return View(new Product());

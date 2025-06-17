@@ -179,5 +179,11 @@
     @RenderSection("Scripts", required: false)
     @Html.Partial("_StatusMessage")
 
+    <script>
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip()
+        })
+    </script>
+
 </body>
 </html>

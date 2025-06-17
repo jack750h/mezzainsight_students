@@ -518,3 +518,12 @@ C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\obj\Debug
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\obj\Debug\WebFront.54D6C911.Up2Date
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\obj\Debug\WebFrontEnd.dll
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\obj\Debug\WebFrontEnd.pdb
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Microsoft.Owin.dll
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Microsoft.Owin.Host.SystemWeb.dll
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Microsoft.Owin.Security.Cookies.dll
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Microsoft.Owin.Security.dll
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Owin.dll
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Microsoft.Owin.xml
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Microsoft.Owin.Host.SystemWeb.xml
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Microsoft.Owin.Security.xml
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Microsoft.Owin.Security.Cookies.xml
