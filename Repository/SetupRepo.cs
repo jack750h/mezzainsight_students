@@ -333,7 +333,7 @@ namespace Repository
                 Allergen = row["Allergen"].ToString(),
                 UnitPerCase = Convert.ToInt32(row["UnitPerCase"]),
                 ConversionRate = Convert.ToDecimal(row["ConversionRate"]),
-                Vendor = row["GroupType"].ToString(),
+                Vendor = row["Vendor"].ToString(),
                 MezzaItemNumber = row["MezzaItemNumber"].ToString(),
                 GTIN = row["GTIN"].ToString()
             };
