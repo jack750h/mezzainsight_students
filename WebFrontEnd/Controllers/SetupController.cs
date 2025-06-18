@@ -520,6 +520,29 @@ namespace WebFrontEnd.Controllers
 
             return RedirectToAction("ListProduct", "Setup");
         }
+
+        public ActionResult EnableDisableProduct(int? productID, bool enableDisable)
+        {
+            if (productID != null)
+            {
+                var product = service.GetProduct(productID.Value);
+
+                if (product != null)
+                {
+                    if (service.EnableDisableProduct(productID.Value, enableDisable))
+                    {
+                        TempData["Success"] = $"Product #{productID.Value}: {product.ProductName} was successfully " + (enableDisable ? "enabled" : "disabled") + "!";
+                    }
+                    else
+                    {
+                        TempData["Error"] = $"Failed to" + (enableDisable ? "enable" : "disable") + $"product #{productID.Value}: {product.ProductName}.";
+                    }
+                }
+            }
+
+            return RedirectToAction("ListProduct");
+        }
+
         #endregion
 
         #region Category

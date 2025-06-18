@@ -527,3 +527,6 @@ C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Micro
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Microsoft.Owin.Host.SystemWeb.xml
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Microsoft.Owin.Security.xml
 C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Microsoft.Owin.Security.Cookies.xml
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Reports\ReceivingReport.rdlc
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Reports\RawInventoryReport.rdlc
+C:\Users\DevelopmentStudent1\Desktop\MezzaInsight_Students\WebFrontEnd\bin\Reports\ProducedInventoryReport.rdlc

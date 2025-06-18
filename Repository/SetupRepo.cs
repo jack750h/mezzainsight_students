@@ -309,6 +309,17 @@ namespace Repository
             return db.SendData("spDeleteProduct", parms) > 0;
         }
 
+        public bool EnableDisableProduct(int productID, bool enableDisable)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, productID, ParameterDirection.Input),
+                new ParmStruct("@EnableDisable", SqlDbType.Bit, 0, enableDisable, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEnableDisableProduct", parms) > 0;
+        }
+
         private static Product PopulateProductObj(DataRow row)
         {
             return new Product

@@ -111,6 +111,11 @@ namespace Service
         {
             return repo.DeleteProduct(productID, username);
         }
+
+        public bool EnableDisableProduct(int productID, bool enableDisable)
+        {
+            return repo.EnableDisableProduct(productID, enableDisable);
+        }
         #endregion
 
         #region Categorys
