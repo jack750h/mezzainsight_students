@@ -19,7 +19,8 @@ namespace Model
 
         [Required(ErrorMessage = "A category is required.")]
         [Display(Name = "Category")]
-        public int ProductCategory { get; set; }
+        //[Range(0, int.MaxValue, ErrorMessage = "A category is required.")]
+        public int? ProductCategory { get; set; }
 
         [Display(Name = "Category")]
         public string CategoryName { get; set; }
@@ -30,7 +31,7 @@ namespace Model
 
         [Required(ErrorMessage = "A measuring type is required.")]
         [Display(Name = "Measurement Type")]
-        public int MeasurementTypeID { get; set; }
+        public int? MeasurementTypeID { get; set; }
 
         [Display(Name = "Measuring Type")]
         public string TypeName { get; set; }
@@ -76,5 +77,15 @@ namespace Model
         [Display(Name = "Allergen")]
         [MaxLength(50)]
         public string Allergen { get; set; }
+
+        [Required]
+        [Display(Name = "Units per Case")]
+        [Range(1, 10000)]
+        public int? UnitPerCase { get; set; }
+
+        [Required]
+        [Display(Name = "Conversion Rate")]
+        [DisplayFormat(DataFormatString = "{0:N3}", ApplyFormatInEditMode = true)]
+        public decimal? ConversionRate { get; set; }
     }
 }

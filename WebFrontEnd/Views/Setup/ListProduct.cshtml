@@ -84,97 +84,99 @@
             </div>
 
 
-            <div style="max-height: 62vh;" class="overflow-scroll">
-                <table id="productsTable" class="table table-striped">
-                    <thead class="sticky-top">
-                        <tr>
-                            <th class="sortable" data-sort="number">
-                                @Html.DisplayNameFor(model => model.DisplayProduct.ProductID)
-                                <span class="sort-icon"></span>
-                            </th>
-                            <th class="sortable" data-sort="string">
-                                @Html.DisplayNameFor(model => model.DisplayProduct.ProductName)
-                                <span class="sort-icon"></span>
-                            </th>
-                            <th class="sortable" data-sort="string">
-                                @Html.DisplayNameFor(model => model.DisplayProduct.CategoryName)
-                                <span class="sort-icon"></span>
-                            </th>
-                            <th class="sortable" data-sort="string">
-                                @Html.DisplayNameFor(model => model.DisplayProduct.ProductCode)
-                                <span class="sort-icon"></span>
-                            </th>
-                            <th class="sortable" data-sort="string">
-                                @Html.DisplayNameFor(model => model.DisplayProduct.TypeName)
-                                <span class="sort-icon"></span>
-                            </th>
-                            <th class="sortable" data-sort="number">
-                                @Html.DisplayNameFor(model => model.DisplayProduct.BBD)
-                                <span class="sort-icon"></span>
-                            </th>
-                            <th class="sortable" data-sort="number">
-                                @Html.DisplayNameFor(model => model.DisplayProduct.Tare)
-                                <span class="sort-icon"></span>
-                            </th>
-                            <th class="sortable" data-sort="string">
-                                @Html.DisplayNameFor(model => model.DisplayProduct.GroupType)
-                                <span class="sort-icon"></span>
-                            </th>
-                            <th class="sortable" data-sort="string">
-                                @Html.DisplayNameFor(model => model.DisplayProduct.Allergen)
-                                <span class="sort-icon"></span>
-                            </th>
-                            <th class="sortable" data-sort="boolean">
-                                @Html.DisplayNameFor(model => model.DisplayProduct.Enabled)
-                                <span class="sort-icon"></span>
-                            </th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Model.Products)
-                        {
+            <div class="card">
+                <div style="max-height: 62vh;" class="overflow-scroll">
+                    <table id="productsTable" class="table table-striped">
+                        <thead class="sticky-top">
                             <tr>
-                                <td>@Html.DisplayFor(modelItem => item.ProductID)</td>
-                                <td>@Html.DisplayFor(modelItem => item.ProductName)</td>
-                                <td>@Html.DisplayFor(modelItem => item.CategoryName)</td>
-                                <td>@Html.DisplayFor(modelItem => item.ProductCode)</td>
-                                <td>@Html.DisplayFor(modelItem => item.TypeName)</td>
-                                <td>@Html.DisplayFor(modelItem => item.BBD)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Tare)</td>
-                                <td>@Html.DisplayFor(modelItem => item.GroupType)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Allergen)</td>
-                                <td>
-                                    @if (item.Enabled)
-                                    {
-                                        <i class="fas fa-check fa-lg text-success" title="Yes"></i>
-                                    }
-                                    else
-                                    {
-                                        <i class="fas fa-times fa-lg text-danger" title="No"></i>
-                                    }
-                                </td>
-                                <td style="position: sticky; right: 0;">
-                                    <div class="d-flex flex-row gap-1 z-3">
-                                        <a href="@Url.Action("EditProduct", new { productID = item.ProductID })"
-                                           class="btn btn-sm btn-warning"
-                                           title="Product Details / Edit"
-                                           data-toggle="tooltip">
-                                            <i class="fa-solid fa-pen-to-square"></i>
-                                        </a>
-                                        <a href="@Url.Action("DeleteProduct", new { productID = item.ProductID })"
-                                           class="btn btn-sm btn-danger"
-                                           title="Delete Product"
-                                           data-toggle="tooltip"
-                                           onclick="return confirm(`Are you sure you'd like to delete @(item.ProductName)?`)">
-                                            <i class="fas fa-trash"></i>
-                                        </a>
-                                    </div>
-                                </td>
+                                <th class="sortable" data-sort="number">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductID)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductName)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.CategoryName)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductCode)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.TypeName)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="number">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.BBD)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="number">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.Tare)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.GroupType)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.Allergen)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="boolean">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.Enabled)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th></th>
                             </tr>
-                        }
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Products)
+                            {
+                                <tr>
+                                    <td>@Html.DisplayFor(modelItem => item.ProductID)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ProductName)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.CategoryName)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ProductCode)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.TypeName)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.BBD)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Tare)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.GroupType)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Allergen)</td>
+                                    <td>
+                                        @if (item.Enabled)
+                                        {
+                                            <i class="fas fa-check fa-lg text-success" title="Yes"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-times fa-lg text-danger" title="No"></i>
+                                        }
+                                    </td>
+                                    <td style="position: sticky; right: 0;">
+                                        <div class="d-flex flex-row gap-1 z-3">
+                                            <a href="@Url.Action("EditProduct", new { productID = item.ProductID })"
+                                               class="btn btn-sm btn-warning"
+                                               title="Product Details / Edit"
+                                               data-toggle="tooltip">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </a>
+                                            <a href="@Url.Action("DeleteProduct", new { productID = item.ProductID })"
+                                               class="btn btn-sm btn-danger"
+                                               title="Delete Product"
+                                               data-toggle="tooltip"
+                                               onclick="return confirm(`Are you sure you'd like to delete @(item.ProductName)?`)">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>

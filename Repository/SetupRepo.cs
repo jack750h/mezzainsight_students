@@ -250,7 +250,9 @@ namespace Repository
                 new ParmStruct("@ProdMaxWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMaxWgt), ParameterDirection.Input),
                 new ParmStruct("@ProdTargetWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdTargetWgt), ParameterDirection.Input),
                 new ParmStruct("GroupType", SqlDbType.VarChar, 10, info.GroupType, ParameterDirection.Input),
-                new ParmStruct("Allergen", SqlDbType.VarChar, 75, info.Allergen, ParameterDirection.Input)
+                new ParmStruct("Allergen", SqlDbType.VarChar, 75, info.Allergen, ParameterDirection.Input),
+                new ParmStruct("UnitPerCase", SqlDbType.Decimal, 0, info.UnitPerCase, ParameterDirection.Input),
+                new ParmStruct("ConversionRate", SqlDbType.Decimal, 0, info.UnitPerCase, ParameterDirection.Input)
             };
 
             return db.SendData("spCreateProduct", parms) > 0;
@@ -281,10 +283,22 @@ namespace Repository
                 new ParmStruct("@ProdMaxWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdMaxWgt), ParameterDirection.Input),
                 new ParmStruct("@ProdTargetWgt", SqlDbType.Decimal, 0, Convert.ToDecimal(info.ProdTargetWgt), ParameterDirection.Input),
                 new ParmStruct("GroupType", SqlDbType.VarChar, 10, info.GroupType, ParameterDirection.Input),
-                new ParmStruct("Allergen", SqlDbType.VarChar, 75, info.Allergen, ParameterDirection.Input)
+                new ParmStruct("Allergen", SqlDbType.VarChar, 75, info.Allergen, ParameterDirection.Input),
+                new ParmStruct("UnitPerCase", SqlDbType.Decimal, 0, info.UnitPerCase, ParameterDirection.Input),
+                new ParmStruct("ConversionRate", SqlDbType.Decimal, 0, info.UnitPerCase, ParameterDirection.Input)
             };
 
             return db.SendData("spEditProduct", parms) > 0;
+        }
+
+        public bool DeleteProduct(int productID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, productID, ParameterDirection.Input)
+            };
+
+            return db.SendData("spDeleteProduct", parms) > 0;
         }
 
         private static Product PopulateProductObj(DataRow row)
@@ -309,6 +323,8 @@ namespace Repository
                 ProdTargetWgt = Convert.ToDecimal(row["ProdTargetWgt"]),
                 GroupType = row["GroupType"].ToString(),
                 Allergen = row["Allergen"].ToString(),
+                UnitPerCase = Convert.ToInt32(row["UnitPerCase"]),
+                ConversionRate = Convert.ToDecimal(row["ConversionRate"])
             };
         }
         #endregion

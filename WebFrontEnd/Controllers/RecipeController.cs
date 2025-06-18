@@ -118,15 +118,10 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult DeleteRecipe(int recipeID)
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
-
-            if (service.DeleteRecipe(recipeID)) {
-                return RedirectToAction("Index");
+            if (!service.DeleteRecipe(recipeID)) {
+                var recipe = service.GetRecipe(recipeID);
+                TempData["ErrorMsg"] = $"An error occurred while deleting recipe #{recipeID}: {recipe.ProductName}";
             }
-
-            var recipe = service.GetRecipe(recipeID);
-            TempData["ErrorMsg"] = $"An error occurred while deleting recipe #{recipeID}: {recipe.ProductName}";
 
             return RedirectToAction("Index");
         }
