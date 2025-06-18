@@ -33,20 +33,15 @@ namespace WebFrontEnd.Controllers
         {
             ViewBag.FinishedProducts = lookupService.GetFinishedProducts();
 
-            if (info.ProductID <= 0)
+            if (ModelState.IsValid)
             {
-                ViewBag.Msg = "You must select a Product!";
-                return View(info);
-            }
-            if (info.BaseQuantity <= 0)
-            {
-                ViewBag.Msg = "Base Quantity must be a positive number.";
-                return View(info);
-            }
-            if (!service.CreateRecipe(info))
-            {
-                ViewBag.Msg = "There was an issue creating that Recipe, please screenshot this entire page and create a support ticket at: https://advateksupport.azurewebsites.net/";
-                return View(info);
+                if (!service.CreateRecipe(info))
+                {
+                    TempData["Error"] = "Failed to create recipe, please screenshot this entire page and create a support ticket at: https://advateksupport.azurewebsites.net/";
+                    return View(info);
+                }
+
+                TempData["Success"] = "Recipe was successfully created!";
             }
 
             return RedirectToAction("Index");
@@ -98,31 +93,35 @@ namespace WebFrontEnd.Controllers
             ViewBag.BaseQuantity = info?.BaseQuantity ?? 0;
             var existingIngredients = service.GetRecipeIngredients(newIngredient.RecipeID);
 
-            //if (newIngredient.RecipeID <= 0)
-            //{
-            //    ViewBag.Msg = "There was an issue creating that Recipe Ingredient, please screenshot this entire page and create a support ticket at: https://advateksupport.azurewebsites.net/";
-            //    return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
-            //}
             if (ModelState.IsValid)
             {
                 if (!service.AddRecipeIngredient(newIngredient))
                 {
-                    ViewBag.Msg = "There was an issue creating that Recipe Ingredient, please screenshot this entire page and create a support ticket at: https://advateksupport.azurewebsites.net/";
+                    TempData["Error"] = "Failed to create ingredient, please screenshot this entire page and create a support ticket at: https://advateksupport.azurewebsites.net/";
                     return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
                 }
+                TempData["Success"] = "Ingredient added successfully!";
                 return RedirectToAction("RecipeDetails", new { recipeID = newIngredient.RecipeID });
             }
 
+            TempData["Error"] = "Failed to add ingredient.";
             return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
         }
 
-        public ActionResult DeleteRecipe(int recipeID)
+        public ActionResult DeleteRecipe(int? recipeID)
         {
-            if (!service.DeleteRecipe(recipeID)) {
-                var recipe = service.GetRecipe(recipeID);
-                TempData["ErrorMsg"] = $"An error occurred while deleting recipe #{recipeID}: {recipe.ProductName}";
+            if (recipeID == null)
+            {
+                return RedirectToAction("Index");
             }
 
+            var recipe = service.GetRecipe(recipeID.Value);
+
+            if (!service.DeleteRecipe(recipeID.Value)) {
+                TempData["Error"] = $"Failed to delete recipe #{recipeID}: {recipe.ProductName}.";
+            }
+
+            TempData["Success"] = $"Product #{recipeID.Value}: {recipe.ProductName} was successfully deleted.";
             return RedirectToAction("Index");
         }
 
