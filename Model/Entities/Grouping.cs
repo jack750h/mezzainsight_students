@@ -9,13 +9,13 @@ namespace Model
 {
     public class Grouping
     {
-        [Display(Name = "GroupID")]
+        [Display(Name = "Group ID")]
         public int GroupID { get; set; }
 
         [Display(Name = "Group Name")]
         public string GroupName { get; set; }
 
-        [Display(Name = "ProductID")]
+        [Display(Name = "Product ID")]
         public int ProdID { get; set; }
 
         [Display(Name = "Product Name")]

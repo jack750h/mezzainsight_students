@@ -106,6 +106,11 @@ namespace Service
         {
             return repo.EditProduct(info);
         }
+
+        public bool DeleteProduct(int productID)
+        {
+            return repo.DeleteProduct(productID);
+        }
         #endregion
 
         #region Categorys

@@ -4,174 +4,182 @@
     ViewBag.Title = "List Products";
 }
 
-@Html.ActionLink("Back", "ProductSetup", "Setup", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+<div class="container-fluid mt-2">
+    <div class="card">
+        <div class="card-body">
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary mb-3" data-toggle="tooltip" title="Go Back">
+                <i class="fa-solid fa-arrow-left"></i><span class="d-none d-sm-inline-block ms-2">Go Back</span>
+            </a>
 
-@Html.ActionLink("Load To Scales", "ProductLoadToScales", "Setup", null, new { @class = "btn btn-warning mb-3", @style = "display:block;" })
+            <h2 class="text-center">
+                <i class="fa-solid fa-bowl-food sitecolor"></i> <b>Products List</b>
+            </h2>
+            <br />
 
-<h2>List of Products</h2>
-<br />
-<p>
-    <a href="@Url.Action("CreateProduct", "Setup")" class="btn btn-dark border-dark">
-        <i class="fa-solid fa-plus"></i>
-        <span>
-            Create Product
-        </span>
-    </a>
-</p>
+            <div class="position-relative d-flex flex-row justify-content-between mb-3">
+                <div>
+                    <a href="@Url.Action("CreateProduct", "Setup")" class="btn btn-sitecolor" data-toggle="tooltip" title="Create New Product">
+                        <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
+                    </a>
 
-<div class="position-relative d-flex">
-    <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="btn btn-secondary">
-        <i class="fas fa-filter"></i> Filter
-    </a>
-</div>
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="btn btn-secondary" data-toggle="tooltip" title="Filter Products">
+                        <i class="fas fa-filter"></i><span class="d-none d-sm-inline-block ms-2">Filter</span>
+                    </a>
+                </div>
 
-<div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="filterModalLabel">
-                    <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Products</b>
-                </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <a href="@Url.Action("ProductLoadToScales", "Setup")" class="btn btn-warning" data-toggle="tooltip" title="Load Products to Scales">
+                    <i class="fa-solid fa-weight-scale"></i><span class="d-none d-sm-inline-block ms-2">Load to Scales</span>
+                </a>
             </div>
-            <div class="modal-body">
-                <form action="" method="get" id="searchForm">
-                    <div class="row" style="margin: 0 auto;">
-                        <div class="col">
-                            <label class="d-block text-start py-2">Product ID</label>
-                            @Html.EditorFor(model => model.ProductIDQuery, new { htmlAttributes = new { @class = "form-control search-text", @placeholder = "Product ID" }})
-                            @*@Html.EditorFor(model => model.IDQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Product ID", @id = "idQuery" } })*@
-                        </div>
-                        <div class="col">
-                            <label class="d-block text-start py-2">Product Name</label>
-                            @Html.EditorFor(model => model.ProductNameQuery, new { htmlAttributes = new { @class = "form-control search-text", @placeholder = "Product Name" } })
-                            @*@Html.EditorFor(model => model.NameQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Product Name", @id = "nameQuery" } })*@
-                        </div>
-                    </div>
 
-                    <div class="row" style="margin: 0 auto;">
-                        <div class="col">
-                            <label class="d-block text-start py-2">Category</label>
-                            @Html.DropDownList("CategoryQuery", new SelectList(ViewBag.Categories, "ProductCategoryID", "ProductCategory"), "-- Select a Category --", new { @class = "form-control", id = "catDropdown" })
+            <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="filterModalLabel">
+                                <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Products</b>
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
-                        <div class="col">
-                            <label class="d-block text-start py-2">Enabled</label>
-                            @Html.DropDownListFor(model => model.EnabledQuery,
-                            new List<SelectListItem> {
-                                new SelectListItem { Text = "Yes", Value = "Y" },
-                                new SelectListItem { Text = "No", Value = "N" }
-                            }, "-- Select a Status --", new { @class = "form-control search-text" })
-                        </div>
-                    </div>
+                        <div class="modal-body">
+                            <form action="" method="get" id="searchForm">
+                                <div class="row" style="margin: 0 auto;">
+                                    <div class="col">
+                                        <label class="d-block text-start py-2">Product ID</label>
+                                        @Html.EditorFor(model => model.ProductIDQuery, new { htmlAttributes = new { @class = "form-control search-text", @placeholder = "Product ID" } })
+                                    </div>
+                                    <div class="col">
+                                        <label class="d-block text-start py-2">Product Name</label>
+                                        @Html.EditorFor(model => model.ProductNameQuery, new { htmlAttributes = new { @class = "form-control search-text", @placeholder = "Product Name" } })
+                                    </div>
+                                </div>
 
-                    <div class="row">
-                        <div class="d-flex justify-content-center" style="margin: 0 auto;">
-                            <button type="submit" class="btn btn-primary" style="margin: 20px;">
-                                <i class="fas fa-search me-2"></i>Search
-                            </button>
-                            <button id="clearFiltersBtn" type="button" class="btn btn-secondary" style="margin: 20px;">
-                                <i class="fas fa-broom me-2"></i>Clear Filters
-                            </button>
+                                <div class="row" style="margin: 0 auto;">
+                                    <div class="col">
+                                        <label class="d-block text-start py-2">Category</label>
+                                        @Html.DropDownList("CategoryQuery", new SelectList(ViewBag.Categories, "ProductCategoryID", "ProductCategory"), "-- Select a Category --", new { @class = "form-control", id = "catDropdown" })
+                                    </div>
+                                    <div class="col">
+                                        <label class="d-block text-start py-2">Enabled</label>
+                                        @Html.DropDownListFor(model => model.EnabledQuery,
+                                        new List<SelectListItem> {
+                                            new SelectListItem { Text = "Yes", Value = "Y" },
+                                            new SelectListItem { Text = "No", Value = "N" }
+                                        }, "-- Select a Status --", new { @class = "form-control search-text" })
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-center mt-3" style="margin: 0 auto;">
+                                    <button type="submit" class="btn btn-sitecolor mx-2">
+                                        <i class="fas fa-search"></i><span class="d-none d-sm-inline-block ms-2">Search</span>
+                                    </button>
+                                    <button id="clearFiltersBtn" type="button" class="btn btn-secondary mx-2">
+                                        <i class="fas fa-broom"></i><span class="d-none d-sm-inline-block ms-2">Clear Filters</span>
+                                    </button>
+                                </div>
+                            </form>
                         </div>
                     </div>
-                </form>
+                </div>
+            </div>
+
+
+            <div class="card">
+                <div style="max-height: 62vh;" class="overflow-scroll">
+                    <table id="productsTable" class="table table-striped">
+                        <thead class="sticky-top">
+                            <tr>
+                                <th class="sortable" data-sort="number">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductID)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductName)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.CategoryName)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductCode)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.TypeName)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="number">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.BBD)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="number">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.Tare)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.GroupType)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.Allergen)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th class="sortable" data-sort="boolean">
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.Enabled)
+                                    <span class="sort-icon"></span>
+                                </th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Products)
+                            {
+                                <tr>
+                                    <td>@Html.DisplayFor(modelItem => item.ProductID)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ProductName)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.CategoryName)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ProductCode)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.TypeName)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.BBD)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Tare)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.GroupType)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Allergen)</td>
+                                    <td>
+                                        @if (item.Enabled)
+                                        {
+                                            <i class="fas fa-check fa-lg text-success" title="Yes"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-times fa-lg text-danger" title="No"></i>
+                                        }
+                                    </td>
+                                    <td style="position: sticky; right: 0;">
+                                        <div class="d-flex flex-row gap-1 z-3">
+                                            <a href="@Url.Action("EditProduct", new { productID = item.ProductID })"
+                                               class="btn btn-sm btn-warning"
+                                               title="Product Details / Edit"
+                                               data-toggle="tooltip">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </a>
+                                            <a href="@Url.Action("DeleteProduct", new { productID = item.ProductID })"
+                                               class="btn btn-sm btn-danger"
+                                               title="Delete Product"
+                                               data-toggle="tooltip"
+                                               onclick="return confirm(`Are you sure you'd like to delete @(item.ProductName)?`)">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
-</div>
-
-
-<div style="max-height: 62vh;" class="overflow-scroll">
-    <table id="productsTable" class="table table-striped">
-        <thead class="sticky-top">
-            <tr>
-                <th class="sortable" data-sort="number">
-                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductID)
-                    <span class="sort-icon"></span>
-                </th>
-                <th class="sortable" data-sort="string">
-                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductName)
-                    <span class="sort-icon"></span>
-                </th>
-                <th class="sortable" data-sort="string">
-                    @Html.DisplayNameFor(model => model.DisplayProduct.CategoryName)
-                    <span class="sort-icon"></span>
-                </th>
-                <th class="sortable" data-sort="string">
-                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductCode)
-                    <span class="sort-icon"></span>
-                </th>
-                <th class="sortable" data-sort="string">
-                    @Html.DisplayNameFor(model => model.DisplayProduct.TypeName)
-                    <span class="sort-icon"></span>
-                </th>
-                <th class="sortable" data-sort="number">
-                    @Html.DisplayNameFor(model => model.DisplayProduct.BBD)
-                    <span class="sort-icon"></span>
-                </th>
-                <th class="sortable" data-sort="number">
-                    @Html.DisplayNameFor(model => model.DisplayProduct.Tare)
-                    <span class="sort-icon"></span>
-                </th>
-                <th class="sortable" data-sort="string">
-                    @Html.DisplayNameFor(model => model.DisplayProduct.GroupType)
-                    <span class="sort-icon"></span>
-                </th>
-                <th class="sortable" data-sort="string">
-                    @Html.DisplayNameFor(model => model.DisplayProduct.Allergen)
-                    <span class="sort-icon"></span>
-                </th>
-                <th class="sortable" data-sort="boolean">
-                    @Html.DisplayNameFor(model => model.DisplayProduct.Enabled)
-                    <span class="sort-icon"></span>
-                </th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model.Products)
-            {
-                <tr>
-                    <td>@Html.DisplayFor(modelItem => item.ProductID)</td>
-                    <td>@Html.DisplayFor(modelItem => item.ProductName)</td>
-                    <td>@Html.DisplayFor(modelItem => item.CategoryName)</td>
-                    <td>@Html.DisplayFor(modelItem => item.ProductCode)</td>
-                    <td>@Html.DisplayFor(modelItem => item.TypeName)</td>
-                    <td>@Html.DisplayFor(modelItem => item.BBD)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Tare)</td>
-                    <td>@Html.DisplayFor(modelItem => item.GroupType)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Allergen)</td>
-                    <td>
-                        @if (item.Enabled)
-                        {
-                            <i class="fas fa-check fa-lg text-success" title="Yes"></i>
-                        }
-                        else
-                        {
-                            <i class="fas fa-times fa-lg text-danger" title="No"></i>
-                        }
-                    </td>
-                    <td style="position: sticky; right: 0;">
-                        <div class="d-flex flex-row gap-1 z-3">
-                            <a href="@Url.Action("EditProduct", new { productID = item.ProductID })"
-                               class="btn btn-sm btn-warning"
-                               title="Order Details / Edit"
-                               data-toggle="tooltip">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </a>
-                            <a href="@Url.Action("DeleteProduct", new { productID = item.ProductID })"
-                               class="btn btn-sm btn-danger"
-                               title="Delete Order"
-                               data-toggle="tooltip"
-                               onclick="return confirm(`Are you sure you'd like to delete @(item.ProductName))?`)">
-                                <i class="fas fa-trash"></i>
-                            </a>
-                        </div>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
 </div>
 
 <style>

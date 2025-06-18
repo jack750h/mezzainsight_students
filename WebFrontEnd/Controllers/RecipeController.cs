@@ -54,14 +54,15 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult RecipeDetails(int recipeID)
         {
-            ViewBag.Products = setupService.GetProducts();
+            //ViewBag.Products = setupService.GetProducts();
+            ViewBag.Products = setupService.GetGroups();
             ViewBag.UnitTypes = service.GetUnitTypes();
             ViewBag.RecipeID = recipeID;
             Recipe info = service.GetRecipe(recipeID);
             ViewBag.RecipeName = info.ProductName;
             ViewBag.BaseQuantity = info.BaseQuantity;
 
-            var existingIngredients = service.GetRecipeIngredients(recipeID);
+            var existingIngredients = service.GetRecipeIngredients(recipeID); //Groups
             var newIngredient = new RecipeIngredient { RecipeID = recipeID };
 
             return View(Tuple.Create(existingIngredients, newIngredient));
@@ -98,32 +99,32 @@ namespace WebFrontEnd.Controllers
             ViewBag.BaseQuantity = info?.BaseQuantity ?? 0;
             var existingIngredients = service.GetRecipeIngredients(newIngredient.RecipeID);
 
-            if (newIngredient.RecipeID <= 0)
+            //if (newIngredient.RecipeID <= 0)
+            //{
+            //    ViewBag.Msg = "There was an issue creating that Recipe Ingredient, please screenshot this entire page and create a support ticket at: https://advateksupport.azurewebsites.net/";
+            //    return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
+            //}
+            if (ModelState.IsValid)
             {
-                ViewBag.Msg = "There was an issue creating that Recipe Ingredient, please screenshot this entire page and create a support ticket at: https://advateksupport.azurewebsites.net/";
-                return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
+                if (!service.AddRecipeIngredient(newIngredient))
+                {
+                    ViewBag.Msg = "There was an issue creating that Recipe Ingredient, please screenshot this entire page and create a support ticket at: https://advateksupport.azurewebsites.net/";
+                    return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
+                }
+                return RedirectToAction("RecipeDetails", new { recipeID = newIngredient.RecipeID });
             }
-            if (newIngredient.ProductID <= 0)
-            {
-                ViewBag.Msg = "Product is required!";
-                return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
+
+            return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
+        }
+
+        public ActionResult DeleteRecipe(int recipeID)
+        {
+            if (!service.DeleteRecipe(recipeID)) {
+                var recipe = service.GetRecipe(recipeID);
+                TempData["ErrorMsg"] = $"An error occurred while deleting recipe #{recipeID}: {recipe.ProductName}";
             }
-            if (newIngredient.Quantity <= 0.0m)
-            {
-                ViewBag.Msg = "Quantity is required and must be a positive number!";
-                return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
-            }
-            if (newIngredient.UnitID <= 0)
-            {
-                ViewBag.Msg = "Unit Type is required!";
-                return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
-            }
-            if (!service.AddRecipeIngredient(newIngredient))
-            {
-                ViewBag.Msg = "There was an issue creating that Recipe Ingredient, please screenshot this entire page and create a support ticket at: https://advateksupport.azurewebsites.net/";
-                return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
-            }
-            return RedirectToAction("RecipeDetails", new { recipeID = newIngredient.RecipeID });
+
+            return RedirectToAction("Index");
         }
 
         public ActionResult DeleteIngredient(int recipeID, int ingredientID)

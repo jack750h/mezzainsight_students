@@ -14,7 +14,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.ProductName, htmlAttributes: new { @class = "control-label col" })
             <div class="col">
-                @Html.DropDownListFor(m => m.ProductID, new SelectList(ViewBag.FinishedProducts, "ProductID", "ProductName"), "Select Product", new { @class = "form-control" })
+                @Html.DropDownListFor(m => m.ProductID, new SelectList(ViewBag.FinishedProducts, "ProductID", "ProductName"), "-- Select a Product --", new { @class = "form-control" })
             </div>
         </div>
 

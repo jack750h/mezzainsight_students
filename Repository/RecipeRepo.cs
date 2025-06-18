@@ -89,6 +89,16 @@ namespace Repository
             return info;
         }
 
+        public bool DeleteRecipe(int recipeID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@RecipeID", SqlDbType.Int, 0, recipeID, ParameterDirection.Input)
+            };
+
+            return db.SendData("spDeleteRecipe", parms) > 0;
+        }
+
         public bool AddRecipeIngredient(RecipeIngredient info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()

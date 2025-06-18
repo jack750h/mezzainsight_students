@@ -12,10 +12,12 @@ namespace Repository
     public class DataRepo
     {
         private readonly DataAccess db;
+        private readonly SetupRepo setupRep;
 
         public DataRepo()
         {
             db = new DataAccess();
+            setupRep = new SetupRepo();
         }
 
         #region Gets
@@ -73,6 +75,11 @@ namespace Repository
             }
 
             return info;
+        }
+
+        public List<Product> GetProducts()
+        {
+            return setupRep.GetProducts();
         }
 
         public List<PalletLocation> GetPalletLocations()
@@ -341,7 +348,10 @@ namespace Repository
             {
                 PalletNumber = row["PalletNumber"].ToString(),
                 LocationID = Convert.ToInt32(row["LocationID"]),
-                ScanDateTime = row["ScanDateTime"].ToString()
+                ScanDateTime = row["ScanDateTime"].ToString(),
+                LocationName = row["LocationName"].ToString(),
+                //DeleteFlag = row["DeleteFlag"] == DBNull.Value ? false : Convert.ToBoolean(row["DeleteFlag"])
+
             };
         }
 
