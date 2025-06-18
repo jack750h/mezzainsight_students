@@ -373,7 +373,6 @@
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                     <TablixCell>
@@ -1201,7 +1200,7 @@
         <Height>1.08578in</Height>
         <Style />
       </Body>
-      <Width>13.37402in</Width>
+      <Width>13.76985in</Width>
       <Page>
         <PageHeader>
           <Height>1.7056cm</Height>
