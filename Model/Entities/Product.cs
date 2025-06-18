@@ -60,5 +60,11 @@ namespace Model
 
         [Display(Name = "Allergen")]
         public string Allergen { get; set; }
+
+        [Display(Name = "Unit Per Case")]
+        public int UnitPerCase { get; set; }
+
+        [Display(Name = "Conversion Rate")]
+        public decimal ConversionRate { get; set; }
     }
 }
