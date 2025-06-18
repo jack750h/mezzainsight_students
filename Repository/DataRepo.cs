@@ -348,7 +348,10 @@ namespace Repository
             {
                 PalletNumber = row["PalletNumber"].ToString(),
                 LocationID = Convert.ToInt32(row["LocationID"]),
-                ScanDateTime = row["ScanDateTime"].ToString()
+                ScanDateTime = row["ScanDateTime"].ToString(),
+                LocationName = row["LocationName"].ToString(),
+                //DeleteFlag = row["DeleteFlag"] == DBNull.Value ? false : Convert.ToBoolean(row["DeleteFlag"])
+
             };
         }
 
