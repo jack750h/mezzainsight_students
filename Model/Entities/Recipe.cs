@@ -11,12 +11,15 @@ namespace Model
     {
         [Display(Name = "Recipe ID")]
         public int RecipeID { get; set; }
-        [Display(Name = "Product ID")]
-        public int ProductID { get; set; }
+        [Required]
+        [Display(Name = "Product")]
+        public int? ProductID { get; set; }
         [Display(Name = "Product")]
         public string ProductName { get; set; }
-        [Display(Name = "Base Quantity")]
-        public int BaseQuantity { get; set; }
+        [Required]
+        [Display(Name = "Serving Quantity")]
+        [Range(0, int.MaxValue, ErrorMessage = "Serving quantity must be a positive number.")]
+        public int? BaseQuantity { get; set; }
     }
 
     public class RecipeIngredient

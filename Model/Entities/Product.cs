@@ -87,5 +87,21 @@ namespace Model
         [Display(Name = "Conversion Rate")]
         [DisplayFormat(DataFormatString = "{0:N3}", ApplyFormatInEditMode = true)]
         public decimal? ConversionRate { get; set; }
+
+        [Required]
+        [Display(Name = "Vendor")]
+        [MaxLength(50)]
+        public string Vendor { get; set; }
+
+        [Required]
+        [Display(Name = "MezzaItemNumber")]
+        [MaxLength(50)]
+        public string MezzaItemNumber { get; set; }
+
+        [Required]
+        [Display(Name = "GTIN")]
+        [MaxLength(50)]
+        public string GTIN { get; set; }
+        
     }
 }

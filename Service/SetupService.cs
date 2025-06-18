@@ -107,9 +107,9 @@ namespace Service
             return repo.EditProduct(info);
         }
 
-        public bool DeleteProduct(int productID)
+        public bool DeleteProduct(int productID, string username)
         {
-            return repo.DeleteProduct(productID);
+            return repo.DeleteProduct(productID, username);
         }
         #endregion
 
