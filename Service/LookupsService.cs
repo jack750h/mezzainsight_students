@@ -56,5 +56,14 @@ namespace Service
         {
             return repo.GetScaleDevices();
         }
+
+        public List<Pallet> GetRawInventory()
+        {
+            return repo.GetRawInventory();
+        }
+        public List<Production> GetProducedInventory()
+        {
+            return repo.GetProducedInventory();
+        }
     }
 }
