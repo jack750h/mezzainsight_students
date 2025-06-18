@@ -54,8 +54,8 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult RecipeDetails(int recipeID)
         {
-            //ViewBag.Products = setupService.GetProducts();
-            ViewBag.Products = setupService.GetGroups();
+            ViewBag.Products = setupService.GetProducts();
+            //ViewBag.Products = setupService.GetGroups();
             ViewBag.UnitTypes = service.GetUnitTypes();
             ViewBag.RecipeID = recipeID;
             Recipe info = service.GetRecipe(recipeID);

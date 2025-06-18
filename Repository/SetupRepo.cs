@@ -252,7 +252,11 @@ namespace Repository
                 new ParmStruct("GroupType", SqlDbType.VarChar, 10, info.GroupType, ParameterDirection.Input),
                 new ParmStruct("Allergen", SqlDbType.VarChar, 75, info.Allergen, ParameterDirection.Input),
                 new ParmStruct("UnitPerCase", SqlDbType.Decimal, 0, info.UnitPerCase, ParameterDirection.Input),
-                new ParmStruct("ConversionRate", SqlDbType.Decimal, 0, info.UnitPerCase, ParameterDirection.Input)
+                new ParmStruct("ConversionRate", SqlDbType.Decimal, 0, info.UnitPerCase, ParameterDirection.Input),
+                new ParmStruct("Vendor", SqlDbType.VarChar, 50, info.Vendor, ParameterDirection.Input),
+                new ParmStruct("MezzaItemNumber", SqlDbType.VarChar, 50, info.MezzaItemNumber, ParameterDirection.Input),
+                new ParmStruct("GTIN", SqlDbType.VarChar, 50, info.GTIN, ParameterDirection.Input),
+
             };
 
             return db.SendData("spCreateProduct", parms) > 0;
@@ -285,7 +289,10 @@ namespace Repository
                 new ParmStruct("GroupType", SqlDbType.VarChar, 10, info.GroupType, ParameterDirection.Input),
                 new ParmStruct("Allergen", SqlDbType.VarChar, 75, info.Allergen, ParameterDirection.Input),
                 new ParmStruct("UnitPerCase", SqlDbType.Decimal, 0, info.UnitPerCase, ParameterDirection.Input),
-                new ParmStruct("ConversionRate", SqlDbType.Decimal, 0, info.UnitPerCase, ParameterDirection.Input)
+                new ParmStruct("ConversionRate", SqlDbType.Decimal, 0, info.ConversionRate, ParameterDirection.Input),
+                new ParmStruct("Vendor", SqlDbType.VarChar, 50, info.Vendor, ParameterDirection.Input),
+                new ParmStruct("MezzaItemNumber", SqlDbType.VarChar, 50, info.MezzaItemNumber, ParameterDirection.Input),
+                new ParmStruct("GTIN", SqlDbType.VarChar, 50, info.GTIN, ParameterDirection.Input)
             };
 
             return db.SendData("spEditProduct", parms) > 0;
@@ -324,7 +331,10 @@ namespace Repository
                 GroupType = row["GroupType"].ToString(),
                 Allergen = row["Allergen"].ToString(),
                 UnitPerCase = Convert.ToInt32(row["UnitPerCase"]),
-                ConversionRate = Convert.ToDecimal(row["ConversionRate"])
+                ConversionRate = Convert.ToDecimal(row["ConversionRate"]),
+                Vendor = row["GroupType"].ToString(),
+                MezzaItemNumber = row["MezzaItemNumber"].ToString(),
+                GTIN = row["GTIN"].ToString()
             };
         }
         #endregion
