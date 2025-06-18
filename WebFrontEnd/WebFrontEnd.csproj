@@ -307,6 +307,9 @@
     <Content Include="Views\Inventory\_BarcodeModal.cshtml" />
     <Content Include="Views\Receiving\ReceivingByDates.cshtml" />
     <Content Include="Views\Receiving\ReceivingReport.cshtml" />
+    <Content Include="Views\Inventory\ManageCurrentInventoryReports.cshtml" />
+    <Content Include="Views\Inventory\RawInventoryReport.cshtml" />
+    <Content Include="Views\Inventory\ProducedInventoryReport.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

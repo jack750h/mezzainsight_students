@@ -69,7 +69,7 @@ namespace Repository
 
             return PopulateLocationObj(dt.Rows[0]);
         }
-
+        
         public InventoryLocation InsertLocation(InventoryLocation info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()

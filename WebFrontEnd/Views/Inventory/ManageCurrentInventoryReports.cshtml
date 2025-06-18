@@ -1,0 +1,43 @@
+﻿@{
+    ViewBag.Title = "Production by Room & Dates";
+}
+
+<div class="container-fluid mt-2">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between">
+                <div class="position-relative">
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                        <i class="fas fa-arrow-left me-2"></i> Go Back
+                    </a>
+                </div>
+            </div>
+            <h1 class="mt-4 text-center">Search by Inventory Type</h1>
+
+            @using (Html.BeginForm("ManageCurrentInventoryReports", "YourControllerName", FormMethod.Post))
+            {
+                <div class="form-horizontal mt-3">
+                    <div class="form-group">
+                        <label for="type">Inventory Type</label>
+                        <div class="col">
+                            @Html.DropDownList("type", new SelectList(new[] {
+                                new SelectListItem { Text = "-- Select Inventory Type --", Value = "0" },
+                                new SelectListItem { Text = "Raw Goods", Value = "1" },
+                                new SelectListItem { Text = "Produced Goods", Value = "2" }
+                            }), new { @class = "form-control border-dark" })
+                        </div>
+                    </div>
+                    <br />
+                    <div class="text-danger">
+                        @ViewBag.Msg
+                    </div>
+                    <div class="form-group text-center my-4">
+                        <button type="submit" class="btn btn-sitecolor">
+                            <i class="fas fa-search me-2"></i>Search
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

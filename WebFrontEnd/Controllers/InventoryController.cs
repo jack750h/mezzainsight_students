@@ -331,6 +331,45 @@ namespace WebFrontEnd.Controllers
             return View("InventoryProductsReport");
         }
 
+        public ActionResult ManageCurrentInventoryReports()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult ManageCurrentInventoryReports(int type = 0)
+        {
+            if (type == 1)
+            {
+                return RedirectToAction("RawInventory");
+            }
+            else if (type == 2) { 
+
+                return RedirectToAction("ProducedInventory");
+            }
+            ViewBag.Msg = "Please select an inventory type.";
+
+            return View();
+        }
+
+        public ActionResult RawInventory()
+        {
+            List<Pallet> info = lookups.GetRawInventory();
+            ViewBag.Count = info.Count;
+            ViewBag.ReportViewer = GenerateRawInventoryReport(info);
+
+            return View("RawInventoryReport");
+        }
+
+        public ActionResult ProducedInventory()
+        {
+            List<Production> info = lookups.GetProducedInventory();
+            ViewBag.Count = info.Count;
+            ViewBag.ReportViewer = GenerateProducedInventoryReport(info);
+
+            return View("ProducedInventoryReport");
+        }
+
         private ReportViewer GenerateInventoryProducts(List<Product> info)
         {
             ReportViewer reportViewer = new ReportViewer
@@ -345,6 +384,46 @@ namespace WebFrontEnd.Controllers
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("InventoryProductsInfo", info));
             ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
             ReportParameter reportName = new ReportParameter("reportName", "Inventory's Products");
+            reportViewer.LocalReport.SetParameters(genDateTime);
+            reportViewer.LocalReport.SetParameters(reportName);
+
+            return reportViewer;
+        }
+
+        private ReportViewer GenerateRawInventoryReport(List<Pallet> info)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            Debug.WriteLine(info.Count);
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\RawInventoryReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("RawInventoryInfo", info));
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName","Raw Goods' Inventory");
+            reportViewer.LocalReport.SetParameters(genDateTime);
+            reportViewer.LocalReport.SetParameters(reportName);
+
+            return reportViewer;
+        }
+
+        private ReportViewer GenerateProducedInventoryReport(List<Production> info)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            Debug.WriteLine(info.Count);
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProducedInventoryReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProducedInventoryInfo", info));
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName", "Produced Goods' Inventory");
             reportViewer.LocalReport.SetParameters(genDateTime);
             reportViewer.LocalReport.SetParameters(reportName);
 
