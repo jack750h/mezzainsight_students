@@ -507,15 +507,17 @@ namespace WebFrontEnd.Controllers
 
             var product = service.GetProduct(productID.Value);
 
-            if (!service.DeleteProduct(productID.Value))
-            {
-                TempData["Error"] = $"Failed to delete product #{productID.Value}: {product.ProductName}.";
-            }
-            else
+            var user = User.Identity;
+
+            if (user != null && service.DeleteProduct(productID.Value, user.Name))
             {
                 TempData["Success"] = $"Product #{productID.Value}: {product.ProductName} was successfully deleted.";
             }
-            
+            else
+            {
+                TempData["Error"] = $"Failed to delete product #{productID.Value}: {product.ProductName}.";
+            }
+
             return RedirectToAction("ListProduct", "Setup");
         }
         #endregion

@@ -298,11 +298,12 @@ namespace Repository
             return db.SendData("spEditProduct", parms) > 0;
         }
 
-        public bool DeleteProduct(int productID)
+        public bool DeleteProduct(int productID, string username)
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("@ProductID", SqlDbType.Int, 0, productID, ParameterDirection.Input)
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, productID, ParameterDirection.Input),
+                new ParmStruct("@Username", SqlDbType.VarChar, 50, username, ParameterDirection.Input)
             };
 
             return db.SendData("spDeleteProduct", parms) > 0;
