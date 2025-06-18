@@ -49,14 +49,15 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult RecipeDetails(int recipeID)
         {
-            ViewBag.Products = setupService.GetProducts();
+            //ViewBag.Products = setupService.GetProducts();
+            ViewBag.Products = setupService.GetGroups();
             ViewBag.UnitTypes = service.GetUnitTypes();
             ViewBag.RecipeID = recipeID;
             Recipe info = service.GetRecipe(recipeID);
             ViewBag.RecipeName = info.ProductName;
             ViewBag.BaseQuantity = info.BaseQuantity;
 
-            var existingIngredients = service.GetRecipeIngredients(recipeID);
+            var existingIngredients = service.GetRecipeIngredients(recipeID); //Groups
             var newIngredient = new RecipeIngredient { RecipeID = recipeID };
 
             return View(Tuple.Create(existingIngredients, newIngredient));
