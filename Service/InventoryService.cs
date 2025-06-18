@@ -39,7 +39,7 @@ namespace Service
         {
             return repo.GetInventoryLocation(locationID);
         }
-
+        
         public InventoryLocation InsertLocation(InventoryLocation info)
         {
             return repo.InsertLocation(info);

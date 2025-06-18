@@ -236,5 +236,81 @@ namespace Repository
             };
         }
         #endregion
+
+        #region Inventory
+        public List<Pallet> GetRawInventory()
+        {
+            List<Pallet> info = new List<Pallet>();
+
+            DataTable dt = db.GetData("spGetRawInventory");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulatePalletObj(row));
+            }
+
+            return info;
+        }
+
+        public List<Production> GetProducedInventory()
+        {
+            List<Production> info = new List<Production>();
+
+            DataTable dt = db.GetData("spGetProducedInventory");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateProductionObj(row));
+            }
+
+            return info;
+        }
+        #endregion
+
+        private static Pallet PopulatePalletObj(DataRow row)
+        {
+            return new Pallet
+            {
+                PalletNumber = row["PalletNumber"].ToString(),
+                LotNumber = row["LotNumber"].ToString(),
+                SupplierID = Convert.ToInt32(row["SupplierID"]),
+                SupplierName = row["SupplierName"].ToString(),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductName = row["ProductName"].ToString(),
+                CaseQuantity = Convert.ToInt32(row["CaseQuantity"]),
+                UnitsPerCase = Convert.ToInt32(row["UnitsPerCase"]),
+                UnitQuantity = Convert.ToInt32(row["UnitQuantity"]),
+                GrossWeight = Convert.ToDecimal(row["GrossWeight"]),
+                TareWeight = Convert.ToDecimal(row["TareWeight"]),
+                NetWeight = Convert.ToDecimal(row["NetWeight"]),
+                Unit = row["Unit"].ToString(),
+                PalletStatus = Convert.ToInt32(row["PalletStatusID"]),
+                PalletStatusName = row["PalletStatus"].ToString(),
+                RecordDateTime = Convert.ToDateTime(row["RecordDateTime"]),
+                InsertDateTime = Convert.ToDateTime(row["InsertDateTime"]),
+                DeviceID = Convert.ToInt32(row["DeviceID"]),
+                DeviceName = row["DeviceName"].ToString(),
+            };
+        }
+
+        private static Production PopulateProductionObj(DataRow row)
+        {
+            return new Production
+            {
+                SerialNo = row["SerialNo"].ToString(),
+                BatchNo = row["BatchNo"].ToString(),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductName = row["ProductName"].ToString(),
+                PackDate = Convert.ToDateTime(row["PackDate"]),
+                BBD = Convert.ToDateTime(row["BBD"]),
+                GrossWgt = Convert.ToDecimal(row["GrossWgt"]),
+                TareWgt = Convert.ToDecimal(row["TareWgt"]),
+                NetWgt = Convert.ToDecimal(row["NetWgt"]),
+                RecDateTime = Convert.ToDateTime(row["RecDateTime"]),
+                DeviceID = Convert.ToInt32(row["DeviceID"]),
+                DeviceName = row["DeviceName"].ToString()
+
+            };
+        }
     }
 }

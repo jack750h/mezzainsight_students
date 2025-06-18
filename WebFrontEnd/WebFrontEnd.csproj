@@ -238,6 +238,7 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\InventoryController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\ReceivingController.cs" />
     <Compile Include="Controllers\ProductionController.cs" />
     <Compile Include="Controllers\RecipeController.cs" />
     <Compile Include="Controllers\SetupController.cs" />
@@ -304,6 +305,11 @@
     <Content Include="Views\Shared\_StatusMessage.cshtml" />
     <Content Include="Views\Inventory\InventoryProductsReport.cshtml" />
     <Content Include="Views\Inventory\_BarcodeModal.cshtml" />
+    <Content Include="Views\Receiving\ReceivingByDates.cshtml" />
+    <Content Include="Views\Receiving\ReceivingReport.cshtml" />
+    <Content Include="Views\Inventory\ManageCurrentInventoryReports.cshtml" />
+    <Content Include="Views\Inventory\RawInventoryReport.cshtml" />
+    <Content Include="Views\Inventory\ProducedInventoryReport.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -336,6 +342,21 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Reports\InventoryProductsReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\ReceivingReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\RawInventoryReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\ProducedInventoryReport.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
