@@ -382,14 +382,16 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ProductLoadToScales()
         {
-            service.LoadProdToScales();
+            if (service.LoadProdToScales())
+            {
+                TempData["Success"] = "All products were loaded to scales!";
+            }
+            else
+            {
+                TempData["Error"] = "Failed to load all products to scales.";
+            }
 
             return RedirectToAction("ListProduct");
-
-            //List<Device> device = lookups.GetScaleDevices();
-            //List<ProdScaleAssingment> prodScaleAsg = lookups.GetProdScaleAsc();
-
-            //return View(Tuple.Create(device, ));
         }
 
         public ActionResult ListProduct(int? productIDQuery, string productNameQuery, int? categoryQuery, string enabledQuery)
@@ -446,62 +448,15 @@ namespace WebFrontEnd.Controllers
             ViewBag.ProdCategory = lookups.GetProductCategorys().Where(c => c.Enabled);
             ViewBag.MeasurementType = lookups.GetMeasurementTypes();
 
-            //if (string.IsNullOrEmpty(info.ProductName) || string.IsNullOrWhiteSpace(info.ProductName) || info.ProductName.Length > 50)
-            //{
-            //    ViewBag.Msg = "Product Name is required.";
-            //    return View(info);
-            //}
-            //if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
-            //{
-            //    ViewBag.Msg = "Group Type is required.";
-            //    return View(info);
-            //}
-            //if (string.IsNullOrEmpty(info.Allergen) || string.IsNullOrWhiteSpace(info.Allergen) || info.Allergen.Length > 50)
-            //{
-            //    ViewBag.Msg = "Allergen is required. enter a space or N/A if none";
-            //    return View(info);
-            //}
-            //if (string.IsNullOrEmpty(info.ProductCategory.ToString()))
-            //{
-            //    info.ProductCategory = 0;
-            //}
-            //if (string.IsNullOrEmpty(info.ProductCode))
-            //{
-            //    info.ProductCode = "";
-            //}
-            //if (string.IsNullOrEmpty(info.MeasurementType.ToString()))
-            //{
-            //    info.MeasurementType = 0;
-            //}
-            //if (string.IsNullOrEmpty(info.BBD.ToString()))
-            //{
-            //    info.BBD = 0;
-            //}
-            //if (string.IsNullOrEmpty(info.Tare.ToString()))
-            //{
-            //    info.Tare = 0;
-            //}
-            //if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
-            //{
-            //    info.GroupType = " ";
-            //    ViewBag.Msg = "Group Type is required.";
-            //    return View(info);
-            //}
-            //if (string.IsNullOrEmpty(info.Allergen) || info.Allergen.Length > 50)
-            //{
-            //    info.Allergen = " ";
-            //    ViewBag.Msg = "Allergen is required. enter a space or N/A if none";
-            //    return View(info);
-            //}
-
             if (ModelState.IsValid)
             {
                 if (!service.CreateProduct(info))
                 {
-                    ViewBag.Msg = "There was a problem saving that Product, please try again or contact your system administrators.";
+                    TempData["Error"] = "Failed to create product.";
                     return View(info);
                 }
 
+                TempData["Success"] = "Product was successfully created!";
                 return RedirectToAction("ListProduct");
             }
 
@@ -528,55 +483,40 @@ namespace WebFrontEnd.Controllers
             ViewBag.ProdCategory = lookups.GetProductCategorys();
             ViewBag.MeasurementType = lookups.GetMeasurementTypes();
 
-            //if (string.IsNullOrEmpty(info.ProductName) || string.IsNullOrWhiteSpace(info.ProductName) || info.ProductName.Length > 50)
-            //{
-            //    ViewBag.Msg = "Product Name is required.";
-            //    return View(info);
-            //}
-            //if (string.IsNullOrEmpty(info.ProductCategory.ToString()))
-            //{
-            //    info.ProductCategory = 0;
-            //}
-            //if (string.IsNullOrEmpty(info.ProductCode))
-            //{
-            //    info.ProductCode = "";
-            //}
-            //if (string.IsNullOrEmpty(info.MeasurementType.ToString()))
-            //{
-            //    info.MeasurementType = 0;
-            //}
-            //if (string.IsNullOrEmpty(info.BBD.ToString()))
-            //{
-            //    info.BBD = 0;
-            //}
-            //if (string.IsNullOrEmpty(info.Tare.ToString()))
-            //{
-            //    info.Tare = 0;
-            //}
-            //if (string.IsNullOrEmpty(info.GroupType) || string.IsNullOrWhiteSpace(info.GroupType) || info.GroupType.Length > 50)
-            //{
-            //    info.GroupType = " ";
-            //    ViewBag.Msg = "Group Type is required.";
-            //    return View(info);
-            //}
-            //if (string.IsNullOrEmpty(info.Allergen) || info.Allergen.Length > 50)
-            //{
-            //    info.Allergen = " ";
-            //    ViewBag.Msg = "Allergen is required. enter a space or N/A if none";
-            //    return View(info);
-            //}
             if (ModelState.IsValid)
             {
                 if (!service.EditProduct(info))
                 {
-                    ViewBag.Msg = "There was a problem creating that Product, please try again or contact your system administrators.";
+                    TempData["Error"] = $"Failed to edit product #{info.ProductID}: {info.ProductName}.";
                     return View(info);
                 }
 
-                return RedirectToAction("EditProduct", new { productID = info.ProductID });
+                TempData["Success"] = $"Product #{info.ProductID}: {info.ProductName} was successfully edited!";
+                return RedirectToAction("ListProduct");
             }
 
             return View(info);
+        }
+
+        public ActionResult DeleteProduct(int? productID)
+        {
+            if (productID == null)
+            {
+                return RedirectToAction("ListProduct", "Setup");
+            }
+
+            var product = service.GetProduct(productID.Value);
+
+            if (!service.DeleteProduct(productID.Value))
+            {
+                TempData["Error"] = $"Failed to delete product #{productID.Value}: {product.ProductName}.";
+            }
+            else
+            {
+                TempData["Success"] = $"Product #{productID.Value}: {product.ProductName} was successfully deleted.";
+            }
+            
+            return RedirectToAction("ListProduct", "Setup");
         }
         #endregion
 
