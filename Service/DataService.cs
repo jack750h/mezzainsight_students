@@ -47,6 +47,16 @@ namespace Service
             return repo.GetProducts();
         }
 
+        public List<Grouping> GetGroupings()
+        {
+            return repo.GetGroupings();
+        }
+
+        public List<Groups> GetGroups()
+        {
+            return repo.GetGroups();
+        }
+
         public List<PalletLocation> GetPalletLocations()
         {
             return repo.GetPalletLocations();

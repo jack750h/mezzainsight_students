@@ -439,6 +439,20 @@ namespace Repository
             return info;
         }
 
+        public List<Grouping> GetGroupings()
+        {
+            List<Grouping> info = new List<Grouping>();
+
+            DataTable dt = db.GetData("spGetGroupings");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateRowGrouping(row));
+            }
+
+            return info;
+        }
+
         public Groups GetGroup(int groupID)
         {
             List<ParmStruct> parms = new List<ParmStruct>
@@ -517,6 +531,16 @@ namespace Repository
                 ProdID = Convert.ToInt32(row["ProdID"]),
                 ProdName= row["ProdName"].ToString(),
                 InGroup = Convert.ToInt32(row["InGroup"])
+            };
+        }
+
+        private static Grouping PopulateRowGrouping(DataRow row)
+        {
+            return new Grouping
+            {
+                GroupID = Convert.ToInt32(row["GroupID"]),
+                ProdID = Convert.ToInt32(row["ProductID"])
+                
             };
         }
 
