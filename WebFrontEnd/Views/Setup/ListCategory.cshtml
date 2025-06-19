@@ -41,32 +41,21 @@
                 <td>
                     @Html.DisplayFor(modelItem => item.ProductCategory)
                 </td>
-                <td>
-                    <i class="fas @(item.Enabled ? "fa-check text-success" : "fa-ban text-danger")"></i>
+                <td id="td-isenabled-@item.ProductCategoryID">
                 </td>
                 <td>
                     <p class="@(item.ProductCount == 0 ? "text-danger font-weight-bold" : "")">@item.ProductCount</p>
                 </td>
                 <td style="position: sticky; right: 0;">
                     <div class="d-flex flex-row gap-1 z-3">
-                        @if (item.Enabled)
-                        {
-                            <a href="@Url.Action("EnableDisableCategory", new { categoryID = item.ProductCategoryID, enableDisable = !item.Enabled })"
-                               class="btn btn-sm btn-danger"
-                               title="Disable Category"
-                               data-toggle="tooltip">
-                                <i class="fas fa-ban"></i>
-                            </a>
-                        }
-                        else
-                        {
-                            <a href="@Url.Action("EnableDisableCategory", new { categoryID = item.ProductCategoryID, enableDisable = !item.Enabled })"
-                               class="btn btn-sm btn-success"
-                               title="Enable Category"
-                               data-toggle="tooltip">
-                                <i class="fas fa-check"></i>
-                            </a>
-                        }
+                        <a href="@Url.Action("EnableDisableCategory", new { categoryID = item.ProductCategoryID, enableDisable = !item.Enabled })"
+                           class="btn btn-sm @(item.Enabled ? "btn-danger" : "btn-success") btn-enable-disable @(item.Enabled ? "disableBtn" : "enableBtn")"
+                           id="btn-enable-disable-@item.ProductCategoryID"
+                           data-toggle="tooltip"
+                           data-categoryid="@item.ProductCategoryID"
+                           data-isenabled=@item.Enabled>
+                        </a>
+
                         <a href="@Url.Action("EditCategory", new { categoryID = item.ProductCategoryID })"
                            class="btn btn-sm btn-warning"
                            title="Order Details / Edit"
@@ -89,3 +78,104 @@
         }
     </table>
 </div>
+
+<script>
+    $(document).ready(function () {
+        var buttons = $(".btn-enable-disable");
+
+        buttons.each(function () {
+            var btn = $(this);
+            var id = btn.attr("data-categoryid");
+
+            var td = $(`#td-isenabled-${id}`);
+
+            var isEnabled = (btn.attr("data-isenabled").toLowerCase() === "true");
+
+            changeButton(btn, !isEnabled);
+            changeIcon(td, !isEnabled);
+        });
+
+        buttons.on("click", function (e) {
+            e.preventDefault();
+
+            var btn = $(this);
+            var id = btn.attr("data-categoryid");
+
+            var td = $(`#td-isenabled-${id}`);
+
+            var isEnabled = (btn.attr("data-isenabled").toLowerCase() === "true");
+
+            var formData = new FormData();
+            formData.append("categoryID", id);
+            formData.append("enableDisable", !isEnabled);
+
+            $.ajax({
+                type: 'PUT',
+                url: '@Url.Action("EnableDisableCategory", "Setup")',
+                contentType: false,
+                processData: false,
+                cache: false,
+                data: formData,
+                success: function (response) {
+                    btn.attr("data-isenabled", !isEnabled);
+                    changeButton(btn, isEnabled);
+                    changeIcon(td, isEnabled);
+                },
+                error: function (response) {
+                    console.log(response);
+                }
+            });
+        });
+
+        function changeButton(btn, enable) {
+            var icon = $("<i>").addClass("fas");
+            icon.addClass(enable ? "fa-check" : "fa-ban");
+            btn.empty()
+                .removeClass('btn-success btn-danger')
+                .addClass(enable ? 'btn-success' : 'btn-danger')
+                .append(icon);
+        }
+
+        function changeIcon(td, enable) {
+            var icon = $("<i>").addClass("fas fa-lg");
+            icon.addClass(enable ? "fa-times" : "fa-check");
+            td.empty()
+                .removeClass('text-success text-danger')
+                .addClass(enable ? 'text-danger' : 'text-success')
+                .append(icon);
+        }
+    });
+
+
+    //const buttons = document.querySelectorAll(".enableDisableBtn");
+
+    //buttons.forEach((btn) => {
+    //    var enable = btn.classList.contains("enableBtn")
+
+    //    var id = btn.getAttribute('data-categoryID');
+
+    //    const isEnabledTd = document.querySelector(`#isEnabledIcon-${id}`);
+
+    //    getIsEnabledIcon(isEnabledTd, enable);
+    //    getButtonIcon(btn, enable);
+
+    //    btn.title = `${enable ? "Enable" : "Disable"} Category`;
+
+    //    btn.addEventListener("click", function (e) {
+    //        e.preventDefault();
+    //        //console.log(`${btn.id}: ${e}`)
+
+    //        enable = !enable;
+
+    //        btn.classList.toggle('btn-success');
+    //        btn.classList.toggle('btn-danger');
+
+    //        getIsEnabledIcon(isEnabledTd, enable);
+    //        getButtonIcon(btn, enable);
+
+    //        btn.setAttribute('data-bs-original-title', `${enable ? "Enable" : "Disable"} Category`);
+
+    //        btn.title = `${enable ? "Enable" : "Disable"} Category`;
+    //    });
+    //});
+</script>

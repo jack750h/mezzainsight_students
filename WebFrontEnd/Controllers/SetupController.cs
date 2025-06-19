@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Drawing.Printing;
 using System.Linq;
 using System.Web;
+using System.Web.Http.Results;
 using System.Web.Mvc;
 using System.Web.Services.Description;
 using WebFrontEnd.Models;
@@ -13,7 +14,7 @@ using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
-    [AllUsersAuthorize]
+    //[AllUsersAuthorize]
     public class SetupController : Controller
     {
         private readonly SetupService service = new SetupService();
@@ -616,15 +617,35 @@ namespace WebFrontEnd.Controllers
             return RedirectToAction("ListCategory");
         }
 
-        public ActionResult EnableDisableCategory(int categoryID, bool enableDisable)
+        //public ActionResult EnableDisableCategory(int categoryID, bool enableDisable)
+        //{
+        //    if (service.EnableDisableCategory(categoryID, enableDisable))
+        //    {
+        //        return RedirectToAction("ListCategory");
+        //    }
+
+        //    return RedirectToAction("ListCategory");
+        //}
+
+        [HttpPut]
+        public JsonResult EnableDisableCategory(int categoryID, bool enableDisable)
         {
             if (service.EnableDisableCategory(categoryID, enableDisable))
             {
-                return RedirectToAction("ListCategory");
+                var _category = service.GetCategory(categoryID);
+                return Json(_category);
             }
 
-            return RedirectToAction("ListCategory");
+            var errorResponse = new
+            {
+                Success = false,
+                Message = "Failed to update category status."
+            };
+
+            Response.StatusCode = 500;
+            return Json(errorResponse, JsonRequestBehavior.AllowGet);
         }
+
 
         #endregion
 
