@@ -14,7 +14,7 @@ using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
-    //[AllUsersAuthorize]
+    [AllUsersAuthorize]
     public class SetupController : Controller
     {
         private readonly SetupService service = new SetupService();
@@ -549,7 +549,7 @@ namespace WebFrontEnd.Controllers
         #region Category
         public ActionResult ListCategory()
         {
-            return View(service.GetCategorys());
+            return View();
         }
 
         public ActionResult CreateCategory()
@@ -627,6 +627,14 @@ namespace WebFrontEnd.Controllers
         //    return RedirectToAction("ListCategory");
         //}
 
+        [HttpGet]
+        public JsonResult LoadCategoryList()
+        {
+            var categories = service.GetCategorys();
+
+            return Json(categories, JsonRequestBehavior.AllowGet);
+        }
+
         [HttpPut]
         public JsonResult EnableDisableCategory(int categoryID, bool enableDisable)
         {
@@ -646,6 +654,24 @@ namespace WebFrontEnd.Controllers
             return Json(errorResponse, JsonRequestBehavior.AllowGet);
         }
 
+        [HttpPut]
+        public JsonResult DeleteCategory(int categoryID, string username)
+        {
+            if (service.DeleteCategory(categoryID, username))
+            {
+                var _category = service.GetCategory(categoryID);
+                return Json(_category);
+            }
+
+            var errorResponse = new
+            {
+                Success = false,
+                Message = "Failed to delete category."
+            };
+
+            Response.StatusCode = 500;
+            return Json(errorResponse, JsonRequestBehavior.AllowGet);
+        }
 
         #endregion
 

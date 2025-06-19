@@ -3,107 +3,107 @@
 @{
     ViewBag.Title = "List Categories";
 }
+<div class="container-fluid mt-2">
+    <div class="card">
+        <div class="card-body">
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary mb-3" data-toggle="tooltip" title="Go Back">
+                <i class="fa-solid fa-arrow-left"></i><span class="d-none d-sm-inline-block ms-2">Go Back</span>
+            </a>
 
-@Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
-<h2>List of Product Categories</h2>
-<br />
-<p>
-    <a href="@Url.Action("CreateCategory", "Setup")" class="btn btn-dark border-dark">
-        <i class="fa-solid fa-plus"></i>
-        <span>
-            Create Category
-        </span>
-    </a>
-</p>
-<div style="overflow-y:scroll; height:60vh;">
-    <table class="table table-light table-striped">
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.ProductCategoryID)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ProductCategory)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Enabled)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ProductCount)
-            </th>
-            <th></th>
-        </tr>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.ProductCategoryID)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.ProductCategory)
-                </td>
-                <td id="td-isenabled-@item.ProductCategoryID">
-                </td>
-                <td>
-                    <p class="@(item.ProductCount == 0 ? "text-danger font-weight-bold" : "")">@item.ProductCount</p>
-                </td>
-                <td style="position: sticky; right: 0;">
-                    <div class="d-flex flex-row gap-1 z-3">
-                        <a href="@Url.Action("EnableDisableCategory", new { categoryID = item.ProductCategoryID, enableDisable = !item.Enabled })"
-                           class="btn btn-sm @(item.Enabled ? "btn-danger" : "btn-success") btn-enable-disable @(item.Enabled ? "disableBtn" : "enableBtn")"
-                           id="btn-enable-disable-@item.ProductCategoryID"
-                           data-toggle="tooltip"
-                           data-categoryid="@item.ProductCategoryID"
-                           data-isenabled=@item.Enabled>
-                        </a>
+            <h2 class="text-center">
+                <i class="fa-solid fa-list sitecolor me-2"></i><b>Categories List</b>
+            </h2>
+            <br />
 
-                        <a href="@Url.Action("EditCategory", new { categoryID = item.ProductCategoryID })"
-                           class="btn btn-sm btn-warning"
-                           title="Order Details / Edit"
-                           data-toggle="tooltip">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                        </a>
-                        @if (item.ProductCount == 0)
-                        {
-                            <a href="@Url.Action("DeleteCategory", new { categoryID = item.ProductCategoryID, productCount = item.ProductCount })"
-                               class="btn btn-sm btn-danger"
-                               title="Delete Order"
-                               data-toggle="tooltip"
-                               onclick="return confirm(`Are you sure you'd like to delete @(item.ProductCategory)?`)">
-                                <i class="fas fa-trash"></i>
-                            </a>
-                        }
-                    </div>
-                </td>
-            </tr>
-        }
-    </table>
+            <div class="position-relative d-flex flex-row justify-content-start mb-3">
+                <div>
+                    <a href="@Url.Action("CreateCategory", "Setup")" class="btn btn-sitecolor" data-toggle="tooltip" title="Create New Category">
+                        <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div id="category-scroll" style="overflow-y:scroll; height:60vh;">
+                    <table class="table table-light table-striped">
+                        <thead class="sticky-top">
+                            <tr>
+                                <th>
+                                    Category ID
+                                </th>
+                                <th>
+                                    Category Name
+                                </th>
+                                <th>
+                                    Enabled?
+                                </th>
+                                <th>
+                                    Product Count
+                                </th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="category-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
     $(document).ready(function () {
-        var buttons = $(".btn-enable-disable");
+        console.log("jQuery loaded");
 
-        buttons.each(function () {
-            var btn = $(this);
-            var id = btn.attr("data-categoryid");
+        function fetchRows() {
+            return $.ajax({
+                type: 'GET',
+                url: '@Url.Action("LoadCategoryList", "Setup")'
+            })
+        };
 
-            var td = $(`#td-isenabled-${id}`);
-
-            var isEnabled = (btn.attr("data-isenabled").toLowerCase() === "true");
-
-            changeButton(btn, !isEnabled);
-            changeIcon(td, !isEnabled);
+        fetchRows().then(function (categories) {
+            categories.forEach(renderCategoryRow);
+        }).catch(function (error) {
+            console.log(error);
         });
 
-        buttons.on("click", function (e) {
+        function renderCategoryRow(category) {
+            var row = $("<tr>", {
+                id: `row-category-${category.ProductCategoryID}`
+            });
+
+            $("<td>").html(category.ProductCategoryID).appendTo(row);
+
+            $("<td>").html(category.ProductCategory).appendTo(row);
+
+            var iconTd = $("<td>").attr("id", `td-isenabled-${category.ProductCategoryID}`).appendTo(row);
+            changeEnableIcon(iconTd, !category.Enabled);
+
+            var productCount = $("<td>").html(category.ProductCount).appendTo(row);
+            if (category.ProductCount == 0) {
+                productCount.addClass("text-danger");
+            }
+
+            var buttonTd = $("<td>").addClass("button-td").appendTo(row);
+            var flexDiv = $("<div>").addClass("d-flex flex-row gap-1 z-3").appendTo(buttonTd);
+
+            createEnableButton(flexDiv, category.Enabled, category.ProductCategoryID);
+            createEditButton(flexDiv, category.ProductCategoryID);
+            if (category.ProductCount == 0) {
+                createDeleteButton(flexDiv, category.ProductCategoryID, category.ProductCategory);
+            }
+
+            $("#category-list").append(row);
+        }
+
+        $(document).on("click", ".btn-enable-disable", function (e) {
             e.preventDefault();
 
             var btn = $(this);
-            var id = btn.attr("data-categoryid");
-
+            var id = btn.data("categoryid");
+            var isEnabled = btn.data("isenabled");
             var td = $(`#td-isenabled-${id}`);
-
-            var isEnabled = (btn.attr("data-isenabled").toLowerCase() === "true");
 
             var formData = new FormData();
             formData.append("categoryID", id);
@@ -116,10 +116,12 @@
                 processData: false,
                 cache: false,
                 data: formData,
-                success: function (response) {
-                    btn.attr("data-isenabled", !isEnabled);
-                    changeButton(btn, isEnabled);
-                    changeIcon(td, isEnabled);
+                success: function () {
+                    isEnabled = !isEnabled;
+
+                    btn.data("isenabled", isEnabled);
+                    changeEnableButton(btn, isEnabled);
+                    changeEnableIcon(td, !isEnabled);
                 },
                 error: function (response) {
                     console.log(response);
@@ -127,55 +129,106 @@
             });
         });
 
-        function changeButton(btn, enable) {
-            var icon = $("<i>").addClass("fas");
-            icon.addClass(enable ? "fa-check" : "fa-ban");
-            btn.empty()
-                .removeClass('btn-success btn-danger')
-                .addClass(enable ? 'btn-success' : 'btn-danger')
-                .append(icon);
-        }
+        $(document).on("click", ".btn-delete", function (e) {
+            var btn = $(this);
+            var id = btn.data("categoryid");
+            var name = btn.data("categoryname");
 
-        function changeIcon(td, enable) {
+            var deleteConfirm = confirm(`Are you sure you'd like to delete Category #${id}: ${name}?`);
+
+            if (deleteConfirm) {
+                var username = "@User.Identity.Name";
+
+                var formData = new FormData();
+                formData.append("categoryID", id);
+                formData.append("username", username);
+
+                $.ajax({
+                    type: 'PUT',
+                    url: '@Url.Action("DeleteCategory", "Setup")',
+                    contentType: false,
+                    processData: false,
+                    cache: false,
+                    data: formData,
+                    success: function (response) {
+                        $(`#row-category-${id}`).remove();
+                    },
+                    error: function (response) {
+                        console.log(response);
+                    }
+                })
+            }
+        })
+
+        function changeEnableIcon(td, enable) {
             var icon = $("<i>").addClass("fas fa-lg");
-            icon.addClass(enable ? "fa-times" : "fa-check");
+            icon.addClass(!enable ? "fa-check" : "fa-times");
             td.empty()
                 .removeClass('text-success text-danger')
-                .addClass(enable ? 'text-danger' : 'text-success')
+                .addClass(!enable ? 'text-success' : 'text-danger')
                 .append(icon);
         }
+
+        function createEnableButton(div, enable, categoryID) {
+            var btn = $("<button>", {
+                type: "button",
+                class: `btn btn-sm btn-enable-disable`,
+                id: `btn-enable-disable-${categoryID}`,
+                "data-categoryid": categoryID,
+                "data-isenabled": enable,
+                "data-toggle": "tooltip",
+                title: enable ? "Disable" : "Enable"
+            });
+
+            changeEnableButton(btn, enable)
+
+            btn.appendTo(div);
+        }
+
+        function changeEnableButton(btn, enable) {
+            var icon = $("<i>").addClass("fas");
+            icon.addClass(!enable ? "fa-check" : "fa-ban");
+            btn.empty()
+                .removeClass('btn-success btn-danger')
+                .addClass(!enable ? 'btn-success' : 'btn-danger')
+                .append(icon)
+                .attr("title", !enable ? "Enable" : "Disable")
+                .attr("data-bs-original-title", !enable ? "Enable" : "Disable");
+        }
+
+        function createEditButton(div, categoryID) {
+            var url = `/Setup/EditCategory?categoryID=${categoryID}`;
+
+            var btn = $("<a>", {
+                href: url,
+                class: `btn btn-sm btn-warning btn-edit`,
+                id: `btn-edit-${categoryID}`,
+                "data-categoryid": categoryID,
+                "data-toggle": "tooltip",
+                title: "Edit / Details"
+            });
+
+            var icon = $("<i>").addClass("fas fa-pen-to-square");
+            icon.appendTo(btn);
+
+            btn.appendTo(div);
+        }
+
+        function createDeleteButton(div, categoryID, categoryName) {
+            var btn = $("<button>", {
+                type: "button",
+                class: `btn btn-sm btn-danger btn-delete`,
+                id: `btn-edit-${categoryID}`,
+                "data-categoryid": categoryID,
+                "data-categoryname": categoryName,
+                "data-toggle": "tooltip",
+                title: "Delete"
+            });
+
+            var icon = $("<i>").addClass("fas fa-trash");
+            icon.appendTo(btn);
+
+            btn.appendTo(div);
+        }
     });
-
-
-    //const buttons = document.querySelectorAll(".enableDisableBtn");
-
-    //buttons.forEach((btn) => {
-    //    var enable = btn.classList.contains("enableBtn")
-
-    //    var id = btn.getAttribute('data-categoryID');
-
-    //    const isEnabledTd = document.querySelector(`#isEnabledIcon-${id}`);
-
-    //    getIsEnabledIcon(isEnabledTd, enable);
-    //    getButtonIcon(btn, enable);
-
-    //    btn.title = `${enable ? "Enable" : "Disable"} Category`;
-
-    //    btn.addEventListener("click", function (e) {
-    //        e.preventDefault();
-    //        //console.log(`${btn.id}: ${e}`)
-
-    //        enable = !enable;
-
-    //        btn.classList.toggle('btn-success');
-    //        btn.classList.toggle('btn-danger');
-
-    //        getIsEnabledIcon(isEnabledTd, enable);
-    //        getButtonIcon(btn, enable);
-
-    //        btn.setAttribute('data-bs-original-title', `${enable ? "Enable" : "Disable"} Category`);
-
-    //        btn.title = `${enable ? "Enable" : "Disable"} Category`;
-    //    });
-    //});
 </script>

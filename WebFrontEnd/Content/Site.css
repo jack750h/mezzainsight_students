@@ -222,3 +222,8 @@ h4 .card-title {
 .animate__fadeSlideScaleOut {
     animation: fadeSlideScaleOut 0.5s ease-in both;
 }
+
+.button-td {
+    position: sticky;
+    right: 0;
+}
