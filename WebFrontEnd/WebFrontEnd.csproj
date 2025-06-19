@@ -310,6 +310,7 @@
     <Content Include="Views\Inventory\ManageCurrentInventoryReports.cshtml" />
     <Content Include="Views\Inventory\RawInventoryReport.cshtml" />
     <Content Include="Views\Inventory\ProducedInventoryReport.cshtml" />
+    <Content Include="Views\Shipping\ScannedOrderItemsReport.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -319,7 +320,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Views\Shipping\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Model\Model.csproj">
@@ -357,6 +357,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Reports\ProducedInventoryReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\ScannedOrderItemsReport.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

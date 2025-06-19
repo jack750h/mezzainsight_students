@@ -4,6 +4,7 @@ using Model;
 using Service;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Web;
@@ -20,10 +21,20 @@ namespace WebFrontEnd.Controllers
     {
         private readonly ShippingService service = new ShippingService();
         private readonly LookupsService lookups = new LookupsService();
+        private readonly ITimeZoneDateTimeProvider _timeProvider = new AtlanticDateTimeProvider();
 
         public ActionResult Index()
         {
             return View();
+        }
+
+        public ActionResult ScannedOrderItems()
+        {
+            List<ScannedOrderItem> info = lookups.GetOrdersWithScannedItems();
+            ViewBag.Count = info.Count;
+            ViewBag.ReportViewer = GenerateScannedOrderItemsReport(info);
+
+            return View("ScannedOrderItemsReport");
         }
 
         //public ActionResult ListOrders(int idQuery = 0, string nameQuery = "",
@@ -94,6 +105,26 @@ namespace WebFrontEnd.Controllers
         //        return View();
         //    }
         //}
+
+        private ReportViewer GenerateScannedOrderItemsReport(List<ScannedOrderItem> info)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            Debug.WriteLine(info.Count);
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ScannedOrderItemsReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ScannedOrderItemsInfo", info));
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName", "Scanned Order's Items");
+            reportViewer.LocalReport.SetParameters(genDateTime);
+            reportViewer.LocalReport.SetParameters(reportName);
+
+            return reportViewer;
+        }
 
     }
 }
