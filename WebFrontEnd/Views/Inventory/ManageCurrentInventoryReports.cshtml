@@ -20,13 +20,11 @@
                     <div class="form-group">
                         @Html.Label("Inventory Type", htmlAttributes: new { @class = "control-label" })
                         <div class="col">
-                            @Html.DropDownList("type", new List<SelectListItem>
-                            {
-                                new SelectListItem { Text = "-- Select Inventory Type --", Value = "0" },
-                                new SelectListItem { Text = "Raw Goods", Value = "1" },
-                                new SelectListItem { Text = "Produced Goods", Value = "2" }
-                            }, new { @class = "form-control border-dark" })
-
+                            <select id="type" name="type" class="form-control border-dark">
+                                <option value="0" disabled selected>-- Select Inventory Type --</option>
+                                <option value="1">Raw Goods</option>
+                                <option value="2">Produced Goods</option>
+                            </select>
                         </div>
                     </div>
                     <div class="text-danger">
@@ -42,3 +40,13 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#type').select2({
+                minimumResultsForSearch: Infinity
+            });
+        });
+    </script>
+}

@@ -46,28 +46,28 @@
                             <form method="get" id="searchForm" action="@Url.Action("ManageAccounts", "Login")">
                                 <div class="row" style="margin: 0 auto;">
                                     <div class="col">
-                                        @Html.EditorFor(model => model.IDQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "User ID", @id = "idQuery" } })
+                                        @Html.EditorFor(model => model.IDQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control search-text", @placeholder = "User ID", @id = "idQuery" } })
                                     </div>
                                     <div class="col">
-                                        @Html.EditorFor(model => model.UserNameQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Username", @id = "userNameQuery" } })
+                                        @Html.EditorFor(model => model.UserNameQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control search-text", @placeholder = "Username", @id = "userNameQuery" } })
                                     </div>
                                 </div>
                                 <div class="row" style="margin: 0 auto;">
                                     <div class="col">
-                                        @Html.EditorFor(model => model.FullNameQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Full Name", @id = "fullNameQuery" } })
+                                        @Html.EditorFor(model => model.FullNameQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control search-text", @placeholder = "Full Name", @id = "fullNameQuery" } })
                                     </div>
-                                    <div class="col">
+                                    <div class="col" style="margin-top: 15px">
                                         @Html.DropDownListFor(
-                                            model => model.AccessIDQuery,
-                                            new SelectList(ViewBag.AccessLevels, "AccessID", "AccessName"),
-                                            "-- Access Name --",
-                                            new
-                                                 {
-                                                @class = "form-control search-text",
-                                                @id = "accessIDQuery",
-                                                @style = "margin-top: 15px;"
-                                                 }
-                                        )
+                                        model => model.AccessIDQuery,
+                                        new SelectList(ViewBag.AccessLevels, "AccessID", "AccessName"),
+                                        "-- Access Name --",
+                                        new
+                                        {
+                                            @class = "form-control search-text",
+                                            @id = "accessIDQuery",
+                                            
+                                        }
+                                    )
                                     </div>
                                 </div>
 
@@ -239,32 +239,44 @@
     </div>
 </div>
 
-<script>
-    $(function () {
-        $('[data-toggle="tooltip"]').tooltip()
-    });
+@section Scripts {
+    <script>
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip()
+        });
 
-    const params = new URLSearchParams(window.location.search);
+        $(document).ready(function () {
+            $('#accessIDQuery option:first').attr('disabled', 'disabled');
 
-    var searchForm = document.querySelector("#searchForm");
+            $('#accessIDQuery').select2({
+                minimumResultsForSearch: Infinity,
+                dropdownParent: $('#filterModal'),
+                width: '100%'
+            });
+        });
 
-    var clearFiltersBtn = document.querySelector("#clearFiltersBtn");
+        const params = new URLSearchParams(window.location.search);
 
-    function clearFilters() {
-        var searchTextInputs = document.querySelectorAll(".search-text");
+        var searchForm = document.querySelector("#searchForm");
 
-        for (input of searchTextInputs) {
-            input.value = "";
+        var clearFiltersBtn = document.querySelector("#clearFiltersBtn");
+
+        function clearFilters() {
+            var searchTextInputs = document.querySelectorAll(".search-text");
+
+            for (input of searchTextInputs) {
+                input.value = "";
+            }
+
+            searchForm.submit();
         }
 
-        searchForm.submit();
-    }
+        clearFiltersBtn.addEventListener("click", clearFilters)
 
-    clearFiltersBtn.addEventListener("click", clearFilters)
+        var id = document.querySelector(`#idQuery`);
 
-    var id = document.querySelector(`#idQuery`);
-
-    if (id.value == 0) {
-        id.value = "";
-    }
-</script>
+        if (id.value == 0) {
+            id.value = "";
+        }
+    </script>
+}

@@ -64,8 +64,11 @@
                                     <div class="col">
                                         @Html.EditorFor(model => model.EmailQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Client Email", @id = "emailQuery" } })
                                     </div>
-                                    <div class="col mt-4">
-                                        <input type="checkbox" id="showOnlyEnabledChk" name="showOnlyEnabled" value="true" /> Show Only Enabled
+                                    <div class="col d-flex align-items-center" style="margin-top: 15px;">
+                                        <div class="form-check form-switch ms-2">
+                                            <input type="checkbox" class="form-check-input border-dark search-text" id="showOnlyEnabledChk" name="showOnlyEnabled" value="true" />
+                                            <label class="form-check-label" for="showOnlyEnabledChk">Show Only Enabled</label>
+                                        </div>
                                     </div>
                                 </div>
 
