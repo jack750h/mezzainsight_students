@@ -54,4 +54,20 @@ namespace Model
         public string RecDateTime { get; set; }
     }
 
+    public  class ScannedOrderItem
+    {
+        public int OrderID { get; set; }
+        public int ClientID { get; set; }
+        public string ClientName { get; set; }
+        public string TrailerNumber { get; set; }
+        public DateTime RecDateTime { get; set; }
+        public DateTime InsDateTime { get; set; }
+        public bool Printed { get; set; }
+        public bool Completed { get; set; }
+        public int OrderItemID { get; set; }
+        public string PalletNumber { get; set; }
+        public DateTime ItemRecDateTime { get; set; }
+        public DateTime ItemInsDateTime { get; set; }
+    }
+
 }
