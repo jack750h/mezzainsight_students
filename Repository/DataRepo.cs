@@ -82,6 +82,16 @@ namespace Repository
             return setupRep.GetProducts();
         }
 
+        public List<Groups> GetGroups()
+        {
+            return setupRep.GetGroups();
+        }
+
+        public List<Grouping> GetGroupings()
+        {
+            return setupRep.GetGroupings();
+        }
+
         public List<PalletLocation> GetPalletLocations()
         {
             List<PalletLocation> info = new List<PalletLocation>();
@@ -349,7 +359,7 @@ namespace Repository
                 PalletNumber = row["PalletNumber"].ToString(),
                 LocationID = Convert.ToInt32(row["LocationID"]),
                 ScanDateTime = row["ScanDateTime"].ToString(),
-                LocationName = row["LocationName"].ToString(),
+                LocationName = row["LocationName"] == DBNull.Value ? "" : row["LocationName"].ToString(),
                 //DeleteFlag = row["DeleteFlag"] == DBNull.Value ? false : Convert.ToBoolean(row["DeleteFlag"])
 
             };

@@ -56,6 +56,21 @@ namespace WebFrontEnd.Controllers
         {
             return Ok(service.GetProducts());
         }
+
+        [Route("getGroups")]
+        [HttpGet]
+        public IHttpActionResult GetGroups()
+        {
+            return Ok(service.GetGroups());
+        }
+
+        [Route("getGroupings")]
+        [HttpGet]
+        public IHttpActionResult GetGroupings()
+        {
+            return Ok(service.GetGroupings());
+        }
+
         #endregion
 
         #region Posts
