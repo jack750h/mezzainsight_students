@@ -24,7 +24,10 @@
             </div>
 
 
-            <h1 class="mt-4 text-center">Manage Suppliers</h1>
+            <h1 class="mt-4 text-center sitecolor">
+                <i class="fa-solid fa-right-left-large fa-1x me-2"></i>
+                Manage Suppliers
+            </h1>
 
             <div class="d-flex justify-content-start gap-2 my-4">
                     <div class="position-relative">
@@ -163,15 +166,12 @@
                                         </td>
                                         <td style="position: sticky; right: 0;">
                                             <div class="d-flex flex-row gap-1">
-                                                @if ((int)Session["Access"] != 3)
-                                                {
                                                     <a href="@Url.Action("EditSupplier", new { supplierID = item.SupplierID })"
                                                        class="btn btn-sm btn-warning"
                                                        title="Edit"
                                                        data-toggle="tooltip">
                                                         <i class="fas fa-edit"></i>
                                                     </a>
-                                                }
                                             </div>
                                         </td>
                                     </tr>

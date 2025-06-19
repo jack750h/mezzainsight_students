@@ -35,7 +35,7 @@
                 <div class="card text-center card-hover h-100">
                     <div class="card-body d-flex flex-column justify-content-center">
                         <a href="#" data-bs-toggle="modal" data-bs-target="#shippingModal" class="stretched-link">
-                            <i class="fas fa-cogs fa-5x sitecolor"></i>
+                            <i class="fas fa-truck-fast fa-5x sitecolor"></i>
                         </a>
                         <h4 class="card-title mt-3">Manage Shipping</h4>
                         <p class="card-text">View detailed shipping data.</p>
@@ -59,7 +59,17 @@
 
     <div class="card-footer text-muted text-center">
         @{
-            DateTime? lastLogin = Session["LastLoggedIn"] as DateTime?;
+            var claimsIdentity = (System.Security.Claims.ClaimsIdentity)User.Identity;
+            var lastLoginStr = claimsIdentity.FindFirst("LastLoggedIn")?.Value;
+            DateTime? lastLogin = null;
+
+            if (!string.IsNullOrEmpty(lastLoginStr))
+            {
+                if (DateTime.TryParse(lastLoginStr, out var parsedDate))
+                {
+                    lastLogin = parsedDate;
+                }
+            }
         }
 
         @if (lastLogin.HasValue)
@@ -179,33 +189,31 @@
                     </div>
                 </div>
 
-                <div class="row d-flex align-items-stretch mt-4">
-                    <div class="col-md-6 d-flex">
-                        <div class="card text-center flex-fill card-hover">
-                            <div class="card-body">
-                                <i class="fas fa-users-gear fa-3x sitecolor"></i>
-                                @Html.ActionLink("Go", "ManageAccounts", "Login", null, new { @class = "stretched-link", @style = "background: transparent; border: none !important; font-size: 0;" })
-                                <h5 class="card-title" style="margin-top: 12px;">Manage Accounts</h5>
-                                <p class="card-text">View, add and edit accounts.</p>
+                @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                {
+                    <div class="row d-flex align-items-stretch mt-4">
+                        <div class="col-md-6 d-flex">
+                            <div class="card text-center flex-fill card-hover">
+                                <div class="card-body">
+                                    <i class="fas fa-users-gear fa-3x sitecolor"></i>
+                                    @Html.ActionLink("Go", "ManageAccounts", "Login", null, new { @class = "stretched-link", @style = "background: transparent; border: none !important; font-size: 0;" })
+                                    <h5 class="card-title" style="margin-top: 12px;">Manage Accounts</h5>
+                                    <p class="card-text">View, add and edit accounts.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 d-flex">
+                            <div class="card text-center flex-fill card-hover">
+                                <div class="card-body">
+                                    <i class="fas fa-location-crosshairs fa-3x sitecolor"></i>
+                                    @Html.ActionLink("Go", "ManageInventoryLocations", "Inventory", null, new { @class = "stretched-link", @style = "background: transparent; border: none !important; font-size: 0;" })
+                                    <h5 class="card-title" style="margin-top: 12px;">Manage Inventory Locations</h5>
+                                    <p class="card-text">View, add, and edit inventory locations.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="col-md-6 d-flex">
-                        <div class="card text-center flex-fill card-hover">
-                            <div class="card-body">
-                                <i class="fas fa-location-crosshairs fa-3x sitecolor"></i>
-                                @Html.ActionLink("Go", "ManageInventoryLocations", "Inventory", null, new { @class = "stretched-link", @style = "background: transparent; border: none !important; font-size: 0;" })
-                                <h5 class="card-title" style="margin-top: 12px;">Manage Inventory Locations</h5>
-                                <p class="card-text">View, add, and edit inventory locations.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Optional: Add an Admin-Only Section -->
-                @*@if ((int)Session["Access"] == 1)
-                {*@
                     <div class="row d-flex align-items-stretch mt-4">
                         <div class="d-flex">
                             <div class="card text-center flex-fill card-hover">
@@ -219,7 +227,31 @@
                             </div>
                         </div>
                     </div>
-                    @*}*@
+                } else {
+            <div class="row d-flex align-items-stretch mt-4">
+                <div class="col-md-6 d-flex">
+                    <div class="card text-center flex-fill card-hover">
+                        <div class="card-body">
+                            <i class="fas fa-location-crosshairs fa-3x sitecolor"></i>
+                            @Html.ActionLink("Go", "ManageInventoryLocations", "Inventory", null, new { @class = "stretched-link", @style = "background: transparent; border: none !important; font-size: 0;" })
+                            <h5 class="card-title" style="margin-top: 12px;">Manage Inventory Locations</h5>
+                            <p class="card-text">View, add, and edit inventory locations.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 d-flex">
+                    <div class="card text-center flex-fill card-hover">
+                        <div class="card-body">
+                            <i class="fas fa-conveyor-belt-arm fa-3x sitecolor"></i>
+                            @Html.ActionLink("Go", "ProductSetup", "Setup", null, new { @class = "stretched-link", @style = "background: transparent; border: none !important; font-size: 0;" })
+                            <h5 class="card-title" style="margin-top: 12px;">Product Setup</h5>
+                            <p class="card-text">Configure and manage products in the system.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
             </div>
         </div>
     </div>
@@ -230,7 +262,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="shippingModalLabel">
-                    <i class="fas fa-industry me-2 sitecolor"></i><b>Manage Shipping</b>
+                    <i class="fas fa-truck-fast me-2 sitecolor"></i><b>Manage Shipping</b>
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -266,7 +298,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="productSetupModalLabel">
-                    <i class="fas fa-boxes-stacked me-2 sitecolor"></i><b>Product Setup</b>
+                    <i class="fas fa-conveyor-belt-arm me-2 sitecolor"></i><b>Product Setup</b>
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>

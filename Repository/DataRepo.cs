@@ -372,8 +372,8 @@ namespace Repository
             {
                 RecipeIngredientID = Convert.ToInt32(row["RecipeIngredientID"]),
                 RecipeID = Convert.ToInt32(row["RecipeID"]),
-                ProductID = Convert.ToInt32(row["ProductID"]),
-                ProductName = row["ProductName"].ToString(),
+                GroupID = Convert.ToInt32(row["GroupID"]),
+                GroupName = row["GroupName"].ToString(),
                 Quantity = Convert.ToDecimal(row["Quantity"]),
                 UnitID = Convert.ToInt32(row["UnitID"])
             };

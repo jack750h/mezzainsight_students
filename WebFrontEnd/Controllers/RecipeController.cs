@@ -49,8 +49,8 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult RecipeDetails(int recipeID)
         {
-            ViewBag.Products = setupService.GetProducts();
-            //ViewBag.Products = setupService.GetGroups();
+            //ViewBag.Products = setupService.GetProducts();
+            ViewBag.Groups = setupService.GetGroups();
             ViewBag.UnitTypes = service.GetUnitTypes();
             ViewBag.RecipeID = recipeID;
             Recipe info = service.GetRecipe(recipeID);
@@ -74,7 +74,7 @@ namespace WebFrontEnd.Controllers
 
             if (!int.TryParse(Request.Form["Item2.RecipeID"], out recipeId))
                 recipeId = 0;
-            if (!int.TryParse(Request.Form["Item2.ProductID"], out productId))
+            if (!int.TryParse(Request.Form["Item2.GroupID"], out productId))
                 productId = 0;
             if (!decimal.TryParse(Request.Form["Item2.Quantity"], out quantity))
                 quantity = 0;
@@ -82,11 +82,12 @@ namespace WebFrontEnd.Controllers
                 unitId = 0;
 
             newIngredient.RecipeID = recipeId;
-            newIngredient.ProductID = productId;
+            newIngredient.GroupID = productId;
             newIngredient.Quantity = quantity;
             newIngredient.UnitID = unitId;
 
-            ViewBag.Products = setupService.GetProducts();
+            //ViewBag.Products = setupService.GetProducts();
+            ViewBag.Products = setupService.GetGroups();
             ViewBag.UnitTypes = service.GetUnitTypes();
             ViewBag.RecipeID = newIngredient.RecipeID;
             Recipe info = service.GetRecipe(newIngredient.RecipeID);

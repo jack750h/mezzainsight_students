@@ -15,15 +15,17 @@
                 </div>
             </div>
 
-
-            <h1 class="mt-4 text-center">Manage Clients</h1>
+            <h1 class="mt-4 text-center sitecolor">
+                <i class="fa-solid fa-hand-holding-dollar fa-1x me-2"></i>
+                Manage Clients
+            </h1>
 
             <div class="d-flex justify-content-start gap-2 my-4">
-                    <div class="position-relative">
-                        <a href="@Url.Action("CreateClient", "Setup")" class="btn btn-sitecolor">
-                            <i class="fas fa-plus"></i> New
-                        </a>
-                    </div>
+                <div class="position-relative">
+                    <a href="@Url.Action("CreateClient", "Setup")" class="btn btn-sitecolor">
+                        <i class="fas fa-plus"></i> New
+                    </a>
+                </div>
                 <div class="position-relative">
                     <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="btn btn-secondary">
                         <i class="fas fa-filter"></i> Filter
@@ -155,12 +157,12 @@
                                         </td>
                                         <td style="position: sticky; right: 0;">
                                             <div class="d-flex flex-row gap-1">
-                                                    <a href="@Url.Action("EditClient", new { ClientID = item.ClientID })"
-                                                       class="btn btn-sm btn-warning"
-                                                       title="Edit"
-                                                       data-toggle="tooltip">
-                                                        <i class="fas fa-edit"></i>
-                                                    </a>
+                                                <a href="@Url.Action("EditClient", new { ClientID = item.ClientID })"
+                                                   class="btn btn-sm btn-warning"
+                                                   title="Edit"
+                                                   data-toggle="tooltip">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
                                             </div>
                                         </td>
                                     </tr>

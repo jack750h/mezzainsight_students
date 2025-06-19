@@ -22,6 +22,29 @@ namespace Model
         public int? BaseQuantity { get; set; }
     }
 
+    //public class RecipeIngredient
+    //{
+    //    [Display(Name = "Recipe Ingredient ID")]
+    //    public int RecipeIngredientID { get; set; }
+    //    [Display(Name = "Recipe ID")]
+    //    public int RecipeID { get; set; }
+    //    [Display(Name = "Recipe")]
+    //    public string RecipeName { get; set; }
+    //    [Required(ErrorMessage = "A product is required.")]
+    //    [Display(Name = "Product")]
+    //    public int ProductID { get; set; }
+    //    [Display(Name = "Product")]
+    //    public string ProductName { get; set; }
+    //    [Required]
+    //    [Display(Name = "Quantity")]
+    //    [Range(1, 99999, ErrorMessage = "Quantity must be between 0 and 99999.")]
+    //    public decimal Quantity { get; set; }
+    //    [Required(ErrorMessage = "A unit is required.")]
+    //    [Display(Name = "Unit")]
+    //    public int UnitID { get; set; }
+    //    [Display(Name = "Unit")]
+    //    public string Unit { get; set; }
+    //}
     public class RecipeIngredient
     {
         [Display(Name = "Recipe Ingredient ID")]
@@ -30,11 +53,11 @@ namespace Model
         public int RecipeID { get; set; }
         [Display(Name = "Recipe")]
         public string RecipeName { get; set; }
-        [Required(ErrorMessage = "A product is required.")]
+        [Required(ErrorMessage = "A product group is required.")]
+        [Display(Name = "Group")]
+        public int GroupID { get; set; }
         [Display(Name = "Product")]
-        public int ProductID { get; set; }
-        [Display(Name = "Product")]
-        public string ProductName { get; set; }
+        public string GroupName { get; set; }
         [Required]
         [Display(Name = "Quantity")]
         [Range(1, 99999, ErrorMessage = "Quantity must be between 0 and 99999.")]
