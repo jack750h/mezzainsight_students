@@ -13,17 +13,16 @@
                 </a>
             </div>
             <br />
-            <div style="overflow-y:scroll; height:60vh;" class="p-1">
-                <h1 class="mt-4 text-center">Active Inventory</h1>
 
-                <div class="d-flex justify-content-start gap-2 my-4">
-                    <div class="position-relative">
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#filterActiveModal" class="btn btn-secondary">
-                            <i class="fas fa-filter"></i> Filter
-                        </a>
-                    </div>
+            <h1 class="mt-4 text-center">Active Inventory</h1>
+            <div class="d-flex justify-content-start gap-2 my-4">
+                <div class="position-relative">
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#filterActiveModal" class="btn btn-secondary">
+                        <i class="fas fa-filter"></i> Filter
+                    </a>
                 </div>
-
+            </div>
+            <div style="overflow-y:scroll; height:60vh;" class="p-1">
                 <div class="modal fade" id="filterActiveModal" tabindex="-1" aria-labelledby="filterActiveModalLabel" aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">
@@ -253,8 +252,8 @@
         dProductQuery = dProductQuery,
         dScanDateQuery = dScanDateQuery,
         dReasonQuery = dReasonQuery,page = i, pageSize = activePageSize })">@i</a>
-    </li>
-}
+        </li>
+    }
                             @if (activeEndPage < totalActivePages)
                             {
                                 if (activeEndPage < totalActivePages - 1)
@@ -272,8 +271,8 @@
         dProductQuery = dProductQuery,
         dScanDateQuery = dScanDateQuery,
         dReasonQuery = dReasonQuery,page = totalActivePages, pageSize = activePageSize })">@totalActivePages</a>
-    </li>
-}
+        </li>
+    }
                             <li class="page-item @(activePage == totalActivePages ? "disabled" : "")">
                                 <a class="page-link" href="@Url.Action("ManageInventory", new { aPalletNumberQuery = aPalletNumberQuery,
     aProductQuery = aProductQuery,
@@ -307,17 +306,15 @@
                 }
             </div>
 
-            <div style="overflow-y:scroll; height:60vh; margin-top:20px;" class="p-1">
-                <h1 class="mt-4 text-center">Deleted Inventory</h1>
-
-                <div class="d-flex justify-content-start gap-2 my-4">
-                    <div class="position-relative">
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#filterDeletedModal" class="btn btn-secondary">
-                            <i class="fas fa-filter"></i> Filter
-                        </a>
-                    </div>
+            <h1 class="mt-4 text-center">Deleted Inventory</h1>
+            <div class="d-flex justify-content-start gap-2 my-4">
+                <div class="position-relative">
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#filterDeletedModal" class="btn btn-secondary">
+                        <i class="fas fa-filter"></i> Filter
+                    </a>
                 </div>
-
+            </div>
+            <div style="overflow-y:scroll; height:60vh; margin-top:20px;" class="p-1">
                 <div class="modal fade" id="filterDeletedModal" tabindex="-1" aria-labelledby="filterDeletedModalLabel" aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">
@@ -519,7 +516,7 @@
                                     dProductQuery = dProductQuery,
                                     dScanDateQuery = dScanDateQuery,
                                     dReasonQuery = dReasonQuery, page = i, pageSize = deletedPageSize })">@i</a>
-                            </li>
+                                </li>
                             }
                             @if (deletedEndPage < totalDeletedPages)
                             {
@@ -539,7 +536,7 @@
                                     dProductQuery = dProductQuery,
                                     dScanDateQuery = dScanDateQuery,
                                     dReasonQuery = dReasonQuery, page = totalDeletedPages, pageSize = deletedPageSize })">@totalDeletedPages</a>
-                            </li>
+                                </li>
                             }
                             <li class="page-item @(deletedPage == totalDeletedPages ? "disabled" : "")">
                                 <a class="page-link" href="@Url.Action("ManageInventory", new {

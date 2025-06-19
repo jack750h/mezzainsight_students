@@ -73,7 +73,7 @@
                            data-toggle="tooltip">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </a>
-                        @if (item.ProductCount == 0)
+                        @*@if (item.ProductCount == 0)
                         {
                             <a href="@Url.Action("DeleteCategory", new { categoryID = item.ProductCategoryID, productCount = item.ProductCount })"
                                class="btn btn-sm btn-danger"
@@ -82,7 +82,7 @@
                                onclick="return confirm(`Are you sure you'd like to delete @(item.ProductCategory)?`)">
                                 <i class="fas fa-trash"></i>
                             </a>
-                        }
+                        }*@
                     </div>
                 </td>
             </tr>

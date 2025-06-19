@@ -157,19 +157,37 @@
                                     </td>
                                     <td style="position: sticky; right: 0;">
                                         <div class="d-flex flex-row gap-1 z-3">
+                                            @if (item.Enabled)
+                                            {
+                                                <a href="@Url.Action("EnableDisableProduct", new { productID = item.ProductID, enableDisable = !item.Enabled })"
+                                                   class="btn btn-sm btn-danger"
+                                                   title="Disable Product"
+                                                   data-toggle="tooltip">
+                                                    <i class="fas fa-ban"></i>
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <a href="@Url.Action("EnableDisableProduct", new { productID = item.ProductID, enableDisable = !item.Enabled })"
+                                                   class="btn btn-sm btn-success"
+                                                   title="Enable Product"
+                                                   data-toggle="tooltip">
+                                                    <i class="fas fa-check"></i>
+                                                </a>
+                                            }
                                             <a href="@Url.Action("EditProduct", new { productID = item.ProductID })"
                                                class="btn btn-sm btn-warning"
                                                title="Product Details / Edit"
                                                data-toggle="tooltip">
                                                 <i class="fa-solid fa-pen-to-square"></i>
                                             </a>
-                                            <a href="@Url.Action("DeleteProduct", new { productID = item.ProductID })"
+                                            @*<a href="@Url.Action("DeleteProduct", new { productID = item.ProductID })"
                                                class="btn btn-sm btn-danger"
                                                title="Delete Product"
                                                data-toggle="tooltip"
                                                onclick="return confirm(`Are you sure you'd like to delete @(item.ProductName)?`)">
                                                 <i class="fas fa-trash"></i>
-                                            </a>
+                                            </a>*@
                                         </div>
                                     </td>
                                 </tr>

@@ -7,40 +7,29 @@
 <div class="container-fluid mt-2">
     <div class="card">
         <div class="card-body">
-            <div class="d-flex justify-content-between">
-                <div class="position-relative">
-                    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
-                        <i class="fas fa-arrow-left me-2"></i> Go Back
-                    </a>
-                </div>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                <i class="fas fa-arrow-left me-2"></i> Go Back
+            </a>
 
-                <div class="position-relative">
-                    <a href="@Url.Action("SupplierLoadToScales", "Setup")"
-                       class="btn btn-sitecolor"
-                       style="display:inline-flex; align-items:center;">
-                        <i class="fas fa-rotate-right me-2"></i> Load Suppliers to Scales
-                    </a>
-                </div>
-            </div>
-
-
-            <h1 class="mt-4 text-center sitecolor">
+            <h1 class="mt-4 text-center">
                 <i class="fa-solid fa-right-left-large fa-1x me-2"></i>
                 Manage Suppliers
             </h1>
 
-            <div class="d-flex justify-content-start gap-2 my-4">
-                    <div class="position-relative">
-                        <a href="@Url.Action("CreateSupplier", "Setup")" class="btn btn-sitecolor">
-                            <i class="fas fa-plus"></i> New
-                        </a>
-                    </div>
-                <div class="position-relative">
+            <div class="d-flex justify-content-between flex-wrap my-4 gap-2">
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("CreateSupplier", "Setup")" class="btn btn-sitecolor">
+                        <i class="fas fa-plus"></i> New
+                    </a>
                     <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="btn btn-secondary">
                         <i class="fas fa-filter"></i> Filter
                     </a>
                 </div>
+                <a href="@Url.Action("SupplierLoadToScales", "Setup")" class="btn btn-warning d-flex align-items-center">
+                    <i class="fas fa-weight-scale me-2"></i> Load Suppliers to Scales
+                </a>
             </div>
+
 
             <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
@@ -166,12 +155,12 @@
                                         </td>
                                         <td style="position: sticky; right: 0;">
                                             <div class="d-flex flex-row gap-1">
-                                                    <a href="@Url.Action("EditSupplier", new { supplierID = item.SupplierID })"
-                                                       class="btn btn-sm btn-warning"
-                                                       title="Edit"
-                                                       data-toggle="tooltip">
-                                                        <i class="fas fa-edit"></i>
-                                                    </a>
+                                                <a href="@Url.Action("EditSupplier", new { supplierID = item.SupplierID })"
+                                                   class="btn btn-sm btn-warning"
+                                                   title="Edit"
+                                                   data-toggle="tooltip">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
                                             </div>
                                         </td>
                                     </tr>
@@ -179,7 +168,7 @@
                             </tbody>
                         }
                     }
-                    </table>
+                </table>
 
                 @if (TempData["Error"] == null && (Model == null || !Model.Suppliers.Any()))
                 {
@@ -273,7 +262,7 @@
                 </nav>
             }
         </div>
-    </div>
+        </div>
 </div>
 
 <script>

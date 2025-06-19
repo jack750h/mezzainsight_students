@@ -30,6 +30,10 @@ body {
     background-attachment: fixed;
 }
 
+h1 {
+    color: var(--site-color);
+}
+
 footer {
     text-align: center;
     background-color: white;
