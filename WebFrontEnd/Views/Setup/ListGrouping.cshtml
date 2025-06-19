@@ -30,7 +30,9 @@
                             <div class="row" style="margin: 0 auto;">
                                 <div class="col">
                                     <label class="d-block text-start py-2">Group Name</label>
-                                    @Html.EditorFor(model => model.GroupName, new { htmlAttributes = new { @class = "form-control search-text", @placeholder = "Group Name" } })
+                                    @*@Html.EditorFor(model => model.GroupName, new { htmlAttributes = new { @class = "form-control search-text", @placeholder = "Group Name" } })*@
+                                    @Html.Editor("groupName", "", new { htmlAttributes = new { @class = "form-control search-text", @placeholder = "Group Name" } })
+
                                 </div>
                             </div>
 

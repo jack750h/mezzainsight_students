@@ -636,14 +636,29 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
+        //[HttpPost]
+        //public ActionResult ListGrouping(Groups group)
+        //{
+        //    if (ModelState.IsValid)
+        //    {
+        //        if (service.CreateGroup(group))
+        //        {
+        //            ViewBag.SuccessMsg = $"The group {group.GroupName} has been successfully created!";
+        //        }
+        //    }
+
+        //    ViewBag.Groups = service.GetGroups();
+        //    return View();
+        //}
+
         [HttpPost]
-        public ActionResult ListGrouping(Groups group)
+        public ActionResult ListGrouping(string groupName)
         {
             if (ModelState.IsValid)
             {
-                if (service.CreateGroup(group))
+                if (service.CreateGroup(groupName))
                 {
-                    ViewBag.SuccessMsg = $"The group {group.GroupName} has been successfully created!";
+                    ViewBag.SuccessMsg = $"The group {groupName} has been successfully created!";
                 }
             }
 

@@ -157,9 +157,14 @@ namespace Service
             return repo.GetGroup(groupID);
         }
 
-        public bool CreateGroup(Groups group)
+        //public bool CreateGroup(Groups group)
+        //{
+        //    return repo.CreateGroup(group);
+        //}
+
+        public bool CreateGroup(string groupName)
         {
-            return repo.CreateGroup(group);
+            return repo.CreateGroup(groupName);
         }
 
         public List<Grouping> GetGrouping(int groupID)

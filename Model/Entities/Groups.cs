@@ -11,8 +11,10 @@ namespace Model
     {
         public int GroupID { get; set; }
 
-        [Required]
         [Display(Name = "Group Name")]
-        public string GroupName { get; set; }
+        public string GroupName { get; set; }  // Option 1: Nullable reference type (C# 8.0+)
+
+        // OR if not using nullable reference types:
+        // public string GroupName { get; set; }  // Option 2: Remove [Required] only
     }
 }

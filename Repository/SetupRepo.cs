@@ -475,16 +475,16 @@ namespace Repository
             return new Groups
             {
                 GroupID = Convert.ToInt32(row["GroupID"]),
-                GroupName = row["GroupName"].ToString()
-
+                GroupName = row["GroupName"] == DBNull.Value ? "" : row["GroupName"].ToString()
+                
             };
         }
 
-        public bool CreateGroup(Groups group)
+        public bool CreateGroup(string groupName)
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("@GroupName", SqlDbType.VarChar, 50, group.GroupName, ParameterDirection.Input)
+                new ParmStruct("@GroupName", SqlDbType.VarChar, 50, groupName, ParameterDirection.Input)
             };
 
             return db.SendData("spCreateGroup", parms) > 0;
@@ -539,7 +539,7 @@ namespace Repository
             return new Grouping
             {
                 GroupID = Convert.ToInt32(row["GroupID"]),
-                ProdID = Convert.ToInt32(row["ProductID"])
+                ProdID = row["ProductID"] == DBNull.Value ? 0 : Convert.ToInt32(row["ProductID"])
                 
             };
         }
