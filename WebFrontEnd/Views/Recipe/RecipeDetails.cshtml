@@ -37,7 +37,7 @@
                             <div class="col-md-3">
                                 <div class="form-group my-2">
                                     @Html.LabelFor(m => m.Item2.GroupID, htmlAttributes: new { @class = "control-label" })
-                                    @Html.DropDownListFor(m => m.Item2.GroupID, new SelectList(ViewBag.Groups, "GroupID", "GroupName"), "-- Select a product group--", new { @class = "form-control" })
+                                    @Html.DropDownListFor(m => m.Item2.GroupID, new SelectList(ViewBag.Groups, "GroupID", "GroupName"), "-- Select a Product Group--", new { @class = "form-control" })
                                     @Html.ValidationMessageFor(m => m.Item2.GroupID, "", new { @class = "text-danger" })
                                 </div>
                             </div>

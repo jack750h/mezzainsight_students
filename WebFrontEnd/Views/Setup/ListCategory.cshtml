@@ -23,8 +23,10 @@
                 </div>
             </div>
 
-            <div class="card">
-                <div id="category-scroll" style="overflow-y:scroll; height:60vh;">
+            <div id="row-loader-icon" class="loader mx-auto p-2"></div>
+
+            <div id="category-list-div" class="card">
+                <div style="max-height: 62vh;" class="overflow-scroll">
                     <table class="table table-light table-striped">
                         <thead class="sticky-top">
                             <tr>
@@ -55,10 +57,19 @@
     $(document).ready(function () {
         console.log("jQuery loaded");
 
+        $('#category-list-div').hide();
+
         function fetchRows() {
             return $.ajax({
                 type: 'GET',
-                url: '@Url.Action("LoadCategoryList", "Setup")'
+                url: '@Url.Action("LoadCategoryList", "Setup")',
+                beforeSend: function () {
+                    $('#row-loader-icon').show();
+                },
+                complete: function () {
+                    $('#row-loader-icon').hide();
+                    $('#category-list-div').show();
+                }
             })
         };
 
@@ -88,7 +99,7 @@
             var buttonTd = $("<td>").addClass("button-td").appendTo(row);
             var flexDiv = $("<div>").addClass("d-flex flex-row gap-1 z-3").appendTo(buttonTd);
 
-            createEnableButton(flexDiv, category.Enabled, category.ProductCategoryID);
+            createEnableButton(flexDiv, category.Enabled, category.ProductCategoryID, category.ProductCategory);
             createEditButton(flexDiv, category.ProductCategoryID);
             if (category.ProductCount == 0) {
                 createDeleteButton(flexDiv, category.ProductCategoryID, category.ProductCategory);
@@ -102,6 +113,7 @@
 
             var btn = $(this);
             var id = btn.data("categoryid");
+            var name = btn.data("categoryname");
             var isEnabled = btn.data("isenabled");
             var td = $(`#td-isenabled-${id}`);
 
@@ -122,8 +134,11 @@
                     btn.data("isenabled", isEnabled);
                     changeEnableButton(btn, isEnabled);
                     changeEnableIcon(td, !isEnabled);
+
+                    successMessage(`Category #${id}: ${name} was successfully ${isEnabled ? 'enabled' : 'disabled'}!`);
                 },
                 error: function (response) {
+                    errorMessage(`Failed to ${isEnabled ? 'disable' : 'enable'} Category #${id}: ${name}.`);
                     console.log(response);
                 }
             });
@@ -152,8 +167,10 @@
                     data: formData,
                     success: function (response) {
                         $(`#row-category-${id}`).remove();
+                        successMessage(`Category #${id}: ${name} was successfully deleted!`);
                     },
                     error: function (response) {
+                        errorMessage(`Failed to delete Category #${id}: ${name}.`);
                         console.log(response);
                     }
                 })
@@ -169,12 +186,13 @@
                 .append(icon);
         }
 
-        function createEnableButton(div, enable, categoryID) {
+        function createEnableButton(div, enable, categoryID, categoryName) {
             var btn = $("<button>", {
                 type: "button",
                 class: `btn btn-sm btn-enable-disable`,
                 id: `btn-enable-disable-${categoryID}`,
                 "data-categoryid": categoryID,
+                "data-categoryname": categoryName,
                 "data-isenabled": enable,
                 "data-toggle": "tooltip",
                 title: enable ? "Disable" : "Enable"
