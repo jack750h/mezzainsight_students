@@ -131,7 +131,7 @@ namespace WebFrontEnd.Controllers
         {
             service.DeleteIngredient(ingredientID);
 
-            ViewBag.Products = setupService.GetProducts();
+            ViewBag.Groups = setupService.GetGroups();
             ViewBag.UnitTypes = service.GetUnitTypes();
             ViewBag.RecipeID = recipeID;
             Recipe info = service.GetRecipe(recipeID);
