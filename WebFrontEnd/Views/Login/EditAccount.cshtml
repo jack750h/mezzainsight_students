@@ -72,7 +72,18 @@
                     <div class="form-group col-md-6 my-3">
                         @Html.LabelFor(model => model.AccessID, htmlAttributes: new { @class = "control-label" })
                         <div class="col">
-                            @Html.DropDownList("AccessID", new SelectList(ViewBag.AccessLevels, "AccessID", "AccessName"), new { @class = "form-control border-dark" })
+                            <select id="AccessID"
+                                    name="AccessID"
+                                    class="selectpicker form-control border-dark"
+                                    data-live-search="false"
+                                    data-style="form-control border-dark">
+                                @foreach (var item in ViewBag.AccessLevels as IEnumerable<dynamic>)
+                                {
+                                    <option value="@item.AccessID" @(Model.AccessID == item.AccessID ? "selected" : "")>
+                                        @item.AccessName
+                                    </option>
+                                }
+                            </select>
                         </div>
                     </div>
                 </div>
@@ -89,4 +100,10 @@
 
 @section Scripts {
     @Html.Partial("_ValidationScriptsPartial");
+
+    <script>
+        $(document).ready(function () {
+            $('#AccessID').selectpicker();
+        });
+    </script>
 }
