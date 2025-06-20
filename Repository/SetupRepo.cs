@@ -411,6 +411,17 @@ namespace Repository
             return db.SendData("spEditCategory", parms) > 0;
         }
 
+        public bool DeleteCategory(int categoryID, string username)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@CategoryID", SqlDbType.Int, 0, categoryID, ParameterDirection.Input),
+                new ParmStruct("@Username", SqlDbType.VarChar, 50, username, ParameterDirection.Input)
+            };
+
+            return db.SendData("spDeleteCategory", parms) > 0;
+        }
+
         private static Category PopulateCategoryObj(DataRow row)
         {
             return new Category

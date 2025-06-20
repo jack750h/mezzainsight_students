@@ -265,6 +265,20 @@ namespace Repository
 
             return info;
         }
+
+        public List<ScannedOrderItem> GetOrdersWithScannedItems()
+        {
+            List<ScannedOrderItem> info = new List<ScannedOrderItem>();
+
+            DataTable dt = db.GetData("spGetOrdersWithScannedItems");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateScannedOrderItemObj(row));
+            }
+
+            return info;
+        }
         #endregion
 
         private static Pallet PopulatePalletObj(DataRow row)
@@ -310,6 +324,25 @@ namespace Repository
                 DeviceID = Convert.ToInt32(row["DeviceID"]),
                 DeviceName = row["DeviceName"].ToString()
 
+            };
+        }
+
+        private static ScannedOrderItem PopulateScannedOrderItemObj(DataRow row)
+        {
+            return new ScannedOrderItem
+            {
+                OrderID = Convert.ToInt32(row["OrderID"]),
+                ClientID = Convert.ToInt32(row["ClientID"]),
+                ClientName = row["ClientName"].ToString(),
+                TrailerNumber = row["TrailerNumber"].ToString(),
+                RecDateTime = Convert.ToDateTime(row["OrderRecDateTime"]),
+                InsDateTime = Convert.ToDateTime(row["OrderInsDateTime"]),
+                Printed = Convert.ToBoolean(row["Printed"]),
+                Completed = Convert.ToBoolean(row["Completed"]),
+                OrderItemID = Convert.ToInt32(row["OrderItemID"]),
+                PalletNumber = row["PalletNumber"].ToString(),
+                ItemRecDateTime = Convert.ToDateTime(row["OrderRecDateTime"]),
+                ItemInsDateTime = Convert.ToDateTime(row["OrderInsDateTime"]),
             };
         }
     }

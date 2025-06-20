@@ -139,6 +139,11 @@ namespace Service
             return repo.EditCategory(info);
         }
 
+        public bool DeleteCategory(int categoryID, string username)
+        {
+            return repo.DeleteCategory(categoryID, username);
+        }
+
         public bool EnableDisableCategory(int categoryID, bool enableDisable)
         {
             return repo.EnableDisableCategory(categoryID, enableDisable);

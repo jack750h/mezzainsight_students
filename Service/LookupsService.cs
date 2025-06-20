@@ -65,5 +65,9 @@ namespace Service
         {
             return repo.GetProducedInventory();
         }
+        public List<ScannedOrderItem> GetOrdersWithScannedItems()
+        {
+            return repo.GetOrdersWithScannedItems();
+        }
     }
 }
