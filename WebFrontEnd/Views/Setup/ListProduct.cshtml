@@ -300,23 +300,6 @@
             btn.appendTo(div);
         }
 
-        function createDeleteButton(div, productID, productName) {
-            var btn = $("<button>", {
-                type: "button",
-                class: `btn btn-sm btn-danger btn-delete`,
-                id: `btn-edit-${productID}`,
-                "data-productid": productID,
-                "data-productname": productName,
-                "data-toggle": "tooltip",
-                title: "Delete"
-            });
-
-            var icon = $("<i>").addClass("fas fa-trash");
-            icon.appendTo(btn);
-
-            btn.appendTo(div);
-        }
-
         function applyFilters() {
             let idFilter = $('input[name="productID"]').val().toLowerCase();
             let nameFilter = $('input[name="productName"]').val().toLowerCase();
