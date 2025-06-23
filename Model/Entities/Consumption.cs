@@ -22,6 +22,8 @@ namespace Model
 
         public int Unit { get; set; }
 
+        public string UnitName { get; set; }
+
         public string DateTime { get; set; }
     }
 }

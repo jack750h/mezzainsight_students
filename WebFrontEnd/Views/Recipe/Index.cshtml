@@ -8,7 +8,7 @@
 <h2>List of Recipes</h2>
 <br />
 <p>
-    <a href="@Url.Action("CreateRecipe", "Recipe")" class="btn btn-dark border-dark">
+    <a href="@Url.Action("Index", "Home")" class="btn btn-dark border-dark">
         <i class="fa-solid fa-plus"></i>
         <span>
             Create Recipe
@@ -19,6 +19,9 @@
     <table class="table table-light table-striped">
         <tr>
             <th>
+                @Html.DisplayNameFor(model => model.RecipeID)
+            </th>
+            <th>
                 @Html.DisplayNameFor(model => model.ProductName)
             </th>
             <th></th>
@@ -27,6 +30,9 @@
         @foreach (var item in Model)
         {
             <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.RecipeID)
+                </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.ProductName)
                 </td>

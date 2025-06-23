@@ -347,7 +347,7 @@
     <Compile Include="Controllers\RecipeController.cs" />
     <Compile Include="Controllers\SetupController.cs" />
     <Compile Include="Controllers\ShippingController.cs" />
-    <Compile Include="Controllers\UsageController.cs" />
+    <Compile Include="Controllers\ConsumptionController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -418,6 +418,8 @@
     <Content Include="Views\Shipping\ScannedOrderItemsReport.cshtml" />
     <Content Include="Views\Setup\_CreateCategoryForm.cshtml" />
     <Content Include="Views\Usage\UsageReport.cshtml" />
+    <Content Include="Views\Consumption\ConsumptionByDates.cshtml" />
+    <Content Include="Views\Consumption\ConsumptionReport.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -473,7 +475,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Reports\UsageReport.rdlc" />
+    <EmbeddedResource Include="Reports\ConsumptionReport.rdlc" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

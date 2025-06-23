@@ -14,7 +14,7 @@ namespace Model
         [Required]
         [Display(Name = "Product")]
         public int? ProductID { get; set; }
-        [Display(Name = "Product")]
+        [Display(Name = "Recipe")]
         public string ProductName { get; set; }
         [Required]
         [Display(Name = "Serving Quantity")]
@@ -56,7 +56,7 @@ namespace Model
         [Required(ErrorMessage = "A product group is required.")]
         [Display(Name = "Group")]
         public int GroupID { get; set; }
-        [Display(Name = "Product")]
+        [Display(Name = "Group")]
         public string GroupName { get; set; }
         [Required]
         [Display(Name = "Quantity")]

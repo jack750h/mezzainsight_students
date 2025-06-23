@@ -1,0 +1,69 @@
+﻿@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Consumption Report";
+}
+
+<div class="container-fluid mt-2">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between">
+                <div class="position-relative">
+                    <a href="@Url.Action("ConsumptionByDates", "Consumption")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                        <i class="fas fa-arrow-left me-2"></i> Go Back
+                    </a>
+                </div>
+            </div>
+            <h1 class="my-4 text-center">Consumption Report between @ViewBag.StartDate and @ViewBag.EndDate</h1>
+
+            <div class="text-center">
+                @if (ViewBag.Count != null && (int)ViewBag.Count > 0)
+                {
+                    @*<div id="report-viewer-wrapper" class="text-center position-relative">
+                    <div id="report-viewer-container" class="overflow-scroll" style="height: 60vh;">*@
+                    @Html.ReportViewer(ViewBag.ReportViewer as
+                   Microsoft.Reporting.WebForms.ReportViewer,
+                   new { @class = "w-75 mx-auto", @style = "background-color:white;max-height:60vh;overflow:scroll;" })
+                    @*</div>
+                     </div>*@
+                }
+                else
+                {
+                    <h2>There are no results!</h2>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@*@section Scripts {
+    <script>
+        $(document).ready(function () {
+            function waitForIframeLoad(callback) {
+                const interval = setInterval(() => {
+                    const iframe = $('#report-viewer-container iframe');
+                    if (iframe.length > 0) {
+                        try {
+                            const iframeDoc = iframe[0].contentDocument || iframe[0].contentWindow.document;
+                            if (iframeDoc.readyState === 'complete' || iframeDoc.readyState === 'interactive') {
+                                clearInterval(interval);
+                                callback();
+                            }
+                        } catch (e) {
+                            console.log('Iframe load error:', e); // Log if there’s an issue accessing the iframe
+                        }
+                    }
+                }, 300); // Check every 300ms
+            }
+
+            waitForIframeLoad(function () {
+                console.log('Iframe loaded, hiding spinner and showing report');
+
+                $('#loading-spinner').fadeOut(200, function () {
+                    $('#report-viewer-container')
+                        .removeClass('d-none')
+                        .show();
+                });
+            });
+        });</script>
+}*@

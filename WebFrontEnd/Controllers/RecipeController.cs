@@ -47,18 +47,23 @@ namespace WebFrontEnd.Controllers
             return RedirectToAction("Index");
         }
 
-        public ActionResult RecipeDetails(int recipeID)
+        public ActionResult RecipeDetails(int? recipeID)
         {
+            if (recipeID == null)
+            {
+                return RedirectToAction("Index", "Recipe");
+            }
+
             //ViewBag.Products = setupService.GetProducts();
             ViewBag.Groups = setupService.GetGroups();
             ViewBag.UnitTypes = service.GetUnitTypes();
-            ViewBag.RecipeID = recipeID;
-            Recipe info = service.GetRecipe(recipeID);
+            ViewBag.RecipeID = recipeID.Value;
+            Recipe info = service.GetRecipe(recipeID.Value);
             ViewBag.RecipeName = info.ProductName;
             ViewBag.BaseQuantity = info.BaseQuantity;
 
-            var existingIngredients = service.GetRecipeIngredients(recipeID); //Groups
-            var newIngredient = new RecipeIngredient { RecipeID = recipeID };
+            var existingIngredients = service.GetRecipeIngredients(recipeID.Value); //Groups
+            var newIngredient = new RecipeIngredient { RecipeID = recipeID.Value };
 
             return View(Tuple.Create(existingIngredients, newIngredient));
         }

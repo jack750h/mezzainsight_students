@@ -68,13 +68,15 @@
                 </div>
             </div>
 
-            <div class="d-flex justify-content-end my-3">
-                <button
-            </div>
+            @if (Model.Item1.Any())
+            {
+                <div class="d-flex justify-content-center my-3">
+                    <button class="btn btn-sitecolor">
+                        <i class="fa-solid fa-clipboard-list"></i> Check Ingredients
+                    </button>
+                </div>
 
-            <div style="overflow-y:scroll; height:60vh;">
-                @if (Model.Item1.Any())
-                {
+                <div class="mx-auto my-3" style="overflow-y:scroll; height:60vh;">
                     <table class="table table-light table-striped">
                         <tr>
                             <th>@Html.DisplayNameFor(m => m.Item1.First().GroupName)</th>
@@ -89,6 +91,7 @@
                                 <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Unit)</td>
                                 <td>
+                                    <p id="quantity"></p>
                                     <a href="@Url.Action("DeleteIngredient", "Recipe", new { recipeID = item.RecipeID, ingredientID = item.RecipeIngredientID })" class="btn btn-danger">
                                         <i class="fa-solid fa-times me-2"></i> Remove Ingredient
                                     </a>
@@ -96,12 +99,12 @@
                             </tr>
                         }
                     </table>
-                }
-                else
-                {
-                    <h2>There are no ingredients for this recipe!</h2>
-                }
-            </div>
+                </div>
+            }
+            else
+            {
+                <h4 class="text-center mt-3">There are no ingredients for this recipe!</h4>
+            }
         </div>
     </div>
 </div>

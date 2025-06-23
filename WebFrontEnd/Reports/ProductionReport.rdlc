@@ -83,22 +83,22 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>3.32903cm</Width>
+                  <Width>3.06445cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>3.42147cm</Width>
+                  <Width>3.10397cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>3.28964cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.69744cm</Width>
+                  <Width>3.09973cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.71915cm</Width>
+                  <Width>2.83041cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>5.09716cm</Width>
+                  <Width>3.74779cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -844,7 +844,7 @@
               <TablixMembers>
                 <TablixMember>
                   <TablixHeader>
-                    <Size>4.24625cm</Size>
+                    <Size>3.87583cm</Size>
                     <CellContents>
                       <Textbox Name="Textbox30">
                         <CanGrow>true</CanGrow>
@@ -926,7 +926,7 @@
                       <TablixMembers>
                         <TablixMember>
                           <TablixHeader>
-                            <Size>4.3924cm</Size>
+                            <Size>3.96907cm</Size>
                             <CellContents>
                               <Textbox Name="Textbox29">
                                 <CanGrow>true</CanGrow>
@@ -984,7 +984,7 @@
                       <TablixMembers>
                         <TablixMember>
                           <TablixHeader>
-                            <Size>4.24625cm</Size>
+                            <Size>3.87583cm</Size>
                             <CellContents>
                               <Textbox Name="SerialNo">
                                 <CanGrow>true</CanGrow>
@@ -1060,7 +1060,7 @@
                               <TablixMembers>
                                 <TablixMember>
                                   <TablixHeader>
-                                    <Size>4.3924cm</Size>
+                                    <Size>3.96907cm</Size>
                                     <CellContents>
                                       <Textbox Name="ProductName">
                                         <CanGrow>true</CanGrow>
@@ -1109,7 +1109,7 @@
                 </TablixMember>
                 <TablixMember>
                   <TablixHeader>
-                    <Size>4.24625cm</Size>
+                    <Size>3.87583cm</Size>
                     <CellContents>
                       <Textbox Name="Textbox4">
                         <CanGrow>true</CanGrow>
@@ -1189,7 +1189,7 @@
                       <TablixMembers>
                         <TablixMember>
                           <TablixHeader>
-                            <Size>4.3924cm</Size>
+                            <Size>3.96907cm</Size>
                             <CellContents>
                               <Textbox Name="Textbox16">
                                 <CanGrow>true</CanGrow>
@@ -1240,7 +1240,7 @@
             <Top>0.03528cm</Top>
             <Left>0.00001in</Left>
             <Height>2.72259cm</Height>
-            <Width>29.69254cm</Width>
+            <Width>29.48088cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1251,7 +1251,7 @@
         <Height>1.08578in</Height>
         <Style />
       </Body>
-      <Width>11.68999in</Width>
+      <Width>11.60666in</Width>
       <Page>
         <PageHeader>
           <Height>1.7056cm</Height>
@@ -1286,9 +1286,8 @@
               </Paragraphs>
               <rd:DefaultName>Textbox32</rd:DefaultName>
               <Top>0.01394in</Top>
-              <Left>11.7475cm</Left>
               <Height>0.96449cm</Height>
-              <Width>6.35971cm</Width>
+              <Width>29.48091cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1330,7 +1329,7 @@
               <Top>0.63528cm</Top>
               <Left>0.00003cm</Left>
               <Height>0.96449cm</Height>
-              <Width>29.69254cm</Width>
+              <Width>29.48088cm</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <Border>
@@ -1373,9 +1372,9 @@
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
               <Top>0.03541cm</Top>
-              <Left>23.51486cm</Left>
+              <Left>23.27674cm</Left>
               <Height>0.6cm</Height>
-              <Width>6.17771cm</Width>
+              <Width>6.20417cm</Width>
               <ZIndex>2</ZIndex>
               <Style>
                 <Border>

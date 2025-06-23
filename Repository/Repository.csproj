@@ -51,6 +51,7 @@
     <Compile Include="RecipeRepo.cs" />
     <Compile Include="SetupRepo.cs" />
     <Compile Include="ShippingRepo.cs" />
+    <Compile Include="ConsumptionRepo.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DAL\DAL.csproj">
