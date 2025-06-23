@@ -1,22 +1,21 @@
 ﻿@{
-    var error = TempData["Error"] as string;
-    var success = TempData["Success"] as string;
+    var tempError = TempData["Error"] as string;
+    var tempSuccess = TempData["Success"] as string;
 
-    if (!string.IsNullOrEmpty(error))
+    if (!string.IsNullOrEmpty(tempError))
     {
-        success = null;
+        tempSuccess = null;
     }
 }
 
-@if (!string.IsNullOrEmpty(error))
-{
-    <script>
+<script>
+    function errorMessage(error) {
         Swal.fire({
             toast: true,
             position: 'top-end',
             icon: 'error',
             iconColor: '#b52a2a',
-            title: '@error',
+            title: `${error}`,
             showConfirmButton: false,
             timer: 8000,
             timerProgressBar: true,
@@ -33,18 +32,15 @@
                 toast.addEventListener('mouseleave', Swal.resumeTimer);
             }
         });
-    </script>
-}
+    }
 
-@if (!string.IsNullOrEmpty(success))
-{
-    <script>
+    function successMessage(success) {
         Swal.fire({
             toast: true,
             position: 'top-end',
             icon: 'success',
             iconColor: '#218838',
-            title: '@success',
+            title: `${success}`,
             showConfirmButton: false,
             timer: 3500,
             timerProgressBar: true,
@@ -60,5 +56,19 @@
                 toast.addEventListener('mouseleave', Swal.resumeTimer);
             }
         });
+    }
+</script>
+
+@if (!string.IsNullOrEmpty(tempError))
+{
+    <script>
+        errorMessage("@tempError");
+    </script>
+}
+
+@if (!string.IsNullOrEmpty(tempSuccess))
+{
+    <script>
+        successMessage("@tempSuccess");
     </script>
 }

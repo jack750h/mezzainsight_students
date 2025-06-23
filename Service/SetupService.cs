@@ -129,7 +129,7 @@ namespace Service
             return repo.GetCategory(CategoryID);
         }
 
-        public bool CreateCategory(Category info)
+        public int CreateCategory(Category info)
         {
             return repo.CreateCategory(info);
         }

@@ -46,34 +46,33 @@
                                 <div class="row" style="margin: 0 auto;">
                                     <div class="col">
                                         <label class="d-block text-start py-2">Product ID</label>
-                                        @Html.EditorFor(model => model.ProductIDQuery, new { htmlAttributes = new { @class = "form-control search-text", @placeholder = "Product ID" } })
+                                        <input name="productID" type="text" class="form-control search-text" placeholder="Product ID"/>
                                     </div>
                                     <div class="col">
                                         <label class="d-block text-start py-2">Product Name</label>
-                                        @Html.EditorFor(model => model.ProductNameQuery, new { htmlAttributes = new { @class = "form-control search-text", @placeholder = "Product Name" } })
+                                        <input name="productName" type="text" class="form-control search-text" placeholder="Product Name" />
                                     </div>
                                 </div>
 
                                 <div class="row" style="margin: 0 auto;">
                                     <div class="col">
                                         <label class="d-block text-start py-2">Category</label>
-                                        @Html.DropDownList("CategoryQuery", new SelectList(ViewBag.Categories, "ProductCategoryID", "ProductCategory"), "-- Select a Category --", new { @class = "form-control", id = "catDropdown" })
                                     </div>
                                     <div class="col">
-                                        <label class="d-block text-start py-2">Enabled</label>
-                                        @Html.DropDownListFor(model => model.EnabledQuery,
-                                        new List<SelectListItem> {
-                                            new SelectListItem { Text = "Yes", Value = "Y" },
-                                            new SelectListItem { Text = "No", Value = "N" }
-                                        }, "-- Select a Status --", new { @class = "form-control search-text" })
+                                        <label class="d-block text-start py-2">Enabled?</label>
+                                        <select name="isEnabled" class="form-control search-text">
+                                            <option value="">-- Select a Status --</option>
+                                            <option value="Y">Yes</option>
+                                            <option value="N">No</option>
+                                        </select>
                                     </div>
                                 </div>
 
                                 <div class="d-flex justify-content-center mt-3" style="margin: 0 auto;">
-                                    <button type="submit" class="btn btn-sitecolor mx-2">
+                                    <button id="submitFilters" type="submit" class="btn btn-sitecolor mx-2">
                                         <i class="fas fa-search"></i><span class="d-none d-sm-inline-block ms-2">Search</span>
                                     </button>
-                                    <button id="clearFiltersBtn" type="button" class="btn btn-secondary mx-2">
+                                    <button id="clearFilters" type="button" class="btn btn-secondary mx-2">
                                         <i class="fas fa-broom"></i><span class="d-none d-sm-inline-block ms-2">Clear Filters</span>
                                     </button>
                                 </div>
@@ -83,116 +82,57 @@
                 </div>
             </div>
 
+            <div id="row-loader-icon" class="loader mx-auto p-2"></div>
 
-            <div class="card">
+            <div id="product-list-div" class="card">
                 <div style="max-height: 62vh;" class="overflow-scroll">
-                    <table id="productsTable" class="table table-striped">
+                    <table class="table table-striped">
                         <thead class="sticky-top">
                             <tr>
                                 <th class="sortable" data-sort="number">
-                                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductID)
-                                    <span class="sort-icon"></span>
+                                    Product ID
+                                    @*<span class="sort-icon"></span>*@
                                 </th>
                                 <th class="sortable" data-sort="string">
-                                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductName)
-                                    <span class="sort-icon"></span>
+                                    Product Name
+                                    @*<span class="sort-icon"></span>*@
                                 </th>
                                 <th class="sortable" data-sort="string">
-                                    @Html.DisplayNameFor(model => model.DisplayProduct.CategoryName)
-                                    <span class="sort-icon"></span>
+                                    Category
+                                    @*<span class="sort-icon"></span>*@
                                 </th>
                                 <th class="sortable" data-sort="string">
-                                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductCode)
-                                    <span class="sort-icon"></span>
+                                    Product Code
+                                    @*<span class="sort-icon"></span>*@
                                 </th>
                                 <th class="sortable" data-sort="string">
-                                    @Html.DisplayNameFor(model => model.DisplayProduct.TypeName)
-                                    <span class="sort-icon"></span>
+                                    Type
+                                    @*<span class="sort-icon"></span>*@
                                 </th>
                                 <th class="sortable" data-sort="number">
-                                    @Html.DisplayNameFor(model => model.DisplayProduct.BBD)
-                                    <span class="sort-icon"></span>
+                                    Best Before Date (in Days)
+                                    @*<span class="sort-icon"></span>*@
                                 </th>
                                 <th class="sortable" data-sort="number">
-                                    @Html.DisplayNameFor(model => model.DisplayProduct.Tare)
-                                    <span class="sort-icon"></span>
+                                    Tare
+                                    @*<span class="sort-icon"></span>*@
                                 </th>
                                 <th class="sortable" data-sort="string">
-                                    @Html.DisplayNameFor(model => model.DisplayProduct.GroupType)
-                                    <span class="sort-icon"></span>
+                                    Group Type
+                                    @*<span class="sort-icon"></span>*@
                                 </th>
                                 <th class="sortable" data-sort="string">
-                                    @Html.DisplayNameFor(model => model.DisplayProduct.Allergen)
-                                    <span class="sort-icon"></span>
+                                    Allergens
+                                    @*<span class="sort-icon"></span>*@
                                 </th>
                                 <th class="sortable" data-sort="boolean">
-                                    @Html.DisplayNameFor(model => model.DisplayProduct.Enabled)
-                                    <span class="sort-icon"></span>
+                                    Enabled?
+                                    @*<span class="sort-icon"></span>*@
                                 </th>
                                 <th></th>
                             </tr>
                         </thead>
-                        <tbody>
-                            @foreach (var item in Model.Products)
-                            {
-                                <tr>
-                                    <td>@Html.DisplayFor(modelItem => item.ProductID)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ProductName)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.CategoryName)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.ProductCode)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.TypeName)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.BBD)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.Tare)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.GroupType)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.Allergen)</td>
-                                    <td>
-                                        @if (item.Enabled)
-                                        {
-                                            <i class="fas fa-check fa-lg text-success" title="Yes"></i>
-                                        }
-                                        else
-                                        {
-                                            <i class="fas fa-times fa-lg text-danger" title="No"></i>
-                                        }
-                                    </td>
-                                    <td style="position: sticky; right: 0;">
-                                        <div class="d-flex flex-row gap-1 z-3">
-                                            @if (item.Enabled)
-                                            {
-                                                <a href="@Url.Action("EnableDisableProduct", new { productID = item.ProductID, enableDisable = !item.Enabled })"
-                                                   class="btn btn-sm btn-danger"
-                                                   title="Disable Product"
-                                                   data-toggle="tooltip">
-                                                    <i class="fas fa-ban"></i>
-                                                </a>
-                                            }
-                                            else
-                                            {
-                                                <a href="@Url.Action("EnableDisableProduct", new { productID = item.ProductID, enableDisable = !item.Enabled })"
-                                                   class="btn btn-sm btn-success"
-                                                   title="Enable Product"
-                                                   data-toggle="tooltip">
-                                                    <i class="fas fa-check"></i>
-                                                </a>
-                                            }
-                                            <a href="@Url.Action("EditProduct", new { productID = item.ProductID })"
-                                               class="btn btn-sm btn-warning"
-                                               title="Product Details / Edit"
-                                               data-toggle="tooltip">
-                                                <i class="fa-solid fa-pen-to-square"></i>
-                                            </a>
-                                            @*<a href="@Url.Action("DeleteProduct", new { productID = item.ProductID })"
-                                               class="btn btn-sm btn-danger"
-                                               title="Delete Product"
-                                               data-toggle="tooltip"
-                                               onclick="return confirm(`Are you sure you'd like to delete @(item.ProductName)?`)">
-                                                <i class="fas fa-trash"></i>
-                                            </a>*@
-                                        </div>
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
+                        <tbody id="product-list"></tbody>
                     </table>
                 </div>
             </div>
@@ -200,119 +140,215 @@
     </div>
 </div>
 
-<style>
-    .sortable {
-        cursor: pointer;
-        position: relative;
-    }
-
-    .sort-icon::after {
-        content: '↕';
-        margin-left: 5px;
-        opacity: 0.3;
-    }
-
-    .sorting-asc .sort-icon::after {
-        content: '↑';
-        opacity: 1;
-    }
-
-    .sorting-desc .sort-icon::after {
-        content: '↓';
-        opacity: 1;
-    }
-</style>
-
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const table = document.getElementById('productsTable');
-        const headers = table.querySelectorAll('th.sortable');
+    $(document).ready(function () {
+        var productList;
 
-        headers.forEach(header => {
-            header.addEventListener('click', function () {
-                const sortType = this.getAttribute('data-sort');
-                const columnIndex = Array.from(this.parentElement.children).indexOf(this);
+        console.log("jQuery loaded");
 
-                // Toggle sort direction
-                const isAscending = !this.classList.contains('sorting-asc');
+        $('#product-list-div').hide();
 
-                // Remove sorting classes from all headers
-                headers.forEach(h => {
-                    h.classList.remove('sorting-asc', 'sorting-desc');
-                });
+        function fetchRows(id = null, name = null, enabled = null) {
+            var params = {
+                productID: id?.trim() || null,
+                productName: name?.trim(),
+                enabled: enabled?.trim() || null,
+            };
 
-                // Add sorting class to clicked header
-                this.classList.add(isAscending ? 'sorting-asc' : 'sorting-desc');
-
-                // Get table rows and convert to array for sorting
-                const tbody = table.querySelector('tbody');
-                const rows = Array.from(tbody.querySelectorAll('tr'));
-
-                // Sort rows
-                rows.sort((a, b) => {
-                    let aValue = a.children[columnIndex].textContent.trim();
-                    let bValue = b.children[columnIndex].textContent.trim();
-
-                    switch (sortType) {
-                        case 'number':
-                            aValue = parseFloat(aValue) || 0;
-                            bValue = parseFloat(bValue) || 0;
-
-                            console.log(aValue);
-                            console.log(bValue);
-
-                            break;
-                        case 'date':
-                            aValue = new Date(aValue);
-                            bValue = new Date(bValue);
-
-                            console.log(aValue);
-                            console.log(bValue);
-
-                            break;
-                        case 'boolean':
-                            aValue = aValue.toLowerCase() === 'true';
-                            bValue = bValue.toLowerCase() === 'true';
-
-                            console.log(aValue);
-                            console.log(bValue);
-
-                            break;
-                        default: // string
-                            aValue = aValue.toLowerCase();
-                            bValue = bValue.toLowerCase();
-
-                            console.log(aValue);
-                            console.log(bValue);
-                    }
-
-                    if (aValue < bValue) return isAscending ? -1 : 1;
-                    if (aValue > bValue) return isAscending ? 1 : -1;
-                    return 0;
-                });
-
-                // Re-append sorted rows
-                rows.forEach(row => tbody.appendChild(row));
+            return $.ajax({
+                type: 'GET',
+                url: '@Url.Action("LoadProductList", "Setup")',
+                data: params,
+                beforeSend: function () {
+                    $('#product-list-div').hide();
+                    $('#row-loader-icon').show();
+                },
+                complete: function () {
+                    $('#row-loader-icon').hide();
+                    $('#product-list-div').show();
+                }
             });
+        };
+
+        fetchRows().then(function (products) {
+            products.forEach((product) => {
+                renderProductRow(product, false);
+            });
+            $('[data-toggle="tooltip"]').tooltip({
+                trigger: 'hover'
+            });
+        }).catch(function (error) {
+            errorMessage("Failed to fetch products.")
+            console.log(error);
         });
-    });
-</script>
 
-<script>
-    var clearFiltersBtn = document.querySelector("#clearFiltersBtn");
+        function renderProductRow(product) {
+            var row = $("<tr>", {
+                id: `row-product-${product.ProductID}`
+            });
 
-    function clearFilters() {
-        var searchTextInputs = document.querySelectorAll(".search-text");
-        var categoryDropdown = document.querySelector("#catDropdown");
+            $("<td>").html(product.ProductID).appendTo(row);
+            $("<td>").html(product.ProductName).appendTo(row);
+            $("<td>").html(product.CategoryName).appendTo(row);
+            $("<td>").html(product.ProductCode).appendTo(row);
+            $("<td>").html(product.TypeName).appendTo(row);
+            $("<td>").html(product.BBD).appendTo(row);
+            $("<td>").html(product.Tare).appendTo(row);
+            $("<td>").html(product.GroupType).appendTo(row);
+            $("<td>").html(product.Allergen).appendTo(row);
 
-        for (input of searchTextInputs) {
-            input.value = "";
+            var iconTd = $("<td>").attr("id", `td-isenabled-${product.ProductID}`).appendTo(row);
+            changeEnableIcon(iconTd, !product.Enabled);
+
+            var buttonTd = $("<td>").addClass("button-td").appendTo(row);
+            var flexDiv = $("<div>").addClass("d-flex flex-row gap-1 z-3").appendTo(buttonTd);
+
+            createEnableButton(flexDiv, product.Enabled, product.ProductID, product.ProductName);
+            createEditButton(flexDiv, product.ProductID);
+
+            $("#product-list").append(row);
         }
 
-        categoryDropdown.value = null;
+        $(document).on("click", ".btn-enable-disable", function (e) {
+            e.preventDefault();
 
-        searchForm.submit();
-    }
+            var btn = $(this);
+            var id = btn.data("productid");
+            var name = btn.data("productname");
+            var isEnabled = btn.data("isenabled");
+            var td = $(`#td-isenabled-${id}`);
 
-    clearFiltersBtn.addEventListener("click", clearFilters)
+            var formData = new FormData();
+            formData.append("productID", id);
+            formData.append("enableDisable", !isEnabled);
+
+            $.ajax({
+                type: 'PUT',
+                url: '@Url.Action("EnableDisableProduct", "Setup")',
+                contentType: false,
+                processData: false,
+                cache: false,
+                data: formData,
+                success: function () {
+                    isEnabled = !isEnabled;
+
+                    btn.data("isenabled", isEnabled);
+                    changeEnableButton(btn, isEnabled);
+                    changeEnableIcon(td, !isEnabled);
+
+                    successMessage(`Product #${id}: ${name} was successfully ${isEnabled ? 'enabled' : 'disabled'}!`);
+                },
+                error: function (response) {
+                    errorMessage(`Failed to ${isEnabled ? 'disable' : 'enable'} Product #${id}: ${name}.`);
+                    console.log(response);
+                }
+            });
+        });
+
+        function changeEnableIcon(td, enable) {
+            var icon = $("<i>").addClass("fas fa-lg");
+            icon.addClass(!enable ? "fa-check" : "fa-times");
+            td.empty()
+                .removeClass('text-success text-danger')
+                .addClass(!enable ? 'text-success' : 'text-danger')
+                .append(icon);
+        }
+
+        function createEnableButton(div, enable, productID, productName) {
+            var btn = $("<button>", {
+                type: "button",
+                class: `btn btn-sm btn-enable-disable`,
+                id: `btn-enable-disable-${productID}`,
+                "data-productid": productID,
+                "data-productname": productName,
+                "data-isenabled": enable,
+                "data-toggle": "tooltip",
+                title: enable ? "Disable" : "Enable"
+            });
+
+            changeEnableButton(btn, enable)
+
+            btn.appendTo(div);
+        }
+
+        function changeEnableButton(btn, enable) {
+            var icon = $("<i>").addClass("fas");
+            icon.addClass(!enable ? "fa-check" : "fa-ban");
+            btn.empty()
+                .removeClass('btn-success btn-danger')
+                .addClass(!enable ? 'btn-success' : 'btn-danger')
+                .append(icon)
+                .attr("title", !enable ? "Enable" : "Disable")
+                .attr("data-bs-original-title", !enable ? "Enable" : "Disable");
+        }
+
+        function createEditButton(div, productID) {
+            var url = `/Setup/EditProduct?productID=${productID}`;
+
+            var btn = $("<a>", {
+                href: url,
+                class: `btn btn-sm btn-warning btn-edit`,
+                id: `btn-edit-${productID}`,
+                "data-productID": productID,
+                "data-toggle": "tooltip",
+                title: "Edit / Details"
+            });
+
+            var icon = $("<i>").addClass("fas fa-pen-to-square");
+            icon.appendTo(btn);
+
+            btn.appendTo(div);
+        }
+
+        function createDeleteButton(div, productID, productName) {
+            var btn = $("<button>", {
+                type: "button",
+                class: `btn btn-sm btn-danger btn-delete`,
+                id: `btn-edit-${productID}`,
+                "data-productid": productID,
+                "data-productname": productName,
+                "data-toggle": "tooltip",
+                title: "Delete"
+            });
+
+            var icon = $("<i>").addClass("fas fa-trash");
+            icon.appendTo(btn);
+
+            btn.appendTo(div);
+        }
+
+        function applyFilters() {
+            let idFilter = $('input[name="productID"]').val().toLowerCase();
+            let nameFilter = $('input[name="productName"]').val().toLowerCase();
+            let enabledFilter = $('select[name="isEnabled"]').val();
+
+            $('#product-list').empty();
+
+            fetchRows(idFilter, nameFilter, enabledFilter).then(function (products) {
+                products.forEach(renderProductRow);
+                $('[data-toggle="tooltip"]').tooltip({
+                    trigger: 'hover'
+                });
+            }).catch(function (error) {
+                errorMessage("Failed to fetch products.")
+                console.log(error);
+            });
+        }
+
+        $('#submitFilters').on('click', function (e) {
+            e.preventDefault();
+            applyFilters();
+
+            $('#filterModal').modal('hide');
+        });
+
+        $('#clearFilters').on('click', function (e) {
+            $('.search-text').val('');
+
+            e.preventDefault();
+            applyFilters();
+
+            $('#filterModal').modal('hide');
+        })
+    });
 </script>

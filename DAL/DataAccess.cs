@@ -82,12 +82,14 @@ namespace DAL
 
         private static void UnloadParms(List<ParmStruct> parms, SqlCommand cmd)
         {
-            if (parms != null)
+            if (parms == null) return;
+
+            for (int i = 0; i < parms.Count; i++)
             {
-                for (int i = 0; i <= parms.Count - 1; i++)
+                ParmStruct p = parms[i];
+                if (cmd.Parameters.Contains(p.Name))
                 {
-                    ParmStruct p = parms[i];
-                    p.Value = cmd.Parameters[i].Value;
+                    p.Value = cmd.Parameters[p.Name].Value;
                     parms[i] = p;
                 }
             }

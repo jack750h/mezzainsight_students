@@ -1,4 +1,5 @@
-﻿using Microsoft.ReportingServices.ReportProcessing.OnDemandReportObjectModel;
+﻿using Microsoft.ReportingServices.RdlExpressions.ExpressionHostObjectModel;
+using Microsoft.ReportingServices.ReportProcessing.OnDemandReportObjectModel;
 using Model;
 using Service;
 using System;
@@ -14,7 +15,7 @@ using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
-    [AllUsersAuthorize]
+    //[AllUsersAuthorize]
     public class SetupController : Controller
     {
         private readonly SetupService service = new SetupService();
@@ -397,41 +398,42 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ListProduct(int? productIDQuery, string productNameQuery, int? categoryQuery, string enabledQuery)
         {
-            var products = service.GetProducts();
+            return View();
+            //var products = service.GetProducts();
 
-            if (productIDQuery != null)
-            {
-                products = products.Where(prod => prod.ProductID == productIDQuery).ToList();
-            }
+            //if (productIDQuery != null)
+            //{
+            //    products = products.Where(prod => prod.ProductID == productIDQuery).ToList();
+            //}
 
-            if (!string.IsNullOrWhiteSpace(productNameQuery))
-            {
-                products = products.Where(prod => prod.ProductName.ToLower().Contains(productNameQuery.ToLower())).ToList();
-            }
+            //if (!string.IsNullOrWhiteSpace(productNameQuery))
+            //{
+            //    products = products.Where(prod => prod.ProductName.ToLower().Contains(productNameQuery.ToLower())).ToList();
+            //}
 
-            if (categoryQuery != null)
-            {
-                products = products.Where(prod => prod.ProductCategory == categoryQuery).ToList();
-            }
+            //if (categoryQuery != null)
+            //{
+            //    products = products.Where(prod => prod.ProductCategory == categoryQuery).ToList();
+            //}
 
-            if (!string.IsNullOrWhiteSpace(enabledQuery))
-            {
-                products = products.Where(prod => prod.Enabled == (enabledQuery == "Y")).ToList();
-            }
+            //if (!string.IsNullOrWhiteSpace(enabledQuery))
+            //{
+            //    products = products.Where(prod => prod.Enabled == (enabledQuery == "Y")).ToList();
+            //}
 
-            ProductListVM vm = new ProductListVM()
-            {
-                ProductIDQuery = productIDQuery,
-                ProductNameQuery = productNameQuery,
-                CategoryQuery = categoryQuery,
-                EnabledQuery = enabledQuery,
+            //ProductListVM vm = new ProductListVM()
+            //{
+            //    ProductIDQuery = productIDQuery,
+            //    ProductNameQuery = productNameQuery,
+            //    CategoryQuery = categoryQuery,
+            //    EnabledQuery = enabledQuery,
 
-                Products = products
-            };
+            //    Products = products
+            //};
 
-            ViewBag.Categories = service.GetCategorys().OrderBy(o => o.ProductCategory);
+            //ViewBag.Categories = service.GetCategorys().OrderBy(o => o.ProductCategory);
 
-            return View(vm);
+            //return View(vm);
         }
 
         public ActionResult CreateProduct()
@@ -544,6 +546,48 @@ namespace WebFrontEnd.Controllers
             return RedirectToAction("ListProduct");
         }
 
+        [HttpGet]
+        public JsonResult LoadProductList(int? productID, string productName, char? enabled)
+        {
+            var products = service.GetProducts();
+
+            if (productID != null)
+            {
+                products = products.Where(p => p.ProductID == productID.Value).ToList();
+            }
+
+            if (productName != null && productName.Trim().Length > 0)
+            {
+                products = products.Where(p => p.ProductName.ToLower().Contains(productName.ToLower())).ToList();
+            }
+
+            if (enabled != null)
+            {
+                products = products.Where(p => p.Enabled == (enabled.ToString().ToLower() == "y")).ToList();
+            }
+
+            return Json(products, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPut]
+        public JsonResult EnableDisableProduct(int productID, bool enableDisable)
+        {
+            if (service.EnableDisableProduct(productID, enableDisable))
+            {
+                var _product = service.GetProduct(productID);
+                return Json(_product);
+            }
+
+            var errorResponse = new
+            {
+                Success = false,
+                Message = "Failed to update product status."
+            };
+
+            Response.StatusCode = 500;
+            return Json(errorResponse, JsonRequestBehavior.AllowGet);
+        }
+
         #endregion
 
         #region Category
@@ -552,33 +596,33 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
-        public ActionResult CreateCategory()
-        {
-            ViewBag.ProdCategory = lookups.GetProductCategorys();
-            return View(new Category());
-        }
+        //public ActionResult CreateCategory()
+        //{
+        //    ViewBag.ProdCategory = lookups.GetProductCategorys();
+        //    return View(new Category());
+        //}
 
-        [HttpPost]
-        public ActionResult CreateCategory(Category info)
-        {
-            ViewBag.Category = lookups.GetProductCategorys();
-
-
-            if (string.IsNullOrEmpty(info.ProductCategory) || string.IsNullOrWhiteSpace(info.ProductCategory) || info.ProductCategory.Length > 50)
-            {
-                ViewBag.Msg = "Category Name is required.";
-                return View(info);
-            }
+        //[HttpPost]
+        //public ActionResult CreateCategory(Category info)
+        //{
+        //    ViewBag.Category = lookups.GetProductCategorys();
 
 
-            if (!service.CreateCategory(info))
-            {
-                ViewBag.Msg = "There was a problem saving that Category, please try again or contact your system administrators.";
-                return View(info);
-            }
+        //    if (string.IsNullOrEmpty(info.ProductCategory) || string.IsNullOrWhiteSpace(info.ProductCategory) || info.ProductCategory.Length > 50)
+        //    {
+        //        ViewBag.Msg = "Category Name is required.";
+        //        return View(info);
+        //    }
 
-            return RedirectToAction("ListCategory");
-        }
+
+        //    if (!service.CreateCategory(info))
+        //    {
+        //        ViewBag.Msg = "There was a problem saving that Category, please try again or contact your system administrators.";
+        //        return View(info);
+        //    }
+
+        //    return RedirectToAction("ListCategory");
+        //}
 
         public ActionResult EditCategory(int? CategoryID)
         {
@@ -633,6 +677,27 @@ namespace WebFrontEnd.Controllers
             var categories = service.GetCategorys();
 
             return Json(categories, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        public ActionResult CreateCategory(Category category)
+        {
+            if (!ModelState.IsValid)
+            {
+                Response.StatusCode = 500;
+                return PartialView("_CreateCategoryForm", category);
+            }
+
+            category.Enabled = true;
+
+            int newCategoryID = service.CreateCategory(category);
+            if (newCategoryID != -1)
+            {
+                category.ProductCategoryID = newCategoryID;
+                return Json(new { success = true, category });
+            }
+
+            return Json(new { success = false });
         }
 
         [HttpPut]

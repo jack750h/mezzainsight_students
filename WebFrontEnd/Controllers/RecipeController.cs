@@ -1,4 +1,4 @@
-﻿using Model;
+using Model;
 using Service;
 using System;
 using System.Collections.Generic;
@@ -132,6 +132,7 @@ namespace WebFrontEnd.Controllers
             service.DeleteIngredient(ingredientID);
 
             ViewBag.Groups = setupService.GetGroups();
+            ViewBag.Products = setupService.GetProducts();
             ViewBag.UnitTypes = service.GetUnitTypes();
             ViewBag.RecipeID = recipeID;
             Recipe info = service.GetRecipe(recipeID);

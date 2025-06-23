@@ -7,22 +7,22 @@ using System.Threading.Tasks;
 
 namespace Types
 {
-    public struct ParmStruct
+    public class ParmStruct
     {
-        public ParmStruct(string name, SqlDbType dataType, int size, object value, ParameterDirection direction)
+        public string Name { get; set; }
+        public SqlDbType DataType { get; set; }
+        public int Size { get; set; }
+        public object Value { get; set; }
+        public ParameterDirection Direction { get; set; }
+
+        public ParmStruct(string name, SqlDbType type, int size, object value, ParameterDirection direction)
         {
             Name = name;
-            Value = value;
+            DataType = type;
             Size = size;
-            DataType = dataType;
+            Value = value;
             Direction = direction;
         }
-
-        public string Name;
-        public object Value;
-        public int Size;
-        public SqlDbType DataType;
-        public ParameterDirection Direction;
     }
 
     public enum ErrorType

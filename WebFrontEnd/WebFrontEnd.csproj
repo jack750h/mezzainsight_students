@@ -415,6 +415,7 @@
     <Content Include="Views\Inventory\RawInventoryReport.cshtml" />
     <Content Include="Views\Inventory\ProducedInventoryReport.cshtml" />
     <Content Include="Views\Shipping\ScannedOrderItemsReport.cshtml" />
+    <Content Include="Views\Setup\_CreateCategoryForm.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
