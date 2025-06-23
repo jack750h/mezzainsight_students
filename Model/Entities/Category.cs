@@ -12,7 +12,8 @@ namespace Model
         [Display(Name = "Category ID")]
         public int ProductCategoryID { get; set; }
 
-        [Display(Name = "Category")]
+        [Required]
+        [Display(Name = "Category Name")]
         public string ProductCategory { get; set; }
         public bool Enabled { get; set; }
         [Display(Name = "Product Count")]

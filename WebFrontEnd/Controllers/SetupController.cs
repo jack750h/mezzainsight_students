@@ -596,33 +596,33 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
-        public ActionResult CreateCategory()
-        {
-            ViewBag.ProdCategory = lookups.GetProductCategorys();
-            return View(new Category());
-        }
+        //public ActionResult CreateCategory()
+        //{
+        //    ViewBag.ProdCategory = lookups.GetProductCategorys();
+        //    return View(new Category());
+        //}
 
-        [HttpPost]
-        public ActionResult CreateCategory(Category info)
-        {
-            ViewBag.Category = lookups.GetProductCategorys();
-
-
-            if (string.IsNullOrEmpty(info.ProductCategory) || string.IsNullOrWhiteSpace(info.ProductCategory) || info.ProductCategory.Length > 50)
-            {
-                ViewBag.Msg = "Category Name is required.";
-                return View(info);
-            }
+        //[HttpPost]
+        //public ActionResult CreateCategory(Category info)
+        //{
+        //    ViewBag.Category = lookups.GetProductCategorys();
 
 
-            if (!service.CreateCategory(info))
-            {
-                ViewBag.Msg = "There was a problem saving that Category, please try again or contact your system administrators.";
-                return View(info);
-            }
+        //    if (string.IsNullOrEmpty(info.ProductCategory) || string.IsNullOrWhiteSpace(info.ProductCategory) || info.ProductCategory.Length > 50)
+        //    {
+        //        ViewBag.Msg = "Category Name is required.";
+        //        return View(info);
+        //    }
 
-            return RedirectToAction("ListCategory");
-        }
+
+        //    if (!service.CreateCategory(info))
+        //    {
+        //        ViewBag.Msg = "There was a problem saving that Category, please try again or contact your system administrators.";
+        //        return View(info);
+        //    }
+
+        //    return RedirectToAction("ListCategory");
+        //}
 
         public ActionResult EditCategory(int? CategoryID)
         {
@@ -677,6 +677,27 @@ namespace WebFrontEnd.Controllers
             var categories = service.GetCategorys();
 
             return Json(categories, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        public ActionResult CreateCategory(Category category)
+        {
+            if (!ModelState.IsValid)
+            {
+                Response.StatusCode = 500;
+                return PartialView("_CreateCategoryForm", category);
+            }
+
+            category.Enabled = true;
+
+            int newCategoryID = service.CreateCategory(category);
+            if (newCategoryID != -1)
+            {
+                category.ProductCategoryID = newCategoryID;
+                return Json(new { success = true, category });
+            }
+
+            return Json(new { success = false });
         }
 
         [HttpPut]

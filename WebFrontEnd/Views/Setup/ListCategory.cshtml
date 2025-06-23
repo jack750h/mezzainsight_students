@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Model.Category>
+﻿@model Model.Category
 
 @{
     ViewBag.Title = "List Categories";
@@ -17,7 +17,7 @@
 
             <div class="position-relative d-flex flex-row justify-content-start mb-3">
                 <div>
-                    <a href="@Url.Action("CreateCategory", "Setup")" class="btn btn-sitecolor" data-toggle="tooltip" title="Create New Category">
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#createCategoryModal" class="btn btn-sitecolor" data-toggle="tooltip" title="Create New Category">
                         <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
                     </a>
                 </div>
@@ -26,7 +26,7 @@
             <div id="row-loader-icon" class="loader mx-auto p-2"></div>
 
             <div id="category-list-div" class="card">
-                <div style="max-height: 62vh;" class="overflow-scroll">
+                <div id="category-list-scroll" style="max-height: 62vh;" class="overflow-scroll">
                     <table class="table table-light table-striped">
                         <thead class="sticky-top">
                             <tr>
@@ -53,6 +53,22 @@
     </div>
 </div>
 
+<div class="modal fade" id="createCategoryModal" tabindex="-1" aria-labelledby="createCategoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createCategoryModalLabel">
+                    <i class="fas fa-filter me-2 sitecolor"></i><b>Create Category</b>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="createCategoryFormContainer" class="modal-body">
+                @Html.Partial("_CreateCategoryForm", Model)
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
     $(document).ready(function () {
         console.log("jQuery loaded");
@@ -74,14 +90,17 @@
         };
 
         fetchRows().then(function (categories) {
-            categories.forEach(renderCategoryRow);
+            categories.forEach((category) => {
+                renderCategoryRow(category, false);
+            });
         }).catch(function (error) {
             console.log(error);
         });
 
-        function renderCategoryRow(category) {
+        function renderCategoryRow(category, highlight) {
             var row = $("<tr>", {
-                id: `row-category-${category.ProductCategoryID}`
+                id: `row-category-${category.ProductCategoryID}`,
+                class: highlight ? "table-primary" : ""
             });
 
             $("<td>").html(category.ProductCategoryID).appendTo(row);
@@ -248,5 +267,41 @@
 
             btn.appendTo(div);
         }
+
+        $(document).on('click', '#createCategoryBtn', function (e) {
+            e.preventDefault();
+
+            var form = $("#createCategoryForm");
+            var serialized = form.serialize();
+            var data = new URLSearchParams(serialized);
+
+            var newCategoryName = data.get("ProductCategory");
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("CreateCategory", "Setup")',
+                data: serialized,
+                success: function (response) {
+                    successMessage(`New Category: ${newCategoryName} was successfully created!`);
+                    $('.create-form-text').val('');
+
+                    $('#createCategoryModal').modal('hide');
+                    renderCategoryRow(response.category, true);
+
+                    var scrollDiv = $('#category-list-scroll');
+                    scrollDiv.scrollTop(scrollDiv.prop("scrollHeight"));
+                },
+                error: function (response) {
+                    if (response.status === 500) {
+                        console.log(response.responseText);
+                        $("#createCategoryFormContainer").html(response.responseText);
+                        $.validator.unobtrusive.parse("#createCategoryForm");
+                    } else {
+                        errorMessage("Failed to create Category.");
+                        console.log(response);
+                    }
+                }
+            });
+        })
     });
 </script>

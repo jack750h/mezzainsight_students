@@ -378,15 +378,19 @@ namespace Repository
             return PopulateCategoryObj(dt.Rows[0]);
         }
 
-        public bool CreateCategory(Category info)
+        public int CreateCategory(Category info)
         {
+            var _categoryIDOutput = new ParmStruct("@NewCategoryID", SqlDbType.Int, 0, null, ParameterDirection.Output);
+
             List<ParmStruct> parms = new List<ParmStruct>
             {
+                _categoryIDOutput,
                 new ParmStruct("@ProductCategory", SqlDbType.VarChar, 50, info.ProductCategory, ParameterDirection.Input),
-
             };
 
-            return db.SendData("spCreateCategory", parms) > 0;
+            db.SendData("spCreateCategory", parms);
+
+            return _categoryIDOutput.Value != DBNull.Value ? (int)_categoryIDOutput.Value : -1;
         }
 
         public bool EnableDisableCategory(int categoryID, bool enableDisable)

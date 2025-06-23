@@ -171,7 +171,9 @@
         };
 
         fetchRows().then(function (products) {
-            products.forEach(renderProductRow);
+            products.forEach((product) => {
+                renderProductRow(product, false);
+            });
             $('[data-toggle="tooltip"]').tooltip({
                 trigger: 'hover'
             });
@@ -349,23 +351,4 @@
             $('#filterModal').modal('hide');
         })
     });
-</script>
-
-<script>
-    var clearFiltersBtn = document.querySelector("#clearFilters");
-
-    function clearFilters() {
-        var searchTextInputs = document.querySelectorAll(".search-text");
-        var categoryDropdown = document.querySelector("#catDropdown");
-
-        for (input of searchTextInputs) {
-            input.value = "";
-        }
-
-        //categoryDropdown.value = null;
-
-        searchForm.submit();
-    }
-
-    clearFiltersBtn.addEventListener("click", clearFilters)
 </script>
