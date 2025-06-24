@@ -354,6 +354,7 @@
     </Compile>
     <Compile Include="Models\InventoryFilterViewModel.cs" />
     <Compile Include="Models\GroupingListVM.cs" />
+    <Compile Include="Models\OrderWithItemsVM.cs" />
     <Compile Include="Models\ProductListVM.cs" />
     <Compile Include="Models\LoginFilterViewModel.cs" />
     <Compile Include="Models\LoginEditViewModel.cs" />
@@ -423,6 +424,7 @@
     <Content Include="Views\Consumption\ConsumptionReport.cshtml" />
     <Content Include="Views\Shipping\ListOrders.cshtml" />
     <Content Include="Views\Shipping\_CreateOrderForm.cshtml" />
+    <Content Include="Views\Shipping\ViewOrderDetails.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

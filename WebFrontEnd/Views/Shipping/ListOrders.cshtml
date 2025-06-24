@@ -204,5 +204,43 @@
                 .attr("title", !complete ? "Mark as Complete" : "Mark as Incomplete")
                 .attr("data-bs-original-title", !complete ? "Mark as Complete" : "Mark as Incomplete");
         }
+
+        $(document).on('click', '#createOrderBtn', function (e) {
+            e.preventDefault();
+
+            var form = $("#createOrderForm");
+            var serialized = form.serialize();
+            var data = new URLSearchParams(serialized);
+
+            //var newCategoryName = data.get("Order");
+
+            console.log(data);
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("CreateOrder", "Shipping")',
+                data: serialized,
+                success: function (response) {
+                    successMessage(`New Order was successfully created!`);
+                    $('.create-form-text').val('');
+                    $('.create-form-dropdown').val(null);
+
+                    $('#createOrderModal').modal('hide');
+
+                    var scrollDiv = $('#order-list-scroll');
+                    scrollDiv.scrollTop(scrollDiv.prop("scrollHeight"));
+                },
+                error: function (response) {
+                    if (response.status === 500) {
+                        console.log(response.responseText);
+                        $("#createOrderFormContainer").html(response.responseText);
+                        $.validator.unobtrusive.parse("#createOrderForm");
+                    } else {
+                        errorMessage("Failed to create Order.");
+                        console.log(response);
+                    }
+                }
+            });
+        })
     });
 </script>

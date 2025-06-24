@@ -29,9 +29,19 @@ namespace Service
             return repo.GetOrder(orderID);
         }
 
+        public List<OrderItemInfo> GetOrderItemsFromOrder(int orderID)
+        {
+            return repo.GetOrderItemsFromOrder(orderID);
+        }
+
         public bool CompleteIncompleteOrder(int orderID, bool completeIncomplete)
         {
             return repo.CompleteIncompleteOrder(orderID, completeIncomplete);
+        }
+
+        public int CreateOrder(OrderHeader order)
+        {
+            return repo.CreateOrder(order);
         }
     }
 }
