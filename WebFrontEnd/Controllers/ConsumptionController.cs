@@ -81,7 +81,7 @@ namespace WebFrontEnd.Controllers
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ConsumptionReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ConsumptionInfo", info));
             ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
-            ReportParameter reportName = new ReportParameter("reportName", "Consumption");
+            ReportParameter reportName = new ReportParameter("reportName", "Batch / Consumption");
             reportViewer.LocalReport.SetParameters(genDateTime);
             reportViewer.LocalReport.SetParameters(reportName);
 

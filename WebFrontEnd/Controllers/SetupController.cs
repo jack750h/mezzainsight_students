@@ -384,16 +384,21 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ProductLoadToScales()
         {
-            if (service.LoadProdToScales())
+            try
             {
-                TempData["Success"] = "All products were loaded to scales!";
-            }
-            else
-            {
-                TempData["Error"] = "Failed to load all products to scales.";
-            }
+                service.LoadProdToScales();
 
-            return RedirectToAction("ListProduct");
+                TempData["Success"] = "Products loaded to scales successfully.";
+                return RedirectToAction("ListProduct");
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem loading the products to scales, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+                return RedirectToAction("ListProduct");
+            }
         }
 
         public ActionResult ListProduct(int? productIDQuery, string productNameQuery, int? categoryQuery, string enabledQuery)
@@ -567,6 +572,14 @@ namespace WebFrontEnd.Controllers
             }
 
             return Json(products, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpGet]
+        public JsonResult GetGroupsByProduct(int productID)
+        {
+            var groups = service.GetGroupsByProduct(productID);
+
+            return Json(groups, JsonRequestBehavior.AllowGet);
         }
 
         [HttpPut]

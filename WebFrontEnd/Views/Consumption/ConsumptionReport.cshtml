@@ -14,7 +14,10 @@
                     </a>
                 </div>
             </div>
-            <h1 class="my-4 text-center">Consumption Report between @ViewBag.StartDate and @ViewBag.EndDate</h1>
+            <div class="text-center my-4">
+                <h1 class="fw-bold">Batch / Consumption Report</h1>
+                <h4>@ViewBag.StartDate - @ViewBag.EndDate</h4>
+            </div>
 
             <div class="text-center">
                 @if (ViewBag.Count != null && (int)ViewBag.Count > 0)
@@ -29,7 +32,7 @@
                 }
                 else
                 {
-                    <h2>There are no results!</h2>
+                    <h4 class="text-center">There are no results!</h4>
                 }
             </div>
         </div>

@@ -1,4 +1,5 @@
 ﻿using Model;
+using Model.DTOs;
 using Repository;
 using System;
 using System.Collections.Generic;
@@ -55,6 +56,11 @@ namespace Service
         public List<UnitType> GetUnitTypes()
         {
             return repo.GetUnitTypes();
+        }
+
+        public List<BasicRecipeIngredientDTO> GetInventoryCountsByRecipe(int recipeID)
+        {
+            return repo.GetInventoryCountsByRecipe(recipeID);
         }
     }
 }

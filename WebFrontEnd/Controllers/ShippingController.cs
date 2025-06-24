@@ -16,14 +16,14 @@ using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
-    [AllUsersAuthorize]
+    //[AllUsersAuthorize]
     public class ShippingController : Controller
     {
         private readonly ShippingService service = new ShippingService();
         private readonly LookupsService lookups = new LookupsService();
         private readonly ITimeZoneDateTimeProvider _timeProvider = new AtlanticDateTimeProvider();
 
-        public ActionResult Index()
+        public ActionResult ListOrders()
         {
             return View();
         }
@@ -37,74 +37,55 @@ namespace WebFrontEnd.Controllers
             return View("ScannedOrderItemsReport");
         }
 
-        //public ActionResult ListOrders(int idQuery = 0, string nameQuery = "",
-        //    string addressQuery = "", string phoneQuery = "", string emailQuery = "",
-        //    bool showOnlyEnabled = false, int page = 1, int pageSize = 10)
-        //{
-        //    try
-        //    {
-        //        List<OrderHeaderInfo> filteredOrders = new List<OrderHeaderInfo>();
-        //        filteredOrders = service.GetOrdersInfo();
+        [HttpGet]
+        public JsonResult LoadOrderList(int? orderID, string clientName, char? completed)
+        {
+            var orders = service.GetOrders();
 
-        //        nameQuery = nameQuery?.TrimStart() ?? "";
-        //        addressQuery = addressQuery?.TrimStart() ?? "";
-        //        phoneQuery = phoneQuery?.Trim() ?? "";
-        //        emailQuery = emailQuery?.Trim() ?? "";
+            if (orderID != null)
+            {
+                orders = orders.Where(o => o.OrderID == orderID.Value).ToList();
+            }
 
-        //        bool searchDone = idQuery > 0 ||
-        //            !string.IsNullOrEmpty(nameQuery) ||
-        //            !string.IsNullOrEmpty(addressQuery) ||
-        //            !string.IsNullOrEmpty(phoneQuery) ||
-        //            !string.IsNullOrEmpty(emailQuery)
-        //            || showOnlyEnabled;
+            if (clientName != null && clientName.Trim().Length > 0)
+            {
+                orders = orders.Where(o => o.ClientName.ToLower().Contains(clientName.ToLower())).ToList();
+            }
 
-        //        ViewBag.SearchDone = searchDone;
+            if (completed != null)
+            {
+                orders = orders.Where(o => o.Completed).ToList();
+            }
 
-        //        if (idQuery > 0)
-        //        {
-        //            filteredOrders = filteredOrders.Where(s =>
-        //            s.OrderID == idQuery).ToList();
-        //        }
-        //        else
-        //        {
+            return Json(orders, JsonRequestBehavior.AllowGet);
+        }
 
-        //            if (!string.IsNullOrEmpty(nameQuery))
-        //            {
-        //                filteredOrders = filteredOrders.Where(s =>
-        //                s.TrailerNumber.ToLower().Contains(nameQuery.ToLower())).ToList();
-        //            }
+        [HttpPut]
+        public JsonResult CompleteIncompleteOrder(int orderID, bool completeIncomplete)
+        {
+            if (service.CompleteIncompleteOrder(orderID, completeIncomplete))
+            {
+                var _order = service.GetOrder(orderID);
+                return Json(_order);
+            }
 
+            var errorResponse = new
+            {
+                Success = false,
+                Message = "Failed to update order status."
+            };
 
-        //            //if (!string.IsNullOrEmpty(emailQuery))
-        //            //{
-        //            //    filteredOrders = filteredOrders.Where(s =>
-        //            //    s.Deleted.ToLower().Contains(emailQuery.ToLower())).ToList();
-        //            //}
+            Response.StatusCode = 500;
+            return Json(errorResponse, JsonRequestBehavior.AllowGet);
+        }
 
-
-        //        }
-        //        // Pagination
-        //        int totalItems = filteredOrders.Count();
-        //        filteredOrders = filteredOrders.Skip((page - 1) * pageSize).Take(pageSize).ToList();
-
-        //        ViewBag.Page = page;
-        //        ViewBag.PageSize = pageSize;
-        //        ViewBag.TotalItems = totalItems;
-
-        //        return View(new ShippingFilterViewModel
-        //        {
-        //            Shipping = filteredOrders
-        //        });
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        TempData["Error"] = "There was a problem retrieving the Orders, " +
-        //            "please screenshot this entire page and submit a ticket at: " +
-        //            "https://advateksupport.azurewebsites.net/Home";
-        //        Console.Write(ex.ToString());
-        //        return View();
-        //    }
-        //}
+        [HttpGet]
+        public JsonResult FetchClients()
+        {
+            var clients = lookups.GetClients().OrderBy(c => c.ClientName);
+            
+            return Json(clients, JsonRequestBehavior.AllowGet);
+        }
 
         private ReportViewer GenerateScannedOrderItemsReport(List<ScannedOrderItem> info)
         {

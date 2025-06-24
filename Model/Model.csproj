@@ -43,6 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CustomValidations.cs" />
+    <Compile Include="DTOs\BasicRecipeIngredientDTO.cs" />
     <Compile Include="Entities\AccessLevel.cs" />
     <Compile Include="Entities\BaseEntity.cs" />
     <Compile Include="Entities\BatchTracking.cs" />

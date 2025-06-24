@@ -484,6 +484,25 @@ namespace Repository
 
             return null;
         }
+        
+        public List<Groups> GetGroupsByProduct(int productID)
+        {
+            List<Groups> groups = new List<Groups>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, productID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetGroupsByProduct", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                groups.Add(PopulateGroupObj(row));
+            }
+
+            return groups;
+        }
 
         private static Groups PopulateGroupObj(DataRow row)
         {

@@ -420,6 +420,8 @@
     <Content Include="Views\Usage\UsageReport.cshtml" />
     <Content Include="Views\Consumption\ConsumptionByDates.cshtml" />
     <Content Include="Views\Consumption\ConsumptionReport.cshtml" />
+    <Content Include="Views\Shipping\ListOrders.cshtml" />
+    <Content Include="Views\Shipping\_CreateOrderForm.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

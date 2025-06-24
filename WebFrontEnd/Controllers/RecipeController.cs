@@ -54,11 +54,17 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("Index", "Recipe");
             }
 
+            Recipe info = service.GetRecipe(recipeID.Value);
+
+            if (info == null)
+            {
+                return RedirectToAction("Index", "Recipe");
+            }
+
             //ViewBag.Products = setupService.GetProducts();
             ViewBag.Groups = setupService.GetGroups();
             ViewBag.UnitTypes = service.GetUnitTypes();
             ViewBag.RecipeID = recipeID.Value;
-            Recipe info = service.GetRecipe(recipeID.Value);
             ViewBag.RecipeName = info.ProductName;
             ViewBag.BaseQuantity = info.BaseQuantity;
 
@@ -148,6 +154,14 @@ namespace WebFrontEnd.Controllers
             var newIngredient = new RecipeIngredient { RecipeID = recipeID };
 
             return View("RecipeDetails", Tuple.Create(existingIngredients, newIngredient));
+        }
+
+        [HttpGet]
+        public JsonResult FetchIngredientCounts(int recipeID)
+        {
+            var ingredients = service.GetInventoryCountsByRecipe(recipeID);
+
+            return Json(ingredients, JsonRequestBehavior.AllowGet);
         }
     }
 }

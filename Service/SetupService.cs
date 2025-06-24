@@ -162,6 +162,11 @@ namespace Service
             return repo.GetGroup(groupID);
         }
 
+        public List<Groups> GetGroupsByProduct(int productID)
+        {
+            return repo.GetGroupsByProduct(productID);
+        }
+
         //public bool CreateGroup(Groups group)
         //{
         //    return repo.CreateGroup(group);

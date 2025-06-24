@@ -19,8 +19,19 @@ namespace Service
             repo = new ShippingRepo();
         }
 
+        public List<OrderHeaderInfo> GetOrders()
+        {
+            return repo.GetOrders();
+        }
 
+        public OrderHeaderInfo GetOrder(int orderID)
+        {
+            return repo.GetOrder(orderID);
+        }
 
-
+        public bool CompleteIncompleteOrder(int orderID, bool completeIncomplete)
+        {
+            return repo.CompleteIncompleteOrder(orderID, completeIncomplete);
+        }
     }
 }

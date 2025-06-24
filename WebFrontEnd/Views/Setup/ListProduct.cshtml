@@ -140,6 +140,25 @@
     </div>
 </div>
 
+<div class="modal fade" id="groupsModal" tabindex="-1" aria-labelledby="groupsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="productionModalLabel">
+                    <i class="fas fa-object-group me-2 sitecolor"></i><b>View Groups</b>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <h4 id="groups-productName" class="fw-bold mb-3"></h4>
+                <div id="groupList">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
     $(document).ready(function () {
         var productList;
@@ -203,11 +222,55 @@
             var buttonTd = $("<td>").addClass("button-td").appendTo(row);
             var flexDiv = $("<div>").addClass("d-flex flex-row gap-1 z-3").appendTo(buttonTd);
 
+            createGroupsButton(flexDiv, product.ProductID, product.ProductName);
             createEnableButton(flexDiv, product.Enabled, product.ProductID, product.ProductName);
             createEditButton(flexDiv, product.ProductID);
 
             $("#product-list").append(row);
         }
+
+        function fetchGroups(productID) {
+            var params = {
+                productID: productID
+            };
+
+            return $.ajax({
+                type: 'GET',
+                url: '@Url.Action("GetGroupsByProduct", "Setup")',
+                data: params
+            });
+        }
+
+        function renderGroupCard(div, group) {
+            var card = $("<div>", {
+                class: `card m-2 p-2`
+            });
+
+            var link = $("<a>", {
+                href: `@Url.Action("ListGroupingInfo", "Setup")?groupID=${group.GroupID}`,
+                class: 'sitecolor'
+            })
+
+            link.html(group.GroupName);
+
+            link.appendTo(card);
+            card.appendTo(div);
+        }
+
+        $(document).on("click", ".btn-groups", function (e) {
+            var productID = $(this).data("productid");
+            var productName = $(this).data("productname");
+
+            $("#groups-productName").html(productName);
+
+            var groupList = $("#groupList");
+
+            fetchGroups(productID).then((groups) => {
+                groups.forEach((group) => {
+                    renderGroupCard(groupList, group);
+                })
+            });
+        });
 
         $(document).on("click", ".btn-enable-disable", function (e) {
             e.preventDefault();
@@ -245,6 +308,7 @@
             });
         });
 
+
         function changeEnableIcon(td, enable) {
             var icon = $("<i>").addClass("fas fa-lg");
             icon.addClass(!enable ? "fa-check" : "fa-times");
@@ -252,6 +316,25 @@
                 .removeClass('text-success text-danger')
                 .addClass(!enable ? 'text-success' : 'text-danger')
                 .append(icon);
+        }
+
+        function createGroupsButton(div, productID, productName) {
+            var btn = $("<a>", {
+                href: "#",
+                class: `btn btn-sm btn-dark btn-groups`,
+                id: `btn-groups-${productID}`,
+                "data-productid": productID,
+                "data-productname": productName,
+                "data-toggle": "tooltip",
+                "data-bs-toggle": "modal",
+                "data-bs-target": "#groupsModal",
+                title: "View Groups"
+            });
+
+            var icon = $("<i>").addClass("fas fa-object-group");
+            icon.appendTo(btn);
+
+            btn.appendTo(div);
         }
 
         function createEnableButton(div, enable, productID, productName) {

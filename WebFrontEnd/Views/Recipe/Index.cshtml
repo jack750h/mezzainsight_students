@@ -1,60 +1,73 @@
 ﻿@model IEnumerable<Model.Recipe>
 
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "List Recipes";
 }
 
-@Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
-<h2>List of Recipes</h2>
-<br />
-<p>
-    <a href="@Url.Action("Index", "Home")" class="btn btn-dark border-dark">
-        <i class="fa-solid fa-plus"></i>
-        <span>
-            Create Recipe
-        </span>
-    </a>
-</p>
-<div style="overflow-y:scroll; height:60vh;">
-    <table class="table table-light table-striped">
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.RecipeID)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ProductName)
-            </th>
-            <th></th>
-        </tr>
+<div class="container-fluid mt-2">
+    <div class="card">
+        <div class="card-body">
+            <div class="position-relative d-flex flex-row justify-content-between mb-3">
+                <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">
+                    <i class="fa-solid fa-arrow-left me-2"></i> Go Back
+                </a>
+            </div>
 
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.RecipeID)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.ProductName)
-                </td>
-                <td style="position: sticky; right: 0;">
-                    <div class="d-flex flex-row gap-1 z-3">
-                        <a href="@Url.Action("RecipeDetails", "Recipe", new { recipeID = item.RecipeID })"
-                           class="btn btn-sm btn-warning"
-                           title="Recipe Details / Edit"
-                           data-toggle="tooltip">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                        </a>
-                        <a href="@Url.Action("DeleteRecipe", "Recipe", new { recipeID = item.RecipeID })"
-                           class="btn btn-sm btn-danger"
-                           title="Delete Recipe"
-                           data-toggle="tooltip"
-                           onclick="return confirm(`Are you sure you'd like to delete this recipe for @(item.ProductName)?`)">
-                            <i class="fas fa-trash"></i>
-                        </a>
-                    </div>
-                </td>
-            </tr>
-        }
+            <h2 class="text-center">
+                <i class="fa-solid fa-pan-food sitecolor me-2"></i><b>Recipes List</b>
+            </h2>
+            <br />
 
-    </table>
+            <div class="position-relative d-flex flex-row justify-content-start mb-3">
+                <div>
+                    <a href="@Url.Action("CreateRecipe", "Recipe")" class="btn btn-sitecolor" data-toggle="tooltip" title="Create New Recipe">
+                        <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
+                    </a>
+                </div>
+            </div>
+
+            <div style="overflow-y:scroll; height:60vh;">
+                <table class="table table-light table-striped">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.RecipeID)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ProductName)
+                        </th>
+                        <th></th>
+                    </tr>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.RecipeID)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ProductName)
+                            </td>
+                            <td style="position: sticky; right: 0;">
+                                <div class="d-flex flex-row gap-1 z-3">
+                                    <a href="@Url.Action("RecipeDetails", "Recipe", new { recipeID = item.RecipeID })"
+                                       class="btn btn-sm btn-warning"
+                                       title="Recipe Details / Edit"
+                                       data-toggle="tooltip">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+                                    <a href="@Url.Action("DeleteRecipe", "Recipe", new { recipeID = item.RecipeID })"
+                                       class="btn btn-sm btn-danger"
+                                       title="Delete Recipe"
+                                       data-toggle="tooltip"
+                                       onclick="return confirm(`Are you sure you'd like to delete this recipe for @(item.ProductName)?`)">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
 </div>

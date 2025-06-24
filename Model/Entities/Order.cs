@@ -28,6 +28,10 @@ namespace Model
         public string TrailerNumber { get; set; }
 
         public string RecDateTime { get; set; }
+
+        public bool Printed { get; set; }
+
+        public bool Completed { get; set; }
     }
 
     public class OrderItem

@@ -1081,6 +1081,7 @@
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
+                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                     <TablixCell>
@@ -1497,9 +1498,6 @@
                     <GroupExpressions>
                       <GroupExpression>=CEILING(RowNumber(Nothing)/10)</GroupExpression>
                     </GroupExpressions>
-                    <PageBreak>
-                      <BreakLocation>Between</BreakLocation>
-                    </PageBreak>
                   </Group>
                   <TablixMembers>
                     <TablixMember>

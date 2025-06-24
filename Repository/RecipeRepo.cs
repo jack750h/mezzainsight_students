@@ -1,5 +1,6 @@
 ﻿using DAL;
 using Model;
+using Model.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -43,7 +44,12 @@ namespace Repository
 
             DataTable dt = db.GetData("spGetRecipe", parms);
 
-            return PopulateRecipeObj(dt.Rows[0]);
+            if (dt.Rows.Count > 0 )
+            {
+                return PopulateRecipeObj(dt.Rows[0]);
+            }
+
+            return null;
         }
 
         public bool CreateRecipe(Recipe info)
@@ -122,6 +128,25 @@ namespace Repository
             return db.SendData("spDeleteIngredient", parms) > 0;
         }
 
+        public List<BasicRecipeIngredientDTO> GetInventoryCountsByRecipe(int recipeID)
+        {
+            List<BasicRecipeIngredientDTO> ingredients = new List<BasicRecipeIngredientDTO>();
+           
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@RecipeID", SqlDbType.Int, 0, recipeID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetInventoryCountsByRecipe", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                ingredients.Add(PopulateBasicIngredientDTO(row));
+            }
+
+            return ingredients;
+        }
+
         private static RecipeIngredient PopulateRecipeIngredientObj(DataRow row)
         {
             return new RecipeIngredient
@@ -134,6 +159,17 @@ namespace Repository
                 Quantity = Convert.ToDecimal(row["Quantity"]),
                 UnitID = Convert.ToInt32(row["UnitID"]),
                 Unit = row["Unit"].ToString()
+            };
+        }
+
+        private static BasicRecipeIngredientDTO PopulateBasicIngredientDTO(DataRow row)
+        {
+            return new BasicRecipeIngredientDTO
+            {
+                RecipeIngredientID = Convert.ToInt32(row["RecipeIngredientID"]),
+                GroupID = Convert.ToInt32(row["GroupID"]),
+                GroupName = row["GroupName"].ToString(),
+                TotalCount = Convert.ToInt32(row["TotalCount"])
             };
         }
         #endregion

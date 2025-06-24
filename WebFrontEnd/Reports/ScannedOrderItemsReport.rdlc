@@ -614,9 +614,6 @@
                     <GroupExpressions>
                       <GroupExpression>=CEILING(RowNumber(Nothing)/10)</GroupExpression>
                     </GroupExpressions>
-                    <PageBreak>
-                      <BreakLocation>Between</BreakLocation>
-                    </PageBreak>
                   </Group>
                   <TablixMembers>
                     <TablixMember>
@@ -1033,7 +1030,7 @@
             <Top>0.03528cm</Top>
             <Left>0.00001in</Left>
             <Height>1.93738cm</Height>
-            <Width>35.80792cm</Width>
+            <Width>35.80791cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>

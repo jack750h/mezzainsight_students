@@ -1,0 +1,208 @@
+﻿@model Model.OrderHeader
+
+@{
+    ViewBag.Title = "List Orders";
+}
+<div class="container-fluid mt-2">
+    <div class="card">
+        <div class="card-body">
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary mb-3" data-toggle="tooltip" title="Go Back">
+                <i class="fa-solid fa-arrow-left"></i><span class="d-none d-sm-inline-block ms-2">Go Back</span>
+            </a>
+
+            <h2 class="text-center">
+                <i class="fa-solid fa-list sitecolor me-2"></i><b>Orders List</b>
+            </h2>
+            <br />
+
+            <div class="position-relative d-flex flex-row justify-content-start mb-3">
+                <div>
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#createOrderModal" class="btn btn-sitecolor" data-toggle="tooltip" title="Create New Order">
+                        <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="row-loader-icon" class="loader mx-auto p-2"></div>
+
+            <div id="order-list-div" class="card">
+                <div id="order-list-scroll" style="max-height: 62vh;" class="overflow-scroll">
+                    <table class="table table-light table-striped">
+                        <thead class="sticky-top">
+                            <tr>
+                                <th>
+                                    Order ID
+                                </th>
+                                <th>
+                                    Client ID
+                                </th>
+                                <th>
+                                    Client Name
+                                </th>
+                                <th>
+                                    Trailer Number
+                                </th>
+                                <th>
+                                    Rec. Date Time
+                                </th>
+                                <th>
+                                    Printed
+                                </th>
+                                <th>
+                                    Completed
+                                </th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="order-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="createOrderModal" tabindex="-1" aria-labelledby="createOrderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createOrderModalLabel">
+                    <i class="fas fa-filter me-2 sitecolor"></i><b>Create Order</b>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="createOrderFormContainer" class="modal-body">
+                @Html.Partial("_CreateOrderForm", Model)
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        console.log("jQuery loaded");
+
+        $('#order-list-div').hide();
+
+        function fetchRows() {
+            return $.ajax({
+                type: 'GET',
+                url: '@Url.Action("LoadOrderList", "Shipping")',
+                beforeSend: function () {
+                    $('#row-loader-icon').show();
+                },
+                complete: function () {
+                    $('#row-loader-icon').hide();
+                    $('#order-list-div').show();
+                }
+            })
+        };
+
+        fetchRows().then(function (orders) {
+            orders.forEach((order) => {
+                renderOrderRow(order, false);
+            });
+        }).catch(function (error) {
+            console.log(error);
+        });
+
+        function renderOrderRow(order, highlight) {
+            var row = $("<tr>", {
+                id: `row-category-${order.OrderID}`,
+                class: highlight ? "table-primary" : ""
+            });
+
+            $("<td>").html(order.OrderID).appendTo(row);
+            $("<td>").html(order.ClientID).appendTo(row);
+            $("<td>").html(order.ClientName).appendTo(row);
+            $("<td>").html(order.TrailerNumber).appendTo(row);
+            $("<td>").html(order.RecDateTime).appendTo(row);
+
+            var printedTd = $("<td>").attr("id", `td-isprinted-${order.OrderID}`).appendTo(row);
+            changeIcon(printedTd, !order.Printed);
+
+            var completedTd = $("<td>").attr("id", `td-iscompleted-${order.OrderID}`).appendTo(row);
+            changeIcon(completedTd, !order.Completed);
+
+            var buttonTd = $("<td>").addClass("button-td").appendTo(row);
+            var flexDiv = $("<div>").addClass("d-flex flex-row gap-1 z-3").appendTo(buttonTd);
+
+            createCompleteButton(flexDiv, order.Completed, order.OrderID, order.ClientName);
+
+            $("#order-list").append(row);
+        }
+
+        $(document).on("click", ".btn-complete-incomplete", function (e) {
+            e.preventDefault();
+
+            var btn = $(this);
+            var orderID = btn.data("orderid");
+            var clientName = btn.data("clientname");
+            var isComplete = btn.data("iscompleted");
+            var td = $(`#td-iscompleted-${orderID}`);
+
+            var formData = new FormData();
+            formData.append("orderID", orderID);
+            formData.append("completeIncomplete", !isComplete);
+
+            $.ajax({
+                type: 'PUT',
+                url: '@Url.Action("CompleteIncompleteOrder", "Shipping")',
+                contentType: false,
+                processData: false,
+                cache: false,
+                data: formData,
+                success: function () {
+                    isComplete = !isComplete;
+
+                    btn.data("iscompleted", isComplete);
+                    changeCompleteButton(btn, isComplete);
+                    changeIcon(td, !isComplete);
+
+                    successMessage(`Order #${orderID} from ${clientName} was successfully marked as ${isComplete ? 'complete' : 'incomplete'}!`);
+                },
+                error: function (response) {
+                    errorMessage(`Failed to mark Order #${orderID} from ${clientName} as ${isComplete ? 'incomplete' : 'complete'}.`);
+                    console.log(response);
+                }
+            });
+        });
+
+        function changeIcon(td, bool) {
+            var icon = $("<i>").addClass("fas fa-lg");
+            icon.addClass(!bool ? "fa-check" : "fa-times");
+            td.empty()
+                .removeClass('text-success text-danger')
+                .addClass(!bool ? 'text-success' : 'text-danger')
+                .append(icon);
+        }
+
+        function createCompleteButton(div, complete, orderID, clientName) {
+            var btn = $("<button>", {
+                type: "button",
+                class: `btn btn-sm btn-complete-incomplete`,
+                id: `btn-enable-disable-${orderID}`,
+                "data-orderid": orderID,
+                "data-clientname": clientName,
+                "data-iscompleted": complete,
+                "data-toggle": "tooltip",
+                title: complete ? "Mark as Incomplete" : "Mark as Complete"
+            });
+
+            changeCompleteButton(btn, complete)
+
+            btn.appendTo(div);
+        }
+
+        function changeCompleteButton(btn, complete) {
+            var icon = $("<i>").addClass("fas");
+            icon.addClass(!complete ? "fa-check" : "fa-ban");
+            btn.empty()
+                .removeClass('btn-success btn-danger')
+                .addClass(!complete ? 'btn-success' : 'btn-danger')
+                .append(icon)
+                .attr("title", !complete ? "Mark as Complete" : "Mark as Incomplete")
+                .attr("data-bs-original-title", !complete ? "Mark as Complete" : "Mark as Incomplete");
+        }
+    });
+</script>

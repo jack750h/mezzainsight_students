@@ -6,9 +6,8 @@
 <div class="container-fluid mt-2">
     <div class="card">
         <div class="card-body">
-
             <div class="position-relative d-flex flex-row justify-content-between mb-3">
-                <a href="@Url.Action("ListProduct", "Setup")" class="btn btn-secondary">
+                <a href="@Url.Action("Index", "Recipe")" class="btn btn-secondary">
                     <i class="fa-solid fa-arrow-left me-2"></i> Go Back
                 </a>
             </div>
@@ -71,8 +70,8 @@
             @if (Model.Item1.Any())
             {
                 <div class="d-flex justify-content-center my-3">
-                    <button class="btn btn-sitecolor">
-                        <i class="fa-solid fa-clipboard-list"></i> Check Ingredients
+                    <button class="btn btn-sitecolor" id="checkIngredients" data-recipeid="@ViewBag.RecipeID">
+                        <i class="fa-solid fa-clipboard-list me-2"></i> Check Ingredients
                     </button>
                 </div>
 
@@ -82,6 +81,7 @@
                             <th>@Html.DisplayNameFor(m => m.Item1.First().GroupName)</th>
                             <th>@Html.DisplayNameFor(m => m.Item1.First().Quantity)</th>
                             <th>@Html.DisplayNameFor(m => m.Item1.First().Unit)</th>
+                            <th id="countLabel">Count in Inventory</th>
                             <th></th>
                         </tr>
                         @foreach (var item in Model.Item1)
@@ -90,10 +90,11 @@
                                 <td>@Html.DisplayFor(modelItem => item.GroupName)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Unit)</td>
+                                <td id="count-@item.RecipeIngredientID" class="countRow"></td>
                                 <td>
                                     <p id="quantity"></p>
-                                    <a href="@Url.Action("DeleteIngredient", "Recipe", new { recipeID = item.RecipeID, ingredientID = item.RecipeIngredientID })" class="btn btn-danger">
-                                        <i class="fa-solid fa-times me-2"></i> Remove Ingredient
+                                    <a href="@Url.Action("DeleteIngredient", "Recipe", new { recipeID = item.RecipeID, ingredientID = item.RecipeIngredientID })" class="btn btn-sm btn-danger" title="Delete Ingredient" data-toggle="tooltip">
+                                        <i class="fa-solid fa-times"></i>
                                     </a>
                                 </td>
                             </tr>
@@ -108,3 +109,45 @@
         </div>
     </div>
 </div>
+
+<script>
+    $(document).ready(function () {
+        console.log("jQuery loaded");
+
+        $("#countLabel").hide();
+        $(".countRow").hide();
+
+        function fetchCounts() {
+            return $.ajax({
+                type: 'GET',
+                url: '@Url.Action("FetchIngredientCounts", "Recipe")?recipeID=@ViewBag.RecipeID',
+                processData: false,
+                cache: false,
+                success: function (response) {
+                    console.log(response);
+                },
+                error: function (response) {
+                    console.log(response);
+                }
+            })
+        }
+
+        $(document).on("click", "#checkIngredients", function (e) {
+            e.preventDefault();
+
+            fetchCounts().then(function (ings) {
+                $("#countLabel").show();
+                $(".countRow").show();
+
+                ings.forEach((ing) => {
+                    var countTd = $(`#count-${ing.RecipeIngredientID}`);
+                    if (ing.TotalCount == 0) {
+                        countTd.addClass('text-danger');
+                    }
+                    console.log(countTd);
+                    countTd.html(ing.TotalCount);
+                })
+            });
+        });
+    });
+</script>
