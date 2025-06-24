@@ -339,7 +339,8 @@ namespace Repository
                 PalletStatus = Convert.ToInt32(row["PalletStatus"]),
                 RecordDateTime = Convert.ToDateTime(row["RecordDateTime"]),
                 InsertDateTime = Convert.ToDateTime(row["InsertDateTime"]),
-                DeviceID = Convert.ToInt32(row["DeviceID"])
+                DeviceID = Convert.ToInt32(row["DeviceID"]),
+                SupBBD = Convert.ToDateTime(row["SupBBD"])
             };
         }
 
