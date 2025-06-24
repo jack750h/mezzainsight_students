@@ -50,6 +50,25 @@ namespace Repository
             return null;
         }
 
+        public List<OrderItemInfo> GetOrderItemsFromOrder(int orderID)
+        {
+            List<OrderItemInfo> items = new List<OrderItemInfo>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderID", SqlDbType.Int, 0, orderID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetOrderItemsByOrder", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                items.Add(PopulateOrderItemInfoObj(row));
+            }
+
+            return items;
+        }
+
         public bool CompleteIncompleteOrder(int orderID, bool completeIncomplete)
         {
             List<ParmStruct> parms = new List<ParmStruct>
@@ -59,6 +78,36 @@ namespace Repository
             };
 
             return db.SendData("spCompleteIncompleteOrder", parms) > 0;
+        }
+
+        public int CreateOrder(OrderHeader order)
+        {
+            //var _orderIDOutput = new ParmStruct("@NewOrderID", SqlDbType.Int, 0, null, ParameterDirection.Output);
+
+            //List<ParmStruct> parms = new List<ParmStruct>
+            //{
+            //    _orderIDOutput,
+            //    new ParmStruct("@ClientID", SqlDbType.VarChar, 50, order.ClientID, ParameterDirection.Input),
+            //    new ParmStruct("@TrailerNumber", SqlDbType.VarChar, 50, order.ClientID, ParameterDirection.Input),
+            //};
+
+            //db.SendData("spCreateCategory", parms);
+
+            //return _orderIDOutput.Value != DBNull.Value ? (int)_orderIDOutput.Value : -1;
+
+            return 1; // hard coded until I figure out how to set Order ID
+        }
+
+        private static OrderItemInfo PopulateOrderItemInfoObj(DataRow row)
+        {
+            return new OrderItemInfo
+            {
+                OrderItemID = Convert.ToInt32(row["OrderItemID"]),
+                OrderID = Convert.ToInt32(row["OrderID"]),
+                PalletNumber = row["PalletNumber"].ToString(),
+                ProductName = row["ProductName"].ToString(),
+                RecDateTime = row["RecDateTime"].ToString(),
+            };
         }
 
         private static OrderHeaderInfo PopulateOrderHeaderInfoObj(DataRow row)

@@ -28,6 +28,29 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
+        public ActionResult ViewOrderDetails(int? orderID)
+        {
+            if (orderID == null)
+            {
+                return RedirectToAction("ListOrders");
+            }
+
+            var order = service.GetOrder(orderID.Value);
+
+            if (order == null)
+            {
+                return RedirectToAction("ListOrders");
+            }
+
+            var vm = new OrderWithItemsVM()
+            {
+                Order = order,
+                OrderItems = service.GetOrderItemsFromOrder(orderID.Value)
+            };
+
+            return View(vm);
+        }
+
         public ActionResult ScannedOrderItems()
         {
             List<ScannedOrderItem> info = lookups.GetOrdersWithScannedItems();
@@ -107,5 +130,25 @@ namespace WebFrontEnd.Controllers
             return reportViewer;
         }
 
+        [HttpPost]
+        public ActionResult CreateOrder(OrderHeader order)
+        {
+            if (!ModelState.IsValid)
+            {
+                Response.StatusCode = 500;
+                return PartialView("_CreateOrderForm", order);
+            }
+
+            order.RecDateTime = DateTime.Now.ToString();
+
+            int newOrderID = service.CreateOrder(order);
+            if (newOrderID != -1)
+            {
+                order.OrderID = newOrderID;
+                return Json(new { success = true, order });
+            }
+
+            return Json(new { success = false });
+        }
     }
 }
