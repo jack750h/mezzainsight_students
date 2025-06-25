@@ -340,7 +340,7 @@ namespace Repository
                 RecordDateTime = Convert.ToDateTime(row["RecordDateTime"]),
                 InsertDateTime = Convert.ToDateTime(row["InsertDateTime"]),
                 DeviceID = Convert.ToInt32(row["DeviceID"]),
-                SupBBD = Convert.ToDateTime(row["SupBBD"])
+                SupBBD = row["SupBBD"].ToString()
             };
         }
 

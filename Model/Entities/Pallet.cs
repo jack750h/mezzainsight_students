@@ -47,7 +47,7 @@ namespace Model
 
         public string DeviceName { get; set; }
 
-        public DateTime SupBBD { get; set; }
+        public string SupBBD { get; set; }
     }
 
     public class PalletLocation
