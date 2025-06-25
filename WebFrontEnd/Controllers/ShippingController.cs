@@ -16,7 +16,7 @@ using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
-    //[AllUsersAuthorize]
+    [AllUsersAuthorize]
     public class ShippingController : Controller
     {
         private readonly ShippingService service = new ShippingService();

@@ -67,6 +67,9 @@ namespace Model
 
         [DisplayName("Rec. Date Time")]
         public string RecDateTime { get; set; }
+
+        [DisplayName("Pallet or Case?")]
+        public string PalletOrCase { get; set; }
     }
 
     public  class ScannedOrderItem

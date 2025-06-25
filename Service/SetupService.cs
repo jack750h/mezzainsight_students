@@ -97,7 +97,7 @@ namespace Service
             return repo.GetProduct(ProductID);
         }
 
-        public bool CreateProduct(Product info)
+        public int CreateProduct(Product info)
         {
             return repo.CreateProduct(info);
         }

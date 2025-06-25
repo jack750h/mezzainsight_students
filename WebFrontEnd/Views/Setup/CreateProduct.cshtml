@@ -22,6 +22,8 @@
             {
                 @Html.AntiForgeryToken()
 
+                <input type="hidden" id="selectedGroupsField" name="selectedGroups" />
+
                 <div class="form-horizontal w-75 mx-auto">
                     <div class="row my-2">
                         <div class="col">
@@ -178,71 +180,122 @@
                                 background-color: var(--btn-bg-color);
                             }
 
-                            .brick-item.selected:hover {
-                                background-color: var(--btn-focus-color);
-                            }
+                                .brick-item.selected:hover {
+                                    background-color: var(--btn-focus-color);
+                                }
                     </style>
 
                     <script>
                 $(document).ready(function () {
-                    var groupings = [];
+                    var allGroups = [];
+                    var selectedGroups = [];
                     var groupsHidden = true;
-                    $("#groupsList").hide();
+
+                    $("#groupListWithSearch").hide();
+
+                    function fetchGroups(query) {
+                        var params = {
+                            query: query?.trim() || null
+                        };
+
+                        if (allGroups.length > 0) {
+                            params.allGroups = allGroups;
+                        }
+
+                        return $.ajax({
+                            type: 'POST',
+                            url: '@Url.Action("GetGroups", "Setup")',
+                            data: params,
+                            error: function (xhr, status, error) {
+                                console.error('Error fetching groups:', error);
+                            }
+                        }).then((groups) => {
+                            if (groups.length >= allGroups.length) {
+                                allGroups = groups;
+                            }
+
+                            var brickList = $("#groupBrickList");
+                            brickList.empty();
+                            groups.forEach((group) => {
+                                var gr = $("<p>", {
+                                    class: "brick-item",
+                                    "data-groupid": `${group.GroupID}`
+                                }).html(group.GroupName);
+
+                                if (selectedGroups.indexOf(group.GroupID) != -1) {
+                                    gr.addClass("selected");
+                                }
+
+                                gr.appendTo(brickList);
+                            })
+                        });
+                    }
+
+                    fetchGroups();
 
                     $(document).on("click", "#showAllGroupsBtn", function (e) {
                         e.preventDefault();
                         if (groupsHidden) {
-                            $("#groupsList").show("slide", { direction: "up" }, (@ViewBag.Groups.Count * 4));
-                            $(this).html("<i class='fa-solid fa-caret-up me-2'></i> Hide All Groups");
+                            $("#groupListWithSearch").show("slide", { direction: "up" }, 1000);
+                            $(this).html("<i class='fa-solid fa-caret-up me-2'></i> Hide Groups");
                         }
                         else {
-                            $("#groupsList").hide("slide", { direction: "up" }, (@ViewBag.Groups.Count * 4));
-                            $(this).html("<i class='fa-solid fa-caret-down me-2'></i> Show All Groups");
+                            $("#groupListWithSearch").hide("slide", { direction: "up" }, 1000);
+                            $(this).html("<i class='fa-solid fa-caret-down me-2'></i> Show Groups");
                         }
 
                         groupsHidden = !groupsHidden;
+                    });
+
+                    $(document).on("input", "#groupQuerySearch", function (e) {
+                        fetchGroups($(this).val());
                     });
 
                     $(document).on("click", ".brick-item", function (e) {
                         $(this).toggleClass('selected');
 
                         if ($(this).hasClass('selected')) {
-                            groupings.push(
+                            selectedGroups.push(
                                 $(this).data("groupid")
                             );
                         }
                         else {
-                            var index = groupings.indexOf($(this).data("groupid"));
+                            var index = selectedGroups.indexOf($(this).data("groupid"));
                             if (index > -1) {
-                                groupings.splice(index, 1);
+                                selectedGroups.splice(index, 1);
                             }
                         }
 
-                        console.log(groupings);
+                        console.log(selectedGroups);
                     });
+
+                    $('form').on('submit', function () {
+                        $('#selectedGroupsField').val(selectedGroups.join(','));
+                    });
+
                 });
                     </script>
 
+                    <div class="my-4">
+                        <h4 class="text-center">Groups</h4>
+                        <div class="position-relative d-flex flex-row justify-content-center my-4">
+                            <button id="showAllGroupsBtn" class="btn btn-sitecolor">
+                                <i class="fa-solid fa-caret-down me-2"></i> Show All Groups
+                            </button>
+                        </div>
 
-
-                    @if (ViewBag.Groups != null && ViewBag.Groups.Count > 0)
-                    {
-                        <div class="my-4">
-                            <h4 class="text-center">Groups</h4>
-                            <div class="position-relative d-flex flex-row justify-content-center my-4">
-                                <button id="showAllGroupsBtn" class="btn btn-sitecolor">
-                                    <i class="fa-solid fa-caret-down me-2"></i> Show All Groups
-                                </button>
+                        <div id="groupListWithSearch">
+                            <div class="w-100 d-flex justify-content-center mb-3">
+                                <div class="input-group" style="max-width: 400px;">
+                                    <input id="groupQuerySearch" type="text" placeholder="Filter Groups" class="form-control" />
+                                </div>
                             </div>
 
-                            <div id="groupsList" class="brick-container">
-                                @foreach (Model.Groups group in ViewBag.Groups)
-                                {
-                                    <p class="brick-item" data-groupid="@group.GroupID">@group.GroupName</p>
-                                }
+                            <div id="groupBrickList" class="brick-container">
+
                             </div>
                         </div>
-                    }
+                    </div>
 
                     <div class="d-flex flex-row my-4 justify-content-center">
                         <a href="@Url.Action("ListProduct", "Setup")" class="btn btn-secondary mx-3">

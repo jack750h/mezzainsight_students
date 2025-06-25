@@ -234,10 +234,13 @@ namespace Repository
             return PopulateProductObj(dt.Rows[0]);
         }
 
-        public bool CreateProduct(Product info)
+        public int CreateProduct(Product info)
         {
+            var _productIDOutput = new ParmStruct("@NewProductID", SqlDbType.Int, 0, null, ParameterDirection.Output);
+
             List<ParmStruct> parms = new List<ParmStruct>
             {
+                _productIDOutput,
                 new ParmStruct("ProductCategory", SqlDbType.Int, 0, info.ProductCategory, ParameterDirection.Input),
                 new ParmStruct("ProductCode", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
                 new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
@@ -260,7 +263,9 @@ namespace Repository
 
             };
 
-            return db.SendData("spCreateProduct", parms) > 0;
+            db.SendData("spCreateProduct", parms);
+
+            return _productIDOutput.Value != DBNull.Value ? (int)_productIDOutput.Value : -1;
         }
 
         public bool LoadProdToScales()
