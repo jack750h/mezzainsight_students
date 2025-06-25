@@ -17,16 +17,16 @@
                 @if (ViewBag.Count != null && (int)ViewBag.Count > 0)
                 {
                     @*<div id="report-viewer-wrapper" class="text-center position-relative">
-                        <div id="report-viewer-container" class="overflow-scroll" style="height: 60vh;">*@
+            <div id="report-viewer-container" class="overflow-scroll" style="height: 60vh;">*@
                     @Html.ReportViewer(ViewBag.ReportViewer as
                    Microsoft.Reporting.WebForms.ReportViewer,
                    new { @class = "w-75 mx-auto", @style = "background-color:white;max-height:60vh;overflow:scroll;" })
                     @*</div>
-                        </div>*@
+            </div>*@
                 }
                 else
                 {
-                    <h4 class="text-center">There are no results!</h4>
+                    <p class="text-center my-3">No results could be found for this Report.</p>
                 }
             </div>
         </div>

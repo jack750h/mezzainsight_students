@@ -102,6 +102,8 @@ namespace Model
         [Display(Name = "GTIN")]
         [MaxLength(50)]
         public string GTIN { get; set; }
-        
+
+        [Display(Name = "Traceable?")]
+        public bool Traceable { get; set; }
     }
 }

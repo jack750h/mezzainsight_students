@@ -17,9 +17,10 @@
             <h5 class="text-center">Order <b>#@Model.Order.OrderID</b> from <b>@Model.Order.ClientName</b></h5>
             <br />
 
-            <div class="card border table-responsive">
-                @if (Model != null && Model.OrderItems.Count > 0)
-                {
+
+            @if (Model != null && Model.OrderItems.Count > 0)
+            {
+                <div class="card border table-responsive">
                     <table class="table table-striped text-center">
                         <thead class="bg-black text-white">
                             <tr class="align-middle">
@@ -63,12 +64,12 @@
                             }
                         </tbody>
                     </table>
-                }
-                else
-                {
-                    <p class="text-center my-3">No Order Items could be found for this Order.</p>
-                }
-            </div>
+                </div>
+            }
+            else
+            {
+                <p class="text-center my-3">No Order Items could be found for this Order.</p>
+            }
         </div>
     </div>
 </div>

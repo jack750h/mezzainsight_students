@@ -14,7 +14,10 @@
                     </a>
                 </div>
             </div>
-            <h1 class="my-4 text-center">Receiving Report between @ViewBag.StartDate and @ViewBag.EndDate</h1>
+            <div class="text-center my-4">
+                <h1 class="fw-bold">Receiving Report</h1>
+                <h4>@ViewBag.StartDate - @ViewBag.EndDate</h4>
+            </div>
 
             <div class="text-center">
                 @if (ViewBag.Count != null && (int)ViewBag.Count > 0)
@@ -29,7 +32,7 @@
                 }
                 else
                 {
-                    <h4>There are no results!</h4>
+                    <p class="text-center my-3">No results could be found for this Report.</p>
                 }
             </div>
         </div>

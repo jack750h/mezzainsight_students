@@ -443,15 +443,20 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult CreateProduct()
         {
+            ViewBag.Groups = service.GetGroups();
             ViewBag.MeasurementType = lookups.GetMeasurementTypes();
             ViewBag.Units = recipeService.GetUnitTypes();
             ViewBag.ProdCategory = lookups.GetProductCategorys().Where(c => c.Enabled);
-            return View(new Product());
+            var product = new Product();
+            product.Traceable = true;
+
+            return View(product);
         }
 
         [HttpPost]
         public ActionResult CreateProduct(Product info)
         {
+            ViewBag.Groups = service.GetGroups();
             ViewBag.Units = recipeService.GetUnitTypes();
             ViewBag.ProdCategory = lookups.GetProductCategorys().Where(c => c.Enabled);
             ViewBag.MeasurementType = lookups.GetMeasurementTypes();

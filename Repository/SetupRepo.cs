@@ -256,6 +256,7 @@ namespace Repository
                 new ParmStruct("Vendor", SqlDbType.VarChar, 50, info.Vendor, ParameterDirection.Input),
                 new ParmStruct("MezzaItemNumber", SqlDbType.VarChar, 50, info.MezzaItemNumber, ParameterDirection.Input),
                 new ParmStruct("GTIN", SqlDbType.VarChar, 50, info.GTIN, ParameterDirection.Input),
+                new ParmStruct("@Traceable", SqlDbType.Bit, 0, info.Traceable, ParameterDirection.Input)
 
             };
 
@@ -292,7 +293,8 @@ namespace Repository
                 new ParmStruct("ConversionRate", SqlDbType.Decimal, 0, info.ConversionRate, ParameterDirection.Input),
                 new ParmStruct("Vendor", SqlDbType.VarChar, 50, info.Vendor, ParameterDirection.Input),
                 new ParmStruct("MezzaItemNumber", SqlDbType.VarChar, 50, info.MezzaItemNumber, ParameterDirection.Input),
-                new ParmStruct("GTIN", SqlDbType.VarChar, 50, info.GTIN, ParameterDirection.Input)
+                new ParmStruct("GTIN", SqlDbType.VarChar, 50, info.GTIN, ParameterDirection.Input),
+                new ParmStruct("@Traceable", SqlDbType.Bit, 0, info.Traceable, ParameterDirection.Input)
             };
 
             return db.SendData("spEditProduct", parms) > 0;
@@ -346,7 +348,8 @@ namespace Repository
                 ConversionRate = Convert.ToDecimal(row["ConversionRate"]),
                 Vendor = row["Vendor"].ToString(),
                 MezzaItemNumber = row["MezzaItemNumber"].ToString(),
-                GTIN = row["GTIN"].ToString()
+                GTIN = row["GTIN"].ToString(),
+                Traceable = Convert.ToBoolean(row["Traceable"])
             };
         }
         #endregion
@@ -443,7 +446,6 @@ namespace Repository
         {
             List<Groups> info = new List<Groups>();
 
-            info.Add(new Groups { GroupID = 0, GroupName = "Please select a group" });
             DataTable dt = db.GetData("spGetGroups");
 
             foreach (DataRow row in dt.Rows)
