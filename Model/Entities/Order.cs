@@ -53,14 +53,19 @@ namespace Model
 
     public class OrderItemInfo
     {
+        [DisplayName("Order Item ID")]
         public int OrderItemID { get; set; }
 
+        [DisplayName("Order ID")]
         public int OrderID { get; set; }
 
+        [DisplayName("Pallet Number")]
         public string PalletNumber { get; set; }
 
+        [DisplayName("Product Name")]
         public string ProductName { get; set; }
 
+        [DisplayName("Rec. Date Time")]
         public string RecDateTime { get; set; }
     }
 

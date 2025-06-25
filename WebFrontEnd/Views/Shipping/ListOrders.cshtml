@@ -15,13 +15,13 @@
             </h2>
             <br />
 
-            <div class="position-relative d-flex flex-row justify-content-start mb-3">
+            @*<div class="position-relative d-flex flex-row justify-content-start mb-3">
                 <div>
                     <a href="#" data-bs-toggle="modal" data-bs-target="#createOrderModal" class="btn btn-sitecolor" data-toggle="tooltip" title="Create New Order">
                         <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
                     </a>
                 </div>
-            </div>
+            </div>*@
 
             <div id="row-loader-icon" class="loader mx-auto p-2"></div>
 
@@ -102,6 +102,9 @@
             orders.forEach((order) => {
                 renderOrderRow(order, false);
             });
+            $('[data-toggle="tooltip"]').tooltip({
+                trigger: 'hover'
+            });
         }).catch(function (error) {
             console.log(error);
         });
@@ -112,7 +115,13 @@
                 class: highlight ? "table-primary" : ""
             });
 
-            $("<td>").html(order.OrderID).appendTo(row);
+            $("<td>").html($("<a>", {
+                href: `@Url.Action("ViewOrderDetails", "Shipping")?orderID=${order.OrderID}`,
+                class: 'sitecolor',
+                style: 'text-decoration: underline !important;',
+                title: 'View Order Details',
+                "data-toggle": 'tooltip'
+            }).html(order.OrderID)).appendTo(row);
             $("<td>").html(order.ClientID).appendTo(row);
             $("<td>").html(order.ClientName).appendTo(row);
             $("<td>").html(order.TrailerNumber).appendTo(row);

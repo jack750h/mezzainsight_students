@@ -60,7 +60,7 @@ namespace Model
         public string GroupName { get; set; }
         [Required]
         [Display(Name = "Quantity")]
-        [Range(1, 99999, ErrorMessage = "Quantity must be between 0 and 99999.")]
+        [Range(0, 99999, ErrorMessage = "Quantity must be between 0 and 99999.")]
         public decimal Quantity { get; set; }
         [Required(ErrorMessage = "A unit is required.")]
         [Display(Name = "Unit")]
