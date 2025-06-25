@@ -14,22 +14,26 @@
                     </a>
                 </div>
             </div>
-            <h1 class="mt-4 text-center">Production Report between @ViewBag.StartDate and @ViewBag.EndDate</h1>
+            <div class="text-center my-4">
+                <h1 class="fw-bold">Production Report</h1>
+                <h4>@ViewBag.StartDate - @ViewBag.EndDate</h4>
+            </div>
 
             <div class="text-center">
                 @if (ViewBag.Count != null && (int)ViewBag.Count > 0)
                 {
-                    @*<div id="report-viewer-wrapper" class="text-center position-relative">                
-                        <div id="report-viewer-container" class="overflow-scroll" style="height: 60vh;">*@
-                            @Html.ReportViewer(ViewBag.ReportViewer as
-                           Microsoft.Reporting.WebForms.ReportViewer,
-                           new { @class = "mx-auto", @style = "background-color:white;max-height:60vh;overflow:scroll;" })
-                        @*</div>
-                    </div>*@
+                    @*<div id="report-viewer-wrapper" class="text-center position-relative">
+            <div id="report-viewer-container" class="overflow-scroll" style="height: 60vh;">*@
+                    @Html.ReportViewer(ViewBag.ReportViewer as
+                   Microsoft.Reporting.WebForms.ReportViewer,
+                   new { @class = "mx-auto", @style = "background-color:white;max-height:60vh;overflow:scroll;" })
+                    @*</div>
+            </div>*@
                 }
                 else
                 {
-                    <h4>There are no results!</h4>
+                    <p class="text-center my-3">No results could be found for this Report.</p>
+
                 }
             </div>
         </div>

@@ -107,6 +107,7 @@ namespace Repository
                 PalletNumber = row["PalletNumber"].ToString(),
                 ProductName = row["ProductName"].ToString(),
                 RecDateTime = row["RecDateTime"].ToString(),
+                PalletOrCase = row["PalletOrCase"].ToString()
             };
         }
 

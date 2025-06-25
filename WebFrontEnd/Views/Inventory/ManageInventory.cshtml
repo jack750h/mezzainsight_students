@@ -14,15 +14,19 @@
             </div>
             <br />
 
-            <h1 class="mt-4 text-center">Active Inventory</h1>
-            <div class="d-flex justify-content-start gap-2 my-4">
-                <div class="position-relative">
-                    <a href="#" data-bs-toggle="modal" data-bs-target="#filterActiveModal" class="btn btn-secondary">
-                        <i class="fas fa-filter"></i> Filter
+            <h2 class="text-center">
+                <i class="fa-solid fa-boxes-stacked sitecolor me-2"></i><b>Active Inventory</b>
+            </h2>
+            <br />
+
+            <div class="position-relative d-flex flex-row justify-content-start mb-3">
+                <div>
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#filterActiveModal" class="btn btn-secondary" data-toggle="tooltip" title="Filter">
+                        <i class="fas fa-filter"></i><span class="d-none d-sm-inline-block ms-2">Filter</span>
                     </a>
                 </div>
             </div>
-            <div style="overflow-y:scroll; height:60vh;" class="p-1">
+            <div style="overflow-y:scroll;" class="p-1">
                 <div class="modal fade" id="filterActiveModal" tabindex="-1" aria-labelledby="filterActiveModalLabel" aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">
@@ -305,16 +309,22 @@
                     </nav>
                 }
             </div>
+            <br />
 
-            <h1 class="mt-4 text-center">Deleted Inventory</h1>
-            <div class="d-flex justify-content-start gap-2 my-4">
-                <div class="position-relative">
-                    <a href="#" data-bs-toggle="modal" data-bs-target="#filterDeletedModal" class="btn btn-secondary">
-                        <i class="fas fa-filter"></i> Filter
+            <h2 class="text-center">
+                <i class="fa-solid fa-trash sitecolor me-2"></i><b>Deleted Inventory</b>
+            </h2>
+            <br />
+
+            <div class="position-relative d-flex flex-row justify-content-start mb-3">
+                <div>
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#filterDeletedModal" class="btn btn-secondary" data-toggle="tooltip" title="Filter">
+                        <i class="fas fa-filter"></i><span class="d-none d-sm-inline-block ms-2">Filter</span>
                     </a>
                 </div>
             </div>
-            <div style="overflow-y:scroll; height:60vh; margin-top:20px;" class="p-1">
+
+            <div style="overflow-y:scroll;" class="p-1">
                 <div class="modal fade" id="filterDeletedModal" tabindex="-1" aria-labelledby="filterDeletedModalLabel" aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">

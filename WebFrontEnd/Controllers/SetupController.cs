@@ -10,12 +10,14 @@ using System.Web;
 using System.Web.Http.Results;
 using System.Web.Mvc;
 using System.Web.Services.Description;
+using System.Web.UI.WebControls;
+using System.Windows.Controls.Primitives;
 using WebFrontEnd.Models;
 using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
-    //[AllUsersAuthorize]
+    [AllUsersAuthorize]
     public class SetupController : Controller
     {
         private readonly SetupService service = new SetupService();
@@ -446,11 +448,14 @@ namespace WebFrontEnd.Controllers
             ViewBag.MeasurementType = lookups.GetMeasurementTypes();
             ViewBag.Units = recipeService.GetUnitTypes();
             ViewBag.ProdCategory = lookups.GetProductCategorys().Where(c => c.Enabled);
-            return View(new Product());
+            var product = new Product();
+            product.Traceable = true;
+
+            return View(product);
         }
 
         [HttpPost]
-        public ActionResult CreateProduct(Product info)
+        public ActionResult CreateProduct(Product info, string selectedGroups)
         {
             ViewBag.Units = recipeService.GetUnitTypes();
             ViewBag.ProdCategory = lookups.GetProductCategorys().Where(c => c.Enabled);
@@ -458,13 +463,28 @@ namespace WebFrontEnd.Controllers
 
             if (ModelState.IsValid)
             {
-                if (!service.CreateProduct(info))
+                int newProductID = service.CreateProduct(info);
+
+                if (newProductID == -1)
                 {
                     TempData["Error"] = "Failed to create product.";
                     return View(info);
                 }
 
-                TempData["Success"] = "Product was successfully created!";
+                List<int> selectedGroupIDs = new List<int>();
+
+                if (selectedGroups.Length > 0)
+                {
+                    selectedGroupIDs = selectedGroups.Split(',')
+                    .Select(id => int.Parse(id)).ToList();
+                }
+
+                foreach (var selected in selectedGroupIDs)
+                {
+                    service.EditGrouping(selected, newProductID, 1);
+                }
+
+                TempData["Success"] = $"New Product: {info.ProductName} was successfully created!";
                 return RedirectToAction("ListProduct");
             }
 
@@ -485,7 +505,7 @@ namespace WebFrontEnd.Controllers
         }
 
         [HttpPost]
-        public ActionResult EditProduct(Product info, string prodCategory, string measurementType)
+        public ActionResult EditProduct(Product info, string selectedGroups)
         {
             ViewBag.Units = recipeService.GetUnitTypes();
             ViewBag.ProdCategory = lookups.GetProductCategorys();
@@ -497,6 +517,33 @@ namespace WebFrontEnd.Controllers
                 {
                     TempData["Error"] = $"Failed to edit product #{info.ProductID}: {info.ProductName}.";
                     return View(info);
+                }
+
+                List<int> selectedGroupIDs = new List<int>();
+
+                if (selectedGroups.Length > 0)
+                {
+                    selectedGroupIDs = selectedGroups.Split(',')
+                    .Select(id => int.Parse(id)).ToList();
+                }
+
+                List<int> existingGroupings = service.GetGroupsByProduct(info.ProductID)
+                    .Select(grp => grp.GroupID).ToList();
+
+                foreach (var selected in selectedGroupIDs)
+                {
+                    if (existingGroupings.IndexOf(selected) == -1)
+                    {
+                        service.EditGrouping(selected, info.ProductID, 1);
+                    }
+                }
+
+                foreach (var existing in existingGroupings)
+                {
+                    if (selectedGroupIDs.IndexOf(existing) == -1)
+                    {
+                        service.EditGrouping(existing, info.ProductID, 0);
+                    }
                 }
 
                 TempData["Success"] = $"Product #{info.ProductID}: {info.ProductName} was successfully edited!";
@@ -570,8 +617,31 @@ namespace WebFrontEnd.Controllers
             {
                 products = products.Where(p => p.Enabled == (enabled.ToString().ToLower() == "y")).ToList();
             }
-
+            
             return Json(products, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        public JsonResult GetGroups(List<Groups> allGroups, List<Groups> selectedGroups, string query)
+        {
+            var groups = new List<Groups>();
+
+            if (allGroups == null || allGroups.Count == 0)
+            {
+                groups = service.GetGroups();
+            }
+            else
+            {
+                groups = allGroups;
+            }
+
+            if (query != null && query.Length > 0)
+            {
+                groups = groups.Where(g => g.GroupName.ToLower().Contains(query.ToLower())).ToList();
+            }
+
+            return Json(groups.OrderBy(g => g.GroupName),
+                JsonRequestBehavior.AllowGet);
         }
 
         [HttpGet]
