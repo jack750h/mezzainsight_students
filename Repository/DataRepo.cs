@@ -13,11 +13,16 @@ namespace Repository
     {
         private readonly DataAccess db;
         private readonly SetupRepo setupRep;
+        private readonly RecipeRepo recipeRepo;
+        private readonly LookupsRepo lookUpRepo;
+        
 
         public DataRepo()
         {
             db = new DataAccess();
             setupRep = new SetupRepo();
+            recipeRepo = new RecipeRepo();
+            lookUpRepo = new LookupsRepo();
         }
 
         #region Gets
@@ -90,6 +95,17 @@ namespace Repository
         public List<Grouping> GetGroupings()
         {
             return setupRep.GetGroupings();
+        }
+
+        public List<MeasurementType> GetMeasurementType()
+        {
+            return lookUpRepo.GetMeasurementTypes();
+        }
+
+        public List<UnitType> GetUnitType()
+        {
+            return recipeRepo.GetUnitTypes();
+
         }
 
         public List<PalletLocation> GetPalletLocations()

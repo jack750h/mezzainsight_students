@@ -57,6 +57,16 @@ namespace Service
             return repo.GetGroups();
         }
 
+        public List<MeasurementType> GetMeasurementType()
+        {
+            return repo.GetMeasurementType();
+        }
+
+        public List<UnitType> GetUnitType()
+        {
+            return repo.GetUnitType();
+        }
+
         public List<PalletLocation> GetPalletLocations()
         {
             return repo.GetPalletLocations();

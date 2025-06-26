@@ -71,6 +71,20 @@ namespace WebFrontEnd.Controllers
             return Ok(service.GetGroupings());
         }
 
+        [Route("getMeasurementType")]
+        [HttpGet]
+        public IHttpActionResult GetMeasurementType()
+        {
+            return Ok(service.GetMeasurementType());
+        }
+
+        [Route("getUnitType")]
+        [HttpGet]
+        public IHttpActionResult GetUnitType()
+        {
+            return Ok(service.GetUnitType());
+        }
+
         #endregion
 
         #region Posts
