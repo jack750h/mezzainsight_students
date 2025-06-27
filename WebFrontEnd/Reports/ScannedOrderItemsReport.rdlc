@@ -19,31 +19,19 @@
       <Fields>
         <Field Name="OrderID">
           <DataField>OrderID</DataField>
-          <rd:TypeName>System.Int32</rd:TypeName>
+          <rd:TypeName>System.Int64</rd:TypeName>
         </Field>
         <Field Name="ClientID">
           <DataField>ClientID</DataField>
           <rd:TypeName>System.Int32</rd:TypeName>
         </Field>
-        <Field Name="ClientName">
-          <DataField>ClientName</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
         <Field Name="TrailerNumber">
           <DataField>TrailerNumber</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
-        <Field Name="RecDateTime">
-          <DataField>RecDateTime</DataField>
+        <Field Name="OrderRecDateTime">
+          <DataField>OrderRecDateTime</DataField>
           <rd:TypeName>System.DateTime</rd:TypeName>
-        </Field>
-        <Field Name="InsDateTime">
-          <DataField>InsDateTime</DataField>
-          <rd:TypeName>System.DateTime</rd:TypeName>
-        </Field>
-        <Field Name="Printed">
-          <DataField>Printed</DataField>
-          <rd:TypeName>System.Boolean</rd:TypeName>
         </Field>
         <Field Name="Completed">
           <DataField>Completed</DataField>
@@ -57,20 +45,80 @@
           <DataField>PalletNumber</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
-        <Field Name="ItemRecDateTime">
-          <DataField>ItemRecDateTime</DataField>
+        <Field Name="PalletOrCase">
+          <DataField>PalletOrCase</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="OrderItemRecDateTime">
+          <DataField>OrderItemRecDateTime</DataField>
           <rd:TypeName>System.DateTime</rd:TypeName>
         </Field>
-        <Field Name="ItemInsDateTime">
-          <DataField>ItemInsDateTime</DataField>
-          <rd:TypeName>System.DateTime</rd:TypeName>
+        <Field Name="ProductID">
+          <DataField>ProductID</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="CaseQuantity">
+          <DataField>CaseQuantity</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="UnitQuantity">
+          <DataField>UnitQuantity</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="GrossWeight">
+          <DataField>GrossWeight</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="TareWeight">
+          <DataField>TareWeight</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="NetWeight">
+          <DataField>NetWeight</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="PalletStatus">
+          <DataField>PalletStatus</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="SupBBD">
+          <DataField>SupBBD</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ProductCode">
+          <DataField>ProductCode</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ProductName">
+          <DataField>ProductName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="MeasurementType">
+          <DataField>MeasurementType</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="UnitID">
+          <DataField>UnitID</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="UnitQty">
+          <DataField>UnitQty</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="GTIN">
+          <DataField>GTIN</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Traceable">
+          <DataField>Traceable</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
         </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>Service</rd:DataSetName>
-        <rd:TableName>LookupsService</rd:TableName>
-        <rd:ObjectDataSourceSelectMethod>GetOrdersWithScannedItems</rd:ObjectDataSourceSelectMethod>
-        <rd:ObjectDataSourceType>Service.LookupsService, Service, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</rd:ObjectDataSourceType>
+        <rd:TableName>ShippingService</rd:TableName>
+        <rd:ObjectDataSourceSelectMethod>GetShippingListOrders</rd:ObjectDataSourceSelectMethod>
+        <rd:ObjectDataSourceType>Service.ShippingService, Service, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</rd:ObjectDataSourceType>
       </rd:DataSetInfo>
     </DataSet>
   </DataSets>
@@ -98,7 +146,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Item Instalation Date</Value>
+                                  <Value>Total Weight (kg)</Value>
                                   <Style>
                                     <FontSize>12pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -141,7 +189,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=FormatDateTime(Fields!ItemInsDateTime.Value, Microsoft.VisualBasic.DateFormat.ShortDate)</Value>
+                                  <Value>=Fields!GrossWeight.Value</Value>
                                   <Style>
                                     <FontSize>12pt</FontSize>
                                   </Style>
@@ -189,7 +237,7 @@
                           <Paragraph>
                             <TextRuns>
                               <TextRun>
-                                <Value>Order ID</Value>
+                                <Value>Shipping Date</Value>
                                 <Style>
                                   <FontSize>12pt</FontSize>
                                   <FontWeight>Bold</FontWeight>
@@ -230,7 +278,7 @@
                               <Paragraph>
                                 <TextRuns>
                                   <TextRun>
-                                    <Value>Client</Value>
+                                    <Value>PO #</Value>
                                     <Style>
                                       <FontSize>12pt</FontSize>
                                       <FontWeight>Bold</FontWeight>
@@ -271,7 +319,7 @@
                                   <Paragraph>
                                     <TextRuns>
                                       <TextRun>
-                                        <Value>Trailer Number</Value>
+                                        <Value>Item #</Value>
                                         <Style>
                                           <FontSize>12pt</FontSize>
                                           <FontWeight>Bold</FontWeight>
@@ -312,7 +360,7 @@
                                       <Paragraph>
                                         <TextRuns>
                                           <TextRun>
-                                            <Value>Order Record Date</Value>
+                                            <Value>GTIN</Value>
                                             <Style>
                                               <FontSize>12pt</FontSize>
                                               <FontWeight>Bold</FontWeight>
@@ -353,7 +401,7 @@
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value>Order Instalation Date</Value>
+                                                <Value>Item Description</Value>
                                                 <Style>
                                                   <FontSize>12pt</FontSize>
                                                   <FontWeight>Bold</FontWeight>
@@ -385,16 +433,16 @@
                                   <TablixMembers>
                                     <TablixMember>
                                       <TablixHeader>
-                                        <Size>2.5cm</Size>
+                                        <Size>3.11736cm</Size>
                                         <CellContents>
-                                          <Textbox Name="Textbox9">
+                                          <Textbox Name="Textbox11">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>Printed</Value>
+                                                    <Value>Pack Date</Value>
                                                     <Style>
                                                       <FontSize>12pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -426,16 +474,16 @@
                                       <TablixMembers>
                                         <TablixMember>
                                           <TablixHeader>
-                                            <Size>2.5cm</Size>
+                                            <Size>4.24625cm</Size>
                                             <CellContents>
-                                              <Textbox Name="Textbox10">
+                                              <Textbox Name="Textbox12">
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value>Completed</Value>
+                                                        <Value>Best Before Date</Value>
                                                         <Style>
                                                           <FontSize>12pt</FontSize>
                                                           <FontWeight>Bold</FontWeight>
@@ -467,16 +515,16 @@
                                           <TablixMembers>
                                             <TablixMember>
                                               <TablixHeader>
-                                                <Size>3.11736cm</Size>
+                                                <Size>3.77cm</Size>
                                                 <CellContents>
-                                                  <Textbox Name="Textbox11">
+                                                  <Textbox Name="Textbox13">
                                                     <CanGrow>true</CanGrow>
                                                     <KeepTogether>true</KeepTogether>
                                                     <Paragraphs>
                                                       <Paragraph>
                                                         <TextRuns>
                                                           <TextRun>
-                                                            <Value>Order Item ID</Value>
+                                                            <Value>Units</Value>
                                                             <Style>
                                                               <FontSize>12pt</FontSize>
                                                               <FontWeight>Bold</FontWeight>
@@ -506,93 +554,7 @@
                                                 </CellContents>
                                               </TablixHeader>
                                               <TablixMembers>
-                                                <TablixMember>
-                                                  <TablixHeader>
-                                                    <Size>4.24625cm</Size>
-                                                    <CellContents>
-                                                      <Textbox Name="Textbox12">
-                                                        <CanGrow>true</CanGrow>
-                                                        <KeepTogether>true</KeepTogether>
-                                                        <Paragraphs>
-                                                          <Paragraph>
-                                                            <TextRuns>
-                                                              <TextRun>
-                                                                <Value>Pallet Number</Value>
-                                                                <Style>
-                                                                  <FontSize>12pt</FontSize>
-                                                                  <FontWeight>Bold</FontWeight>
-                                                                  <Color>White</Color>
-                                                                </Style>
-                                                              </TextRun>
-                                                            </TextRuns>
-                                                            <Style>
-                                                              <TextAlign>Center</TextAlign>
-                                                            </Style>
-                                                          </Paragraph>
-                                                        </Paragraphs>
-                                                        <rd:DefaultName>Textbox2</rd:DefaultName>
-                                                        <Style>
-                                                          <Border>
-                                                            <Color>LightGrey</Color>
-                                                            <Style>Solid</Style>
-                                                          </Border>
-                                                          <BackgroundColor>#4e2447</BackgroundColor>
-                                                          <VerticalAlign>Middle</VerticalAlign>
-                                                          <PaddingLeft>2pt</PaddingLeft>
-                                                          <PaddingRight>2pt</PaddingRight>
-                                                          <PaddingTop>2pt</PaddingTop>
-                                                          <PaddingBottom>2pt</PaddingBottom>
-                                                        </Style>
-                                                      </Textbox>
-                                                    </CellContents>
-                                                  </TablixHeader>
-                                                  <TablixMembers>
-                                                    <TablixMember>
-                                                      <TablixHeader>
-                                                        <Size>3.77cm</Size>
-                                                        <CellContents>
-                                                          <Textbox Name="Textbox13">
-                                                            <CanGrow>true</CanGrow>
-                                                            <KeepTogether>true</KeepTogether>
-                                                            <Paragraphs>
-                                                              <Paragraph>
-                                                                <TextRuns>
-                                                                  <TextRun>
-                                                                    <Value>Item Record Date</Value>
-                                                                    <Style>
-                                                                      <FontSize>12pt</FontSize>
-                                                                      <FontWeight>Bold</FontWeight>
-                                                                      <Color>White</Color>
-                                                                    </Style>
-                                                                  </TextRun>
-                                                                </TextRuns>
-                                                                <Style>
-                                                                  <TextAlign>Center</TextAlign>
-                                                                </Style>
-                                                              </Paragraph>
-                                                            </Paragraphs>
-                                                            <rd:DefaultName>Textbox2</rd:DefaultName>
-                                                            <Style>
-                                                              <Border>
-                                                                <Color>LightGrey</Color>
-                                                                <Style>Solid</Style>
-                                                              </Border>
-                                                              <BackgroundColor>#4e2447</BackgroundColor>
-                                                              <VerticalAlign>Middle</VerticalAlign>
-                                                              <PaddingLeft>2pt</PaddingLeft>
-                                                              <PaddingRight>2pt</PaddingRight>
-                                                              <PaddingTop>2pt</PaddingTop>
-                                                              <PaddingBottom>2pt</PaddingBottom>
-                                                            </Style>
-                                                          </Textbox>
-                                                        </CellContents>
-                                                      </TablixHeader>
-                                                      <TablixMembers>
-                                                        <TablixMember />
-                                                      </TablixMembers>
-                                                    </TablixMember>
-                                                  </TablixMembers>
-                                                </TablixMember>
+                                                <TablixMember />
                                               </TablixMembers>
                                             </TablixMember>
                                           </TablixMembers>
@@ -630,7 +592,7 @@
                                   <Paragraph>
                                     <TextRuns>
                                       <TextRun>
-                                        <Value>=Fields!OrderID.Value</Value>
+                                        <Value>=Fields!OrderRecDateTime.Value</Value>
                                         <Style>
                                           <FontSize>12pt</FontSize>
                                         </Style>
@@ -661,14 +623,14 @@
                               <TablixHeader>
                                 <Size>2.76458cm</Size>
                                 <CellContents>
-                                  <Textbox Name="ClientName">
+                                  <Textbox Name="TrailerNumber1">
                                     <CanGrow>true</CanGrow>
                                     <KeepTogether>true</KeepTogether>
                                     <Paragraphs>
                                       <Paragraph>
                                         <TextRuns>
                                           <TextRun>
-                                            <Value>=Fields!ClientName.Value</Value>
+                                            <Value>=Fields!TrailerNumber.Value</Value>
                                             <Style>
                                               <FontSize>12pt</FontSize>
                                             </Style>
@@ -679,7 +641,7 @@
                                         </Style>
                                       </Paragraph>
                                     </Paragraphs>
-                                    <rd:DefaultName>ClientName</rd:DefaultName>
+                                    <rd:DefaultName>TrailerNumber1</rd:DefaultName>
                                     <Style>
                                       <Border>
                                         <Color>LightGrey</Color>
@@ -699,14 +661,14 @@
                                   <TablixHeader>
                                     <Size>3.43486cm</Size>
                                     <CellContents>
-                                      <Textbox Name="TrailerNumber">
+                                      <Textbox Name="OrderID">
                                         <CanGrow>true</CanGrow>
                                         <KeepTogether>true</KeepTogether>
                                         <Paragraphs>
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value>=Fields!TrailerNumber.Value</Value>
+                                                <Value>=Fields!OrderID.Value</Value>
                                                 <Style>
                                                   <FontSize>12pt</FontSize>
                                                 </Style>
@@ -717,7 +679,7 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <rd:DefaultName>TrailerNumber</rd:DefaultName>
+                                        <rd:DefaultName>OrderID</rd:DefaultName>
                                         <Style>
                                           <Border>
                                             <Color>LightGrey</Color>
@@ -737,14 +699,14 @@
                                       <TablixHeader>
                                         <Size>3.32903cm</Size>
                                         <CellContents>
-                                          <Textbox Name="RecDateTime">
+                                          <Textbox Name="GTIN">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=FormatDateTime(Fields!RecDateTime.Value, DateFormat.ShortDate)</Value>
+                                                    <Value>=Fields!GTIN.Value</Value>
                                                     <Style>
                                                       <FontSize>12pt</FontSize>
                                                     </Style>
@@ -755,7 +717,7 @@
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>RecDateTime</rd:DefaultName>
+                                            <rd:DefaultName>GTIN</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Color>LightGrey</Color>
@@ -775,14 +737,14 @@
                                           <TablixHeader>
                                             <Size>3.43486cm</Size>
                                             <CellContents>
-                                              <Textbox Name="InsDateTime">
+                                              <Textbox Name="ProductName">
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value>=FormatDateTime(Fields!InsDateTime.Value, DateFormat.ShortDate)</Value>
+                                                        <Value>=Fields!ProductName.Value</Value>
                                                         <Style>
                                                           <FontSize>12pt</FontSize>
                                                         </Style>
@@ -793,7 +755,7 @@
                                                     </Style>
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>InsDateTime</rd:DefaultName>
+                                                <rd:DefaultName>ProductName</rd:DefaultName>
                                                 <Style>
                                                   <Border>
                                                     <Color>LightGrey</Color>
@@ -811,16 +773,16 @@
                                           <TablixMembers>
                                             <TablixMember>
                                               <TablixHeader>
-                                                <Size>2.5cm</Size>
+                                                <Size>3.11736cm</Size>
                                                 <CellContents>
-                                                  <Textbox Name="Textbox54">
+                                                  <Textbox Name="OrderItemRecDateTime">
                                                     <CanGrow>true</CanGrow>
                                                     <KeepTogether>true</KeepTogether>
                                                     <Paragraphs>
                                                       <Paragraph>
                                                         <TextRuns>
                                                           <TextRun>
-                                                            <Value>=IIF(Fields!Printed.Value = true, "Yes", "No")</Value>
+                                                            <Value>=Fields!OrderItemRecDateTime.Value</Value>
                                                             <Style>
                                                               <FontSize>12pt</FontSize>
                                                             </Style>
@@ -831,7 +793,7 @@
                                                         </Style>
                                                       </Paragraph>
                                                     </Paragraphs>
-                                                    <rd:DefaultName>Textbox54</rd:DefaultName>
+                                                    <rd:DefaultName>OrderItemRecDateTime</rd:DefaultName>
                                                     <Style>
                                                       <Border>
                                                         <Color>LightGrey</Color>
@@ -849,16 +811,16 @@
                                               <TablixMembers>
                                                 <TablixMember>
                                                   <TablixHeader>
-                                                    <Size>2.5cm</Size>
+                                                    <Size>4.24625cm</Size>
                                                     <CellContents>
-                                                      <Textbox Name="Textbox57">
+                                                      <Textbox Name="SupBBD">
                                                         <CanGrow>true</CanGrow>
                                                         <KeepTogether>true</KeepTogether>
                                                         <Paragraphs>
                                                           <Paragraph>
                                                             <TextRuns>
                                                               <TextRun>
-                                                                <Value>=IIF(Fields!Completed.Value = true, "Yes", "No")</Value>
+                                                                <Value>=Fields!SupBBD.Value</Value>
                                                                 <Style>
                                                                   <FontSize>12pt</FontSize>
                                                                 </Style>
@@ -869,7 +831,7 @@
                                                             </Style>
                                                           </Paragraph>
                                                         </Paragraphs>
-                                                        <rd:DefaultName>Textbox57</rd:DefaultName>
+                                                        <rd:DefaultName>SupBBD</rd:DefaultName>
                                                         <Style>
                                                           <Border>
                                                             <Color>LightGrey</Color>
@@ -887,16 +849,16 @@
                                                   <TablixMembers>
                                                     <TablixMember>
                                                       <TablixHeader>
-                                                        <Size>3.11736cm</Size>
+                                                        <Size>3.77cm</Size>
                                                         <CellContents>
-                                                          <Textbox Name="OrderItemID">
+                                                          <Textbox Name="RecDateTime2">
                                                             <CanGrow>true</CanGrow>
                                                             <KeepTogether>true</KeepTogether>
                                                             <Paragraphs>
                                                               <Paragraph>
                                                                 <TextRuns>
                                                                   <TextRun>
-                                                                    <Value>=Fields!OrderItemID.Value</Value>
+                                                                    <Value>=Fields!UnitQty.Value</Value>
                                                                     <Style>
                                                                       <FontSize>12pt</FontSize>
                                                                     </Style>
@@ -907,7 +869,7 @@
                                                                 </Style>
                                                               </Paragraph>
                                                             </Paragraphs>
-                                                            <rd:DefaultName>OrderItemID</rd:DefaultName>
+                                                            <rd:DefaultName>RecDateTime</rd:DefaultName>
                                                             <Style>
                                                               <Border>
                                                                 <Color>LightGrey</Color>
@@ -923,87 +885,7 @@
                                                         </CellContents>
                                                       </TablixHeader>
                                                       <TablixMembers>
-                                                        <TablixMember>
-                                                          <TablixHeader>
-                                                            <Size>4.24625cm</Size>
-                                                            <CellContents>
-                                                              <Textbox Name="PalletNumber">
-                                                                <CanGrow>true</CanGrow>
-                                                                <KeepTogether>true</KeepTogether>
-                                                                <Paragraphs>
-                                                                  <Paragraph>
-                                                                    <TextRuns>
-                                                                      <TextRun>
-                                                                        <Value>=Fields!PalletNumber.Value</Value>
-                                                                        <Style>
-                                                                          <FontSize>12pt</FontSize>
-                                                                        </Style>
-                                                                      </TextRun>
-                                                                    </TextRuns>
-                                                                    <Style>
-                                                                      <TextAlign>Center</TextAlign>
-                                                                    </Style>
-                                                                  </Paragraph>
-                                                                </Paragraphs>
-                                                                <rd:DefaultName>PalletNumber</rd:DefaultName>
-                                                                <Style>
-                                                                  <Border>
-                                                                    <Color>LightGrey</Color>
-                                                                    <Style>Solid</Style>
-                                                                  </Border>
-                                                                  <VerticalAlign>Middle</VerticalAlign>
-                                                                  <PaddingLeft>2pt</PaddingLeft>
-                                                                  <PaddingRight>2pt</PaddingRight>
-                                                                  <PaddingTop>2pt</PaddingTop>
-                                                                  <PaddingBottom>2pt</PaddingBottom>
-                                                                </Style>
-                                                              </Textbox>
-                                                            </CellContents>
-                                                          </TablixHeader>
-                                                          <TablixMembers>
-                                                            <TablixMember>
-                                                              <TablixHeader>
-                                                                <Size>3.77cm</Size>
-                                                                <CellContents>
-                                                                  <Textbox Name="RecDateTime2">
-                                                                    <CanGrow>true</CanGrow>
-                                                                    <KeepTogether>true</KeepTogether>
-                                                                    <Paragraphs>
-                                                                      <Paragraph>
-                                                                        <TextRuns>
-                                                                          <TextRun>
-                                                                            <Value>=FormatDateTime(Fields!ItemRecDateTime.Value, DateFormat.ShortDate)</Value>
-                                                                            <Style>
-                                                                              <FontSize>12pt</FontSize>
-                                                                            </Style>
-                                                                          </TextRun>
-                                                                        </TextRuns>
-                                                                        <Style>
-                                                                          <TextAlign>Center</TextAlign>
-                                                                        </Style>
-                                                                      </Paragraph>
-                                                                    </Paragraphs>
-                                                                    <rd:DefaultName>RecDateTime</rd:DefaultName>
-                                                                    <Style>
-                                                                      <Border>
-                                                                        <Color>LightGrey</Color>
-                                                                        <Style>Solid</Style>
-                                                                      </Border>
-                                                                      <VerticalAlign>Middle</VerticalAlign>
-                                                                      <PaddingLeft>2pt</PaddingLeft>
-                                                                      <PaddingRight>2pt</PaddingRight>
-                                                                      <PaddingTop>2pt</PaddingTop>
-                                                                      <PaddingBottom>2pt</PaddingBottom>
-                                                                    </Style>
-                                                                  </Textbox>
-                                                                </CellContents>
-                                                              </TablixHeader>
-                                                              <TablixMembers>
-                                                                <TablixMember />
-                                                              </TablixMembers>
-                                                            </TablixMember>
-                                                          </TablixMembers>
-                                                        </TablixMember>
+                                                        <TablixMember />
                                                       </TablixMembers>
                                                     </TablixMember>
                                                   </TablixMembers>
@@ -1030,7 +912,7 @@
             <Top>0.03528cm</Top>
             <Left>0.00001in</Left>
             <Height>1.93738cm</Height>
-            <Width>35.80791cm</Width>
+            <Width>30.80791cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>

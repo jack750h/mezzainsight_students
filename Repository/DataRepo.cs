@@ -286,7 +286,8 @@ namespace Repository
                 new ParmStruct("@OrderItemID", SqlDbType.Int, 0, info.OrderItemID, ParameterDirection.Input),
                 new ParmStruct("@OrderID", SqlDbType.Int, 0, info.OrderID, ParameterDirection.Input),
                 new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
-                new ParmStruct("@RecDateTime", SqlDbType.VarChar, 100, info.RecDateTime, ParameterDirection.Input)
+                new ParmStruct("@RecDateTime", SqlDbType.VarChar, 100, info.RecDateTime, ParameterDirection.Input),
+                new ParmStruct("@PalletOrCase", SqlDbType.VarChar, 100, info.PalletOrCase, ParameterDirection.Input)
             };
 
             try

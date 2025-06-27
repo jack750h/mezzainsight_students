@@ -31,25 +31,32 @@
                         <thead class="sticky-top">
                             <tr>
                                 <th>
-                                    Order ID
+                                    Item #
                                 </th>
                                 <th>
-                                    Client ID
+                                    Shipping Date
                                 </th>
                                 <th>
-                                    Client Name
+                                    PO #
                                 </th>
                                 <th>
-                                    Trailer Number
+                                    GTIN
                                 </th>
                                 <th>
-                                    Rec. Date Time
+                                    Item Description
+                                </th>
+
+                                <th>
+                                    Pack Date
                                 </th>
                                 <th>
-                                    Printed
+                                    Best Before Date
                                 </th>
                                 <th>
-                                    Completed
+                                    Units
+                                </th>
+                                <th>
+                                    Total Weight (kg)
                                 </th>
                                 <th></th>
                             </tr>
@@ -114,7 +121,7 @@
                 id: `row-category-${order.OrderID}`,
                 class: highlight ? "table-primary" : ""
             });
-
+            
             $("<td>").html($("<a>", {
                 href: `@Url.Action("ViewOrderDetails", "Shipping")?orderID=${order.OrderID}`,
                 class: 'sitecolor',
@@ -122,21 +129,25 @@
                 title: 'View Order Details',
                 "data-toggle": 'tooltip'
             }).html(order.OrderID)).appendTo(row);
-            $("<td>").html(order.ClientID).appendTo(row);
-            $("<td>").html(order.ClientName).appendTo(row);
+            $("<td>").html(order.OrderRecDateTime).appendTo(row);
             $("<td>").html(order.TrailerNumber).appendTo(row);
-            $("<td>").html(order.RecDateTime).appendTo(row);
+            $("<td>").html(order.GTIN).appendTo(row);
+            $("<td>").html(order.ProductName).appendTo(row);
+            $("<td>").html(order.OrderItemRecDateTime).appendTo(row);
+            $("<td>").html(order.SupBBD).appendTo(row);
+            $("<td>").html(order.UnitQty).appendTo(row);
+            $("<td>").html(order.GrossWeight).appendTo(row);
 
-            var printedTd = $("<td>").attr("id", `td-isprinted-${order.OrderID}`).appendTo(row);
-            changeIcon(printedTd, !order.Printed);
+            //var printedTd = $("<td>").attr("id", `td-isprinted-${order.OrderID}`).appendTo(row);
+            //changeIcon(printedTd, !order.Printed);
 
-            var completedTd = $("<td>").attr("id", `td-iscompleted-${order.OrderID}`).appendTo(row);
-            changeIcon(completedTd, !order.Completed);
+            //var completedTd = $("<td>").attr("id", `td-iscompleted-${order.OrderID}`).appendTo(row);
+            //changeIcon(completedTd, !order.Completed);
 
-            var buttonTd = $("<td>").addClass("button-td").appendTo(row);
-            var flexDiv = $("<div>").addClass("d-flex flex-row gap-1 z-3").appendTo(buttonTd);
+            //var buttonTd = $("<td>").addClass("button-td").appendTo(row);
+            //var flexDiv = $("<div>").addClass("d-flex flex-row gap-1 z-3").appendTo(buttonTd);
 
-            createCompleteButton(flexDiv, order.Completed, order.OrderID, order.ClientName);
+            //createCompleteButton(flexDiv, order.Completed, order.OrderID, order.ClientName);
 
             $("#order-list").append(row);
         }

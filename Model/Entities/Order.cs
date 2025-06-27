@@ -49,6 +49,8 @@ namespace Model
         public string PalletNumber { get; set; }
 
         public string RecDateTime { get; set; }
+
+        public string PalletOrCase { get; set; }
     }
 
     public class OrderItemInfo
@@ -86,6 +88,42 @@ namespace Model
         public string PalletNumber { get; set; }
         public DateTime ItemRecDateTime { get; set; }
         public DateTime ItemInsDateTime { get; set; }
+    }
+
+    public class ShippingHeaderWithProductDetails
+    {
+        // Order Header Info
+        public long OrderID { get; set; }
+        public int ClientID { get; set; }
+        public string TrailerNumber { get; set; }
+        public string OrderRecDateTime { get; set; }
+        public bool Completed { get; set; }
+
+        // Order Item Info
+        public int OrderItemID { get; set; }
+        public string PalletNumber { get; set; }
+        public string PalletOrCase { get; set; }
+        public string OrderItemRecDateTime { get; set; }
+
+        // Pallet/Product Info
+        public int ProductID { get; set; }
+        public int CaseQuantity { get; set; }
+        public int UnitQuantity { get; set; }
+        public decimal GrossWeight { get; set; }
+        public decimal TareWeight { get; set; }
+        public decimal NetWeight { get; set; }
+        public int PalletStatus { get; set; }
+        public string SupBBD { get; set; }
+        public string PONumber { get; set; }
+
+        // Product Info
+        public string ProductCode { get; set; }
+        public string ProductName { get; set; }
+        public string MeasurementType { get; set; }
+        public int UnitID { get; set; }
+        public decimal UnitQty { get; set; }
+        public string GTIN { get; set; }
+        public bool Traceable { get; set; }
     }
 
 }

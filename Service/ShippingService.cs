@@ -24,6 +24,13 @@ namespace Service
             return repo.GetOrders();
         }
 
+        //Get the shipping information header with products
+        public List<ShippingHeaderWithProductDetails> GetShippingListOrders()
+        {
+            return repo.GetShippingListOrders();
+        }
+
+
         public OrderHeaderInfo GetOrder(int orderID)
         {
             return repo.GetOrder(orderID);

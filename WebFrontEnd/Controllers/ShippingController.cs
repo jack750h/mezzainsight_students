@@ -53,7 +53,8 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ScannedOrderItems()
         {
-            List<ScannedOrderItem> info = lookups.GetOrdersWithScannedItems();
+            //List<ScannedOrderItem> info = lookups.GetOrdersWithScannedItems();
+            List<ShippingHeaderWithProductDetails> info = service.GetShippingListOrders();
             ViewBag.Count = info.Count;
             ViewBag.ReportViewer = GenerateScannedOrderItemsReport(info);
 
@@ -63,17 +64,17 @@ namespace WebFrontEnd.Controllers
         [HttpGet]
         public JsonResult LoadOrderList(int? orderID, string clientName, char? completed)
         {
-            var orders = service.GetOrders();
+            var orders = service.GetShippingListOrders();
 
             if (orderID != null)
             {
                 orders = orders.Where(o => o.OrderID == orderID.Value).ToList();
             }
 
-            if (clientName != null && clientName.Trim().Length > 0)
-            {
-                orders = orders.Where(o => o.ClientName.ToLower().Contains(clientName.ToLower())).ToList();
-            }
+            //if (clientName != null && clientName.Trim().Length > 0)
+            //{
+            //    orders = orders.Where(o => o.ClientName.ToLower().Contains(clientName.ToLower())).ToList();
+            //}
 
             if (completed != null)
             {
@@ -110,7 +111,7 @@ namespace WebFrontEnd.Controllers
             return Json(clients, JsonRequestBehavior.AllowGet);
         }
 
-        private ReportViewer GenerateScannedOrderItemsReport(List<ScannedOrderItem> info)
+        private ReportViewer GenerateScannedOrderItemsReport(List<ShippingHeaderWithProductDetails> info)
         {
             ReportViewer reportViewer = new ReportViewer
             {

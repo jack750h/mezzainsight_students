@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Types;
+using System.Globalization;
 
 namespace Repository
 {
@@ -28,6 +29,21 @@ namespace Repository
             foreach (DataRow dr in dt.Rows)
             {
                 orders.Add(PopulateOrderHeaderInfoObj(dr));
+            }
+
+            return orders;
+        }
+
+        //get shipping orders from stored procedure and sanitize data.
+        public List<ShippingHeaderWithProductDetails> GetShippingListOrders()
+        {
+            List<ShippingHeaderWithProductDetails> orders = new List<ShippingHeaderWithProductDetails>();
+
+            DataTable dt = db.GetData("spGetOrderWithProductDetails");
+
+            foreach (DataRow dr in dt.Rows)
+            {
+                orders.Add(PopulateShippingOrderObj(dr));
             }
 
             return orders;
@@ -124,5 +140,46 @@ namespace Repository
                 Completed = Convert.ToBoolean(row["Completed"])
             };
         }
+
+
+        private static ShippingHeaderWithProductDetails PopulateShippingOrderObj(DataRow row)
+        {
+            return new ShippingHeaderWithProductDetails
+            {
+                // Order Header Info
+                OrderID = Convert.ToInt64(row["OrderID"]),
+                ClientID = Convert.ToInt32(row["ClientID"]),
+                TrailerNumber = row["TrailerNumber"].ToString(),
+                OrderRecDateTime = row["OrderRecDateTime"].ToString(),
+                Completed = Convert.ToBoolean(row["Completed"]),
+
+                // Order Item Info
+                OrderItemID = Convert.ToInt32(row["OrderItemID"]),
+                PalletNumber = row["PalletNumber"].ToString(),
+                PalletOrCase = row["PalletOrCase"].ToString(),
+                OrderItemRecDateTime = row["OrderItemRecDateTime"].ToString(),
+
+                // Pallet/Product Info
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                CaseQuantity = Convert.ToInt32(row["CaseQuantity"]),
+                UnitQuantity = Convert.ToInt32(row["UnitQuantity"]),
+                GrossWeight = Convert.ToDecimal(row["GrossWeight"]),
+                TareWeight = Convert.ToDecimal(row["TareWeight"]),
+                NetWeight = Convert.ToDecimal(row["NetWeight"]),
+                PalletStatus = Convert.ToInt32(row["PalletStatus"]),
+                PONumber = row["PONumber"].ToString(),
+                SupBBD = row["SupBBD"].ToString(),
+
+                // Product Info
+                ProductCode = row["ProductCode"].ToString(),
+                ProductName = row["ProductName"].ToString(),
+                MeasurementType = row["MeasurementType"].ToString(),
+                UnitID = Convert.ToInt32(row["UnitID"]),
+                UnitQty = Convert.ToDecimal(row["UnitQty"]),
+                GTIN = row["GTIN"].ToString(),
+                Traceable = Convert.ToBoolean(row["Traceable"])
+            };
+        }
+
     }
 }
