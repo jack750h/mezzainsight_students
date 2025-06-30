@@ -403,44 +403,19 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        public ActionResult ListProduct(int? productIDQuery, string productNameQuery, int? categoryQuery, string enabledQuery)
+        public ActionResult ListProduct()
         {
-            return View();
-            //var products = service.GetProducts();
+            var products = service.GetProducts();
 
-            //if (productIDQuery != null)
-            //{
-            //    products = products.Where(prod => prod.ProductID == productIDQuery).ToList();
-            //}
+            ProductListVM vm = new ProductListVM()
+            {
+                DisplayProduct = new Product(),
+                Products = products
+            };
 
-            //if (!string.IsNullOrWhiteSpace(productNameQuery))
-            //{
-            //    products = products.Where(prod => prod.ProductName.ToLower().Contains(productNameQuery.ToLower())).ToList();
-            //}
+            ViewBag.Categories = lookups.GetProductCategorys();
 
-            //if (categoryQuery != null)
-            //{
-            //    products = products.Where(prod => prod.ProductCategory == categoryQuery).ToList();
-            //}
-
-            //if (!string.IsNullOrWhiteSpace(enabledQuery))
-            //{
-            //    products = products.Where(prod => prod.Enabled == (enabledQuery == "Y")).ToList();
-            //}
-
-            //ProductListVM vm = new ProductListVM()
-            //{
-            //    ProductIDQuery = productIDQuery,
-            //    ProductNameQuery = productNameQuery,
-            //    CategoryQuery = categoryQuery,
-            //    EnabledQuery = enabledQuery,
-
-            //    Products = products
-            //};
-
-            //ViewBag.Categories = service.GetCategorys().OrderBy(o => o.ProductCategory);
-
-            //return View(vm);
+            return View(vm);
         }
 
         public ActionResult CreateProduct()

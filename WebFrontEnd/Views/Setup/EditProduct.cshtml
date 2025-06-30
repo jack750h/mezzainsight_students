@@ -36,9 +36,9 @@
 
                     <div class="row my-2">
                         <div class="col">
-                            @Html.LabelFor(model => model.ProductCategory, htmlAttributes: new { @class = "control-label col" })
-                            @Html.DropDownListFor(model => model.ProductCategory, new SelectList(ViewBag.ProdCategory, "ProductCategoryID", "CategoryName", "ProductCategoryID"), "-- Select a Category --", new { @class = "form-control" })
-                            @Html.ValidationMessageFor(model => model.ProductCategory, "", new { @class = "text-danger" })
+                            @Html.LabelFor(model => model.CategoryID, htmlAttributes: new { @class = "control-label col" })
+                            @Html.DropDownListFor(model => model.CategoryID, new SelectList(ViewBag.ProdCategory, "CategoryID", "CategoryName", "CategoryID"), "-- Select a Category --", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.CategoryID, "", new { @class = "text-danger" })
                         </div>
                         <div class="col">
                             @Html.LabelFor(model => model.ProductCode, htmlAttributes: new { @class = "control-label col" })
@@ -156,6 +156,11 @@
                             @Html.LabelFor(model => model.Traceable, htmlAttributes: new { @class = "control-label col me-2" })
                             @Html.CheckBoxFor(model => model.Traceable, new { htmlAttributes = new { @class = "form-control" } })
                             @Html.ValidationMessageFor(model => model.Traceable, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col my-auto">
+                            @Html.LabelFor(model => model.NoHeaderOnLabel, htmlAttributes: new { @class = "control-label col me-2" })
+                            @Html.CheckBoxFor(model => model.NoHeaderOnLabel, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.NoHeaderOnLabel, "", new { @class = "text-danger" })
                         </div>
                     </div>
 

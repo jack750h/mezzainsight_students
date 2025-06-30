@@ -20,7 +20,7 @@ namespace Model
         [Required(ErrorMessage = "A category is required.")]
         [Display(Name = "Category")]
         //[Range(0, int.MaxValue, ErrorMessage = "A category is required.")]
-        public int? ProductCategory { get; set; }
+        public int? CategoryID { get; set; }
 
         [Display(Name = "Category")]
         public string CategoryName { get; set; }
@@ -105,5 +105,8 @@ namespace Model
 
         [Display(Name = "Traceable?")]
         public bool Traceable { get; set; }
+
+        [Display(Name = "No Header on Label?")]
+        public bool NoHeaderOnLabel { get; set; }
     }
 }

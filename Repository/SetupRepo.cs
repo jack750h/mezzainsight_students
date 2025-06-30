@@ -241,7 +241,7 @@ namespace Repository
             List<ParmStruct> parms = new List<ParmStruct>
             {
                 _productIDOutput,
-                new ParmStruct("ProductCategory", SqlDbType.Int, 0, info.ProductCategory, ParameterDirection.Input),
+                new ParmStruct("ProductCategory", SqlDbType.Int, 0, info.CategoryID, ParameterDirection.Input),
                 new ParmStruct("ProductCode", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
                 new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
                 new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementTypeID, ParameterDirection.Input),
@@ -259,8 +259,8 @@ namespace Repository
                 new ParmStruct("Vendor", SqlDbType.VarChar, 50, info.Vendor, ParameterDirection.Input),
                 new ParmStruct("MezzaItemNumber", SqlDbType.VarChar, 50, info.MezzaItemNumber, ParameterDirection.Input),
                 new ParmStruct("GTIN", SqlDbType.VarChar, 50, info.GTIN, ParameterDirection.Input),
-                new ParmStruct("@Traceable", SqlDbType.Bit, 0, info.Traceable, ParameterDirection.Input)
-
+                new ParmStruct("@Traceable", SqlDbType.Bit, 0, info.Traceable, ParameterDirection.Input),
+                new ParmStruct("@NoHeaderOnLabel", SqlDbType.Bit, 0, info.NoHeaderOnLabel, ParameterDirection.Input)
             };
 
             db.SendData("spCreateProduct", parms);
@@ -280,7 +280,7 @@ namespace Repository
             List<ParmStruct> parms = new List<ParmStruct>
             {
                 new ParmStruct("@ProductID", SqlDbType.Int, 0, info.ProductID, ParameterDirection.Input),
-                new ParmStruct("ProductCategory", SqlDbType.Int, 0, info.ProductCategory, ParameterDirection.Input),
+                new ParmStruct("ProductCategory", SqlDbType.Int, 0, info.CategoryID, ParameterDirection.Input),
                 new ParmStruct("ProductCode", SqlDbType.VarChar, 50, info.ProductCode, ParameterDirection.Input),
                 new ParmStruct("ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
                 new ParmStruct("MeasurementType", SqlDbType.Int, 0, info.MeasurementTypeID, ParameterDirection.Input),
@@ -299,7 +299,8 @@ namespace Repository
                 new ParmStruct("Vendor", SqlDbType.VarChar, 50, info.Vendor, ParameterDirection.Input),
                 new ParmStruct("MezzaItemNumber", SqlDbType.VarChar, 50, info.MezzaItemNumber, ParameterDirection.Input),
                 new ParmStruct("GTIN", SqlDbType.VarChar, 50, info.GTIN, ParameterDirection.Input),
-                new ParmStruct("@Traceable", SqlDbType.Bit, 0, info.Traceable, ParameterDirection.Input)
+                new ParmStruct("@Traceable", SqlDbType.Bit, 0, info.Traceable, ParameterDirection.Input),
+                new ParmStruct("@NoHeaderOnLabel", SqlDbType.Bit, 0, info.NoHeaderOnLabel, ParameterDirection.Input)
             };
 
             return db.SendData("spEditProduct", parms) > 0;
@@ -332,7 +333,7 @@ namespace Repository
             return new Product
             {
                 ProductID = Convert.ToInt32(row["ProductID"]),
-                ProductCategory = Convert.ToInt32(row["ProductCategory"]),
+                CategoryID = Convert.ToInt32(row["ProductCategory"]),
                 CategoryName = row["CategoryName"].ToString(),
                 ProductCode = row["ProductCode"].ToString(),
                 ProductName = row["ProductName"].ToString(),
@@ -354,7 +355,8 @@ namespace Repository
                 Vendor = row["Vendor"].ToString(),
                 MezzaItemNumber = row["MezzaItemNumber"].ToString(),
                 GTIN = row["GTIN"].ToString(),
-                Traceable = Convert.ToBoolean(row["Traceable"])
+                Traceable = Convert.ToBoolean(row["Traceable"]),
+                NoHeaderOnLabel = Convert.ToBoolean(row["NoHeaderOnLabel"])
             };
         }
         #endregion

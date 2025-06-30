@@ -22,9 +22,9 @@
                         <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
                     </a>
 
-                    <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="btn btn-secondary" data-toggle="tooltip" title="Filter Products">
+                    <button id="toggleFiltersBtn" class="btn btn-secondary" data-toggle="tooltip" title="Filter Products">
                         <i class="fas fa-filter"></i><span class="d-none d-sm-inline-block ms-2">Filter</span>
-                    </a>
+                    </button>
                 </div>
 
                 <a href="@Url.Action("ProductLoadToScales", "Setup")" class="btn btn-warning" data-toggle="tooltip" title="Load Products to Scales">
@@ -32,109 +32,148 @@
                 </a>
             </div>
 
-            <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="filterModalLabel">
-                                <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Products</b>
-                            </h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <form action="" method="get" id="searchForm">
-                                <div class="row" style="margin: 0 auto;">
-                                    <div class="col">
-                                        <label class="d-block text-start py-2">Product ID</label>
-                                        <input name="productID" type="text" class="form-control search-text" placeholder="Product ID"/>
-                                    </div>
-                                    <div class="col">
-                                        <label class="d-block text-start py-2">Product Name</label>
-                                        <input name="productName" type="text" class="form-control search-text" placeholder="Product Name" />
-                                    </div>
-                                </div>
-
-                                <div class="row" style="margin: 0 auto;">
-                                    <div class="col">
-                                        <label class="d-block text-start py-2">Category</label>
-                                    </div>
-                                    <div class="col">
-                                        <label class="d-block text-start py-2">Enabled?</label>
-                                        <select name="isEnabled" class="form-control search-text">
-                                            <option value="">-- Select a Status --</option>
-                                            <option value="Y">Yes</option>
-                                            <option value="N">No</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="d-flex justify-content-center mt-3" style="margin: 0 auto;">
-                                    <button id="submitFilters" type="submit" class="btn btn-sitecolor mx-2">
-                                        <i class="fas fa-search"></i><span class="d-none d-sm-inline-block ms-2">Search</span>
-                                    </button>
-                                    <button id="clearFilters" type="button" class="btn btn-secondary mx-2">
-                                        <i class="fas fa-broom"></i><span class="d-none d-sm-inline-block ms-2">Clear Filters</span>
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
+            <div id="filterDropdown" style="display: none;">
+                <div class="d-flex flex-row card border-dark p-3 mb-3">
+                    <div class="col me-4">
+                        @Html.Label("Product ID", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.Editor("ProductIDQuery", new { htmlAttributes = new { @class = "form-control search-text border-dark", @id = "productIDQuery" } })
+                    </div>
+                    <div class="col me-4">
+                        @Html.Label("Product Name", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.Editor("ProductNameQuery", new { htmlAttributes = new { @class = "form-control search-text border-dark", @id = "productNameQuery" } })
+                    </div>
+                    <div class="col me-4">
+                        @Html.Label("Category", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.DropDownList("CategoryQuery", new SelectList(ViewBag.Categories, "CategoryID", "CategoryName"), "-- Select a Category --", new { @class = "form-control search-text border-dark", @id = "categoryQuery" })
+                    </div>
+                    <div class="col me-4">
+                        @Html.Label("Enabled?", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.DropDownList("EnabledQuery",
+                        new List<SelectListItem>
+                            {
+                            new SelectListItem { Text = "Yes", Value = "Y" },
+                            new SelectListItem { Text = "No", Value = "N" }
+                            }, "-- Select a Status --", new { @class = "form-control search-text border-dark", @id = "enabledQuery" })
+                    </div>
+                    <div class="m-auto px-4">
+                        <button id="clearFiltersBtn" type="button" class="btn btn-secondary">
+                            <i class="fas fa-broom"></i><span class="d-none d-md-inline-block ms-2">Clear Filters</span>
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <div id="row-loader-icon" class="loader mx-auto p-2"></div>
-
             <div id="product-list-div" class="card">
                 <div style="max-height: 62vh;" class="overflow-scroll">
-                    <table class="table table-striped">
+                    <table class="table">
                         <thead class="sticky-top">
                             <tr>
                                 <th class="sortable" data-sort="number">
-                                    Product ID
-                                    @*<span class="sort-icon"></span>*@
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductID)
                                 </th>
                                 <th class="sortable" data-sort="string">
-                                    Product Name
-                                    @*<span class="sort-icon"></span>*@
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductName)
                                 </th>
                                 <th class="sortable" data-sort="string">
-                                    Category
-                                    @*<span class="sort-icon"></span>*@
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.CategoryName)
                                 </th>
                                 <th class="sortable" data-sort="string">
-                                    Product Code
-                                    @*<span class="sort-icon"></span>*@
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.ProductCode)
                                 </th>
                                 <th class="sortable" data-sort="string">
-                                    Type
-                                    @*<span class="sort-icon"></span>*@
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.TypeName)
                                 </th>
                                 <th class="sortable" data-sort="number">
-                                    Best Before Date (in Days)
-                                    @*<span class="sort-icon"></span>*@
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.BBD)
                                 </th>
                                 <th class="sortable" data-sort="number">
-                                    Tare
-                                    @*<span class="sort-icon"></span>*@
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.Tare)
                                 </th>
                                 <th class="sortable" data-sort="string">
-                                    Group Type
-                                    @*<span class="sort-icon"></span>*@
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.GroupType)
                                 </th>
                                 <th class="sortable" data-sort="string">
-                                    Allergens
-                                    @*<span class="sort-icon"></span>*@
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.Allergen)
                                 </th>
                                 <th class="sortable" data-sort="boolean">
-                                    Enabled?
-                                    @*<span class="sort-icon"></span>*@
+                                    @Html.DisplayNameFor(model => model.DisplayProduct.Enabled)
                                 </th>
-                                <th></th>
+                                <th style="position: sticky; right: 0;"></th>
                             </tr>
                         </thead>
-                        <tbody id="product-list"></tbody>
+                        <tbody id="product-list">
+                            @foreach (var item in Model.Products)
+                            {
+                                <tr id="row-@item.ProductID"
+                                    data-productid="@item.ProductID"
+                                    data-productname="@item.ProductName"
+                                    data-categoryid="@item.CategoryID"
+                                    data-enabled="@item.Enabled">
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ProductID)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ProductName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.CategoryName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ProductCode)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.TypeName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.BBD)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Tare)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.GroupType)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Allergen)
+                                    </td>
+                                    <td id="productEnabledText-@item.ProductID">
+                                        @(item.Enabled ? "Yes" : "No")
+                                    </td>
+                                    <td style="position: sticky; right: 0;">
+                                        <div class="d-flex flex-row gap-1 z-3">
+                                            <button class="btn btn-sm @(!item.Enabled ? "btn-success" : "btn-danger") btn-enable"
+                                                    title="@(!item.Enabled ? "Enable" : "Disable")"
+                                                    data-toggle="tooltip"
+                                                    data-productid="@item.ProductID"
+                                                    data-productname="@item.ProductName"
+                                                    data-enabled="@item.Enabled">
+                                                <i class="fas @(!item.Enabled ? "fa-check" : "fa-ban")"></i>
+                                            </button>
+                                            <a href="@Url.Action("EditProduct", new { productID = item.ProductID })"
+                                               class="btn btn-sm btn-warning"
+                                               title="Edit / Details"
+                                               data-toggle="tooltip">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </a>
+                                            <button class="btn btn-sm btn-dark btn-view-groups"
+                                                    data-productid="@item.ProductID"
+                                                    data-productname="@item.ProductName"
+                                                    data-bs-toggle="modal" data-bs-target="#groupsModal"
+                                                    title="View Groups"
+                                                    data-toggle="tooltip">
+                                                <i class="fas fa-object-group"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
                     </table>
                 </div>
+            </div>
+
+            <div id="noResultsFoundMsg" class="alert alert-primary text-center" style="display: none;">
+                No products found with the specified criteria.
             </div>
         </div>
     </div>
@@ -161,129 +200,66 @@
 
 <script>
     $(document).ready(function () {
-        var productList;
+        console.log("jQuery loaded!");
 
-        console.log("jQuery loaded");
+        $(document).on("click", "#toggleFiltersBtn", function (e) {
+            e.preventDefault();
+            var dropdownVisible = $("#filterDropdown").is(":visible");
 
-        $('#product-list-div').hide();
+            $("#filterDropdown").slideToggle("fast");
+        })
 
-        function fetchRows(id = null, name = null, enabled = null) {
-            var params = {
-                productID: id?.trim() || null,
-                productName: name?.trim(),
-                enabled: enabled?.trim() || null,
-            };
-
-            return $.ajax({
-                type: 'GET',
-                url: '@Url.Action("LoadProductList", "Setup")',
-                data: params,
-                beforeSend: function () {
-                    $('#product-list-div').hide();
-                    $('#row-loader-icon').show();
-                },
-                complete: function () {
-                    $('#row-loader-icon').hide();
-                    $('#product-list-div').show();
-                }
-            });
-        };
-
-        fetchRows().then(function (products) {
-            products.forEach((product) => {
-                renderProductRow(product, false);
-            });
-            $('[data-toggle="tooltip"]').tooltip({
-                trigger: 'hover'
-            });
-        }).catch(function (error) {
-            errorMessage("Failed to fetch products.")
-            console.log(error);
+        $(document).on("click", "#clearFiltersBtn", function (e) {
+            e.preventDefault();
+            $(".search-text").val('');
+            filterProducts();
         });
 
-        function renderProductRow(product) {
-            var row = $("<tr>", {
-                id: `row-product-${product.ProductID}`
-            });
+        $(document).on("input", ".search-text", filterProducts);
 
-            $("<td>").html(product.ProductID).appendTo(row);
-            $("<td>").html(product.ProductName).appendTo(row);
-            $("<td>").html(product.CategoryName).appendTo(row);
-            $("<td>").html(product.ProductCode).appendTo(row);
-            $("<td>").html(product.TypeName).appendTo(row);
-            $("<td>").html(product.BBD).appendTo(row);
-            $("<td>").html(product.Tare).appendTo(row);
-            $("<td>").html(product.GroupType).appendTo(row);
-            $("<td>").html(product.Allergen).appendTo(row);
+        $(document).on("click", ".btn-view-groups", function (e) {
+            $("#groupList").html("");
 
-            var iconTd = $("<td>").attr("id", `td-isenabled-${product.ProductID}`).appendTo(row);
-            changeEnableIcon(iconTd, !product.Enabled);
-
-            var buttonTd = $("<td>").addClass("button-td").appendTo(row);
-            var flexDiv = $("<div>").addClass("d-flex flex-row gap-1 z-3").appendTo(buttonTd);
-
-            createGroupsButton(flexDiv, product.ProductID, product.ProductName);
-            createEnableButton(flexDiv, product.Enabled, product.ProductID, product.ProductName);
-            createEditButton(flexDiv, product.ProductID);
-
-            $("#product-list").append(row);
-        }
-
-        function fetchGroups(productID) {
-            var params = {
-                productID: productID
-            };
-
-            return $.ajax({
-                type: 'GET',
-                url: '@Url.Action("GetGroupsByProduct", "Setup")',
-                data: params
-            });
-        }
-
-        function renderGroupCard(div, group) {
-            var card = $("<div>", {
-                class: `card m-2 p-2`
-            });
-
-            var link = $("<a>", {
-                href: `@Url.Action("ListGroupingInfo", "Setup")?groupID=${group.GroupID}`,
-                class: 'sitecolor'
-            })
-
-            link.html(group.GroupName);
-
-            link.appendTo(card);
-            card.appendTo(div);
-        }
-
-        $(document).on("click", ".btn-groups", function (e) {
-            var productID = $(this).data("productid");
+            var productID = $(this).data("productid") ?? 0;
             var productName = $(this).data("productname");
 
-            $("#groups-productName").html(productName);
+            fetchGroups(productID).then(function (groups) {
+                $("#groups-productName").html(`Groups for ${productName}`);
 
-            var groupList = $("#groupList");
+                var groupCount = 0;
+                var groupListContainer = $(`<div>`);
 
-            fetchGroups(productID).then((groups) => {
                 groups.forEach((group) => {
-                    renderGroupCard(groupList, group);
+                    console.log(group);
+                    var groupRow = $(`<div class="card mb-2 p-2">${group.GroupName}</div>`);
+
+                    groupListContainer.append(groupRow);
+                    groupCount++;
                 })
-            });
+
+                if (groupCount == 0) {
+                    $("#groupList").append($(`<div class="alert alert-primary">No groups are connected to this product.</div>`));
+                }
+                else {
+                    $("#groupList").append(groupListContainer);
+                }
+            })
         });
 
-        $(document).on("click", ".btn-enable-disable", function (e) {
+        $(document).on("click", ".btn-enable", function (e) {
             e.preventDefault();
 
             var btn = $(this);
-            var id = btn.data("productid");
-            var name = btn.data("productname");
-            var isEnabled = btn.data("isenabled");
-            var td = $(`#td-isenabled-${id}`);
+
+            var productID = btn.data("productid");
+            var productName = btn.data("productname");
+            var enabled = btn.attr("data-enabled").toLowerCase() === "true";
+
+            console.log(productID + " is " + enabled);
 
             var formData = new FormData();
-            formData.append("productID", id);
-            formData.append("enableDisable", !isEnabled);
+            formData.append("productID", productID);
+            formData.append("enableDisable", !enabled);
 
             $.ajax({
                 type: 'PUT',
@@ -293,128 +269,97 @@
                 cache: false,
                 data: formData,
                 success: function () {
-                    isEnabled = !isEnabled;
+                    enabled = !enabled;
 
-                    btn.data("isenabled", isEnabled);
-                    changeEnableButton(btn, isEnabled);
-                    changeEnableIcon(td, !isEnabled);
-
-                    successMessage(`Product #${id}: ${name} was successfully ${isEnabled ? 'enabled' : 'disabled'}!`);
+                    btn.attr("data-enabled", enabled);
+                    successMessage(`Product #${productID}: ${productName} was successfully ${enabled ? 'enabled' : 'disabled'}!`);
+                    changeEnabled(btn);
                 },
                 error: function (response) {
-                    errorMessage(`Failed to ${isEnabled ? 'disable' : 'enable'} Product #${id}: ${name}.`);
+                    errorMessage(`Failed to ${enabled ? 'disable' : 'enable'} Product #${productID}: ${productName}.`);
                     console.log(response);
                 }
             });
         });
 
+        function changeEnabled(btn) {
+            var productID = btn.data("productid")
+            var enabled = btn.attr("data-enabled").toLowerCase() === "true";
+            console.log(enabled);
+            btn.empty();
+            if (enabled) {
+                btn.addClass("btn-danger");
+                btn.removeClass("btn-success");
+            }
+            else {
+                btn.addClass("btn-success");
+                btn.removeClass("btn-danger");
+            }
 
-        function changeEnableIcon(td, enable) {
-            var icon = $("<i>").addClass("fas fa-lg");
-            icon.addClass(!enable ? "fa-check" : "fa-times");
-            td.empty()
-                .removeClass('text-success text-danger')
-                .addClass(!enable ? 'text-success' : 'text-danger')
-                .append(icon);
+            $(`#row-${productID}`).attr("data-enabled", enabled);
+            $(`#productEnabledText-${productID}`).html(`${enabled ? "Yes" : "No"}`);
+            btn.attr('title', `${enabled ? "Disable" : "Enable"}`);
+            btn.append(`<i class="fas fa-${enabled ? "ban" : "check"}"></i>`)
         }
 
-        function createGroupsButton(div, productID, productName) {
-            var btn = $("<a>", {
-                href: "#",
-                class: `btn btn-sm btn-dark btn-groups`,
-                id: `btn-groups-${productID}`,
-                "data-productid": productID,
-                "data-productname": productName,
-                "data-toggle": "tooltip",
-                "data-bs-toggle": "modal",
-                "data-bs-target": "#groupsModal",
-                title: "View Groups"
+        function filterProducts() {
+            var rowCount = 0;
+
+            var productIDQuery = $("#productIDQuery").val();
+            var productNameQuery = $("#productNameQuery").val().toLowerCase();
+            var categoryQuery = $("#categoryQuery").val();
+            //var enabledQuery = $("#enabledQuery").val().toUpperCase();
+            var enabledQuery = null;
+            if ($("#enabledQuery").val() != "") {
+                enabledQuery = $("#enabledQuery").val() === "Y" ? "TRUE" : "FALSE"
+            }
+
+            $("tbody tr").each(function () {
+                var $row = $(this);
+                var productID = $row.data("productid").toString();
+                var productName = $row.data("productname").toString().toLowerCase();
+                var categoryID = $row.data("categoryid").toString();
+                var enabled = $row.data("enabled").toString().toUpperCase();
+
+                //console.log(productID + " compared to " + productIDQuery + " query")
+                //console.log(productName + " compared to " + productNameQuery + " query")
+                //console.log(categoryID + " compared to " + categoryQuery + " query")
+                //console.log(enabled + " compared to " + enabledQuery + " query")
+
+                var matchesID = productID.includes(productIDQuery);
+                var matchesName = productName.includes(productNameQuery);
+                var matchesCategory = categoryQuery === "" || categoryQuery === categoryID;
+                var matchesEnabled = enabledQuery === null || enabled === enabledQuery;
+
+                if (matchesID && matchesName && matchesCategory && matchesEnabled) {
+                    $row.show();
+                    rowCount++;
+                } else {
+                    $row.hide();
+                }
             });
 
-            var icon = $("<i>").addClass("fas fa-object-group");
-            icon.appendTo(btn);
-
-            btn.appendTo(div);
+            if (rowCount == 0) {
+                $("#product-list-div").hide();
+                $("#noResultsFoundMsg").show();
+                console.log($("#noResultsFoundMsg").html());
+                //$("#orderCountDisplay").html('');
+            }
+            else {
+                $("#product-list-div").show();
+                $("#noResultsFoundMsg").hide();
+                //$("#orderCountDisplay").html(`${orderCount} order${orderCount != 1 ? "s" : ""} found.`)
+            }
         }
 
-        function createEnableButton(div, enable, productID, productName) {
-            var btn = $("<button>", {
-                type: "button",
-                class: `btn btn-sm btn-enable-disable`,
-                id: `btn-enable-disable-${productID}`,
-                "data-productid": productID,
-                "data-productname": productName,
-                "data-isenabled": enable,
-                "data-toggle": "tooltip",
-                title: enable ? "Disable" : "Enable"
+        function fetchGroups(productID) {
+            console.log(productID);
+
+            return $.ajax({
+                type: 'GET',
+                url: '/Setup/GetGroupsByProduct',
+                data: { productID: productID }
             });
-
-            changeEnableButton(btn, enable)
-
-            btn.appendTo(div);
-        }
-
-        function changeEnableButton(btn, enable) {
-            var icon = $("<i>").addClass("fas");
-            icon.addClass(!enable ? "fa-check" : "fa-ban");
-            btn.empty()
-                .removeClass('btn-success btn-danger')
-                .addClass(!enable ? 'btn-success' : 'btn-danger')
-                .append(icon)
-                .attr("title", !enable ? "Enable" : "Disable")
-                .attr("data-bs-original-title", !enable ? "Enable" : "Disable");
-        }
-
-        function createEditButton(div, productID) {
-            var url = `/Setup/EditProduct?productID=${productID}`;
-
-            var btn = $("<a>", {
-                href: url,
-                class: `btn btn-sm btn-warning btn-edit`,
-                id: `btn-edit-${productID}`,
-                "data-productID": productID,
-                "data-toggle": "tooltip",
-                title: "Edit / Details"
-            });
-
-            var icon = $("<i>").addClass("fas fa-pen-to-square");
-            icon.appendTo(btn);
-
-            btn.appendTo(div);
-        }
-
-        function applyFilters() {
-            let idFilter = $('input[name="productID"]').val().toLowerCase();
-            let nameFilter = $('input[name="productName"]').val().toLowerCase();
-            let enabledFilter = $('select[name="isEnabled"]').val();
-
-            $('#product-list').empty();
-
-            fetchRows(idFilter, nameFilter, enabledFilter).then(function (products) {
-                products.forEach(renderProductRow);
-                $('[data-toggle="tooltip"]').tooltip({
-                    trigger: 'hover'
-                });
-            }).catch(function (error) {
-                errorMessage("Failed to fetch products.")
-                console.log(error);
-            });
-        }
-
-        $('#submitFilters').on('click', function (e) {
-            e.preventDefault();
-            applyFilters();
-
-            $('#filterModal').modal('hide');
-        });
-
-        $('#clearFilters').on('click', function (e) {
-            $('.search-text').val('');
-
-            e.preventDefault();
-            applyFilters();
-
-            $('#filterModal').modal('hide');
-        })
+        };
     });
 </script>

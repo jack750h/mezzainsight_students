@@ -129,7 +129,7 @@ namespace Repository
             return new Product
             {
                 ProductID = Convert.ToInt32(row["ProductID"]),
-                ProductCategory = Convert.ToInt32(row["ProductCategory"]),
+                CategoryID = Convert.ToInt32(row["ProductCategory"]),
                 CategoryName = row["CategoryName"].ToString(),
                 ProductCode = row["ProductCode"].ToString(),
                 ProductName = row["ProductName"].ToString(),
@@ -149,7 +149,7 @@ namespace Repository
             return new Product
             {
                 ProductID = Convert.ToInt32(row["ProductID"]),
-                ProductCategory = Convert.ToInt32(row["ProductCategory"]),
+                CategoryID = Convert.ToInt32(row["ProductCategory"]),
                 //CategoryName = row["CategoryName"].ToString(),
                 ProductCode = row["ProductCode"].ToString(),
                 ProductName = row["ProductName"].ToString(),
@@ -221,7 +221,7 @@ namespace Repository
         {
             return new ProductCategory
             {
-                ProductCategoryID = Convert.ToInt32(row["ProductCategoryID"]),
+                CategoryID = Convert.ToInt32(row["ProductCategoryID"]),
                 CategoryName = row["ProductCategory"].ToString(),
                 Enabled = Convert.ToBoolean(row["Enabled"])
             };
