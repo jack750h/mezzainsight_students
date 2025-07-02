@@ -120,7 +120,7 @@ namespace Repository
             {
                 OrderItemID = Convert.ToInt32(row["OrderItemID"]),
                 OrderID = Convert.ToInt32(row["OrderID"]),
-                PalletNumber = row["PalletNumber"].ToString(),
+                SerialNo = row["SerialNo"].ToString(),
                 ProductName = row["ProductName"].ToString(),
                 RecDateTime = row["RecDateTime"].ToString(),
                 PalletOrCase = row["PalletOrCase"].ToString()
@@ -159,16 +159,20 @@ namespace Repository
                 PalletOrCase = row["PalletOrCase"].ToString(),
                 OrderItemRecDateTime = row["OrderItemRecDateTime"].ToString(),
 
-                // Pallet/Product Info
+                // Production Info
+                SerialNo = row["SerialNo"].ToString(),
+                BatchNo = row["BatchNo"].ToString(),
                 ProductID = Convert.ToInt32(row["ProductID"]),
-                CaseQuantity = Convert.ToInt32(row["CaseQuantity"]),
-                UnitQuantity = Convert.ToInt32(row["UnitQuantity"]),
-                GrossWeight = Convert.ToDecimal(row["GrossWeight"]),
-                TareWeight = Convert.ToDecimal(row["TareWeight"]),
-                NetWeight = Convert.ToDecimal(row["NetWeight"]),
-                PalletStatus = Convert.ToInt32(row["PalletStatus"]),
-                PONumber = row["PONumber"].ToString(),
-                SupBBD = row["SupBBD"].ToString(),
+                PackDate = Convert.ToDateTime(row["PackDate"]).ToString("yyyy-MM-dd"),
+                BBD = Convert.ToDateTime(row["BBD"]).ToString("yyyy-MM-dd"),
+                GrossWeight = Convert.ToDecimal(row["GrossWgt"]),
+                TareWeight = Convert.ToDecimal(row["TareWgt"]),
+                NetWeight = Convert.ToDecimal(row["NetWgt"]),
+                RecDateTime = Convert.ToDateTime(row["RecDateTime"]),
+                InsDateTime = Convert.ToDateTime(row["InsDateTime"]),
+                Deleted = Convert.ToInt32(row["Deleted"]),
+                DeviceID = Convert.ToInt32(row["DeviceID"]),
+                PalletID = row["PalletID"].ToString(),
 
                 // Product Info
                 ProductCode = row["ProductCode"].ToString(),
