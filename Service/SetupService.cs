@@ -51,9 +51,14 @@ namespace Service
 
             return info;
         }
+
+        public bool EnableDisableSupplier(int supplierID, bool enableDisable)
+        {
+            return repo.EnableDisableSupplier(supplierID, enableDisable);
+        }
         #endregion
 
-        #region Clients
+            #region Clients
         public List<Client> GetClients()
         {
             return repo.GetClients();

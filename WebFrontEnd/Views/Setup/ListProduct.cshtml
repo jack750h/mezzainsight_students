@@ -14,7 +14,6 @@
             <h2 class="text-center">
                 <i class="fa-solid fa-bowl-food sitecolor me-2"></i><b>Products List</b>
             </h2>
-            <br />
 
             <div class="position-relative d-flex flex-row justify-content-between mb-3">
                 <div>
@@ -32,21 +31,21 @@
                 </a>
             </div>
 
-            <div id="filterDropdown" style="display: none;">
-                <div class="d-flex flex-row card border-dark p-3 mb-3">
-                    <div class="col me-4">
+            <div id="filterDropdown" class="card mb-4" style="display: none;">
+                <div class="d-flex flex-row row p-3 my-2 mx-2 mx-lg-3">
+                    <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
                         @Html.Label("Product ID", htmlAttributes: new { @class = "control-label mb-1" })
                         @Html.Editor("ProductIDQuery", new { htmlAttributes = new { @class = "form-control search-text border-dark", @id = "productIDQuery" } })
                     </div>
-                    <div class="col me-4">
+                    <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
                         @Html.Label("Product Name", htmlAttributes: new { @class = "control-label mb-1" })
                         @Html.Editor("ProductNameQuery", new { htmlAttributes = new { @class = "form-control search-text border-dark", @id = "productNameQuery" } })
                     </div>
-                    <div class="col me-4">
+                    <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
                         @Html.Label("Category", htmlAttributes: new { @class = "control-label mb-1" })
                         @Html.DropDownList("CategoryQuery", new SelectList(ViewBag.Categories, "CategoryID", "CategoryName"), "-- Select a Category --", new { @class = "form-control search-text border-dark", @id = "categoryQuery" })
                     </div>
-                    <div class="col me-4">
+                    <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
                         @Html.Label("Enabled?", htmlAttributes: new { @class = "control-label mb-1" })
                         @Html.DropDownList("EnabledQuery",
                         new List<SelectListItem>
@@ -55,15 +54,15 @@
                             new SelectListItem { Text = "No", Value = "N" }
                             }, "-- Select a Status --", new { @class = "form-control search-text border-dark", @id = "enabledQuery" })
                     </div>
-                    <div class="m-auto px-4">
+                    <div class="col-6 col-lg d-flex justify-content-center align-items-center m-0 p-0 h-50 m-auto">
                         <button id="clearFiltersBtn" type="button" class="btn btn-secondary">
-                            <i class="fas fa-broom"></i><span class="d-none d-md-inline-block ms-2">Clear Filters</span>
+                            <i class="fas fa-broom me-2"></i>Clear Filters
                         </button>
                     </div>
                 </div>
             </div>
 
-            <div id="product-list-div" class="card">
+            <div id="product-list-div">
                 <div style="max-height: 62vh;" class="overflow-scroll">
                     <table class="table">
                         <thead class="sticky-top">
@@ -137,7 +136,14 @@
                                         @Html.DisplayFor(modelItem => item.Allergen)
                                     </td>
                                     <td id="productEnabledText-@item.ProductID">
-                                        @(item.Enabled ? "Yes" : "No")
+                                        @if (item.Enabled)
+                                        {
+                                            <i class="fas fa-check fa-2x text-success" title="Yes"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-times fa-2x text-danger" title="No"></i>
+                                        }
                                     </td>
                                     <td style="position: sticky; right: 0;">
                                         <div class="d-flex flex-row gap-1 z-3">
@@ -189,10 +195,8 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body text-center">
-                <h4 id="groups-productName" class="fw-bold mb-3"></h4>
-                <div id="groupList">
-                    
-                </div>
+                <h4 id="groups-productName" class="fw-bold"></h4>
+                <div id="groupList" class="my-4" style="max-height: 60vh; overflow-y: scroll;"></div>
             </div>
         </div>
     </div>
@@ -297,7 +301,7 @@
             }
 
             $(`#row-${productID}`).attr("data-enabled", enabled);
-            $(`#productEnabledText-${productID}`).html(`${enabled ? "Yes" : "No"}`);
+            $(`#productEnabledText-${productID}`).html($(`<i class="fas fa-${enabled ? "check" : "times"} fa-2x text-${enabled ? "success" : "danger"}"></i>`));
             btn.attr('title', `${enabled ? "Disable" : "Enable"}`);
             btn.append(`<i class="fas fa-${enabled ? "ban" : "check"}"></i>`)
         }
@@ -305,8 +309,8 @@
         function filterProducts() {
             var rowCount = 0;
 
-            var productIDQuery = $("#productIDQuery").val();
-            var productNameQuery = $("#productNameQuery").val().toLowerCase();
+            var productIDQuery = $("#productIDQuery").val().trim();
+            var productNameQuery = $("#productNameQuery").val().trim().toLowerCase();
             var categoryQuery = $("#categoryQuery").val();
             //var enabledQuery = $("#enabledQuery").val().toUpperCase();
             var enabledQuery = null;
@@ -342,13 +346,10 @@
             if (rowCount == 0) {
                 $("#product-list-div").hide();
                 $("#noResultsFoundMsg").show();
-                console.log($("#noResultsFoundMsg").html());
-                //$("#orderCountDisplay").html('');
             }
             else {
                 $("#product-list-div").show();
                 $("#noResultsFoundMsg").hide();
-                //$("#orderCountDisplay").html(`${orderCount} order${orderCount != 1 ? "s" : ""} found.`)
             }
         }
 

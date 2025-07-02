@@ -102,6 +102,17 @@ namespace Repository
             return info;
         }
 
+        public bool EnableDisableSupplier(int supplierID, bool enableDisable)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@SupplierID", SqlDbType.Int, 0, supplierID, ParameterDirection.Input),
+                new ParmStruct("@EnableDisable", SqlDbType.Bit, 0, enableDisable, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEnableDisableSupplier", parms) > 0;
+        }
+
         private static Supplier PopulateSupplierObj(DataRow row)
         {
             return new Supplier

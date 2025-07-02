@@ -21,11 +21,13 @@ namespace WebFrontEnd.Controllers
         [AllowAnonymous]
         public ActionResult NoPermission()
         {
+            ViewBag.HideNavbar = true;
             return View();
         }
 
         public ActionResult Index()
         {
+            ViewBag.HideNavbar = true;
             return View();
         }
 

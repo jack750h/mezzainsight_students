@@ -352,6 +352,8 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\CategoryListVM.cs" />
+    <Compile Include="Models\ClientListVM.cs" />
     <Compile Include="Models\InventoryFilterViewModel.cs" />
     <Compile Include="Models\GroupingListVM.cs" />
     <Compile Include="Models\OrderWithItemsVM.cs" />
@@ -361,6 +363,7 @@
     <Compile Include="Models\InventoryLocationFilterViewModel.cs" />
     <Compile Include="Models\ClientFilterViewModel.cs" />
     <Compile Include="Models\SupplierFilterViewModel.cs" />
+    <Compile Include="Models\SupplierListVM.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
     <Compile Include="Utilities\ITimeZoneDateTimeProvider.cs" />

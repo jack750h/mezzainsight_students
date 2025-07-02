@@ -17,7 +17,7 @@ using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
-    [AllUsersAuthorize]
+    //[AllUsersAuthorize]
     public class SetupController : Controller
     {
         private readonly SetupService service = new SetupService();
@@ -31,79 +31,19 @@ namespace WebFrontEnd.Controllers
 
         #region Suppliers
 
-        public ActionResult ListSuppliers(int idQuery = 0, string nameQuery = "",
-            string addressQuery = "", string phoneQuery = "", string emailQuery = "",
-            bool showOnlyEnabled = false, int page = 1, int pageSize = 10)
+        public ActionResult ListSuppliers()
         {
             try
             {
-                List<Supplier> filteredSuppliers = new List<Supplier>();
-                filteredSuppliers = service.GetSuppliers();
+                var suppliers = service.GetSuppliers();
 
-                nameQuery = nameQuery?.TrimStart() ?? "";
-                addressQuery = addressQuery?.TrimStart() ?? "";
-                phoneQuery = phoneQuery?.Trim() ?? "";
-                emailQuery = emailQuery?.Trim() ?? "";
-
-                bool searchDone = idQuery > 0 ||
-                    !string.IsNullOrEmpty(nameQuery) ||
-                    !string.IsNullOrEmpty(addressQuery) ||
-                    !string.IsNullOrEmpty(phoneQuery) ||
-                    !string.IsNullOrEmpty(emailQuery)
-                    || showOnlyEnabled;
-
-                ViewBag.SearchDone = searchDone;
-
-                if (idQuery > 0)
+                SupplierListVM vm = new SupplierListVM()
                 {
-                    filteredSuppliers = filteredSuppliers.Where(s =>
-                    s.SupplierID == idQuery).ToList();
-                }
-                else
-                {
+                    DisplaySupplier = new Supplier(),
+                    Suppliers = suppliers
+                };
 
-                    if (!string.IsNullOrEmpty(nameQuery))
-                    {
-                        filteredSuppliers = filteredSuppliers.Where(s =>
-                        s.SupplierName.ToLower().Contains(nameQuery.ToLower())).ToList();
-                    }
-
-                    if (!string.IsNullOrEmpty(addressQuery))
-                    {
-                        filteredSuppliers = filteredSuppliers.Where(s =>
-                        s.SupplierAddress.ToLower().Contains(addressQuery.ToLower())).ToList();
-                    }
-
-                    if (!string.IsNullOrEmpty(phoneQuery))
-                    {
-                        filteredSuppliers = filteredSuppliers.Where(s =>
-                        s.SupplierPhone.ToLower().Contains(phoneQuery.ToLower())).ToList();
-                    }
-
-                    if (!string.IsNullOrEmpty(emailQuery))
-                    {
-                        filteredSuppliers = filteredSuppliers.Where(s =>
-                        s.SupplierEmail.ToLower().Contains(emailQuery.ToLower())).ToList();
-                    }
-
-                    if (showOnlyEnabled)
-                    {
-                        filteredSuppliers = filteredSuppliers.Where(s =>
-                        s.Enabled).ToList();
-                    }
-                }
-                // Pagination
-                int totalItems = filteredSuppliers.Count();
-                filteredSuppliers = filteredSuppliers.Skip((page - 1) * pageSize).Take(pageSize).ToList();
-
-                ViewBag.Page = page;
-                ViewBag.PageSize = pageSize;
-                ViewBag.TotalItems = totalItems;
-
-                return View(new SupplierFilterViewModel
-                {
-                    Suppliers = filteredSuppliers
-                });
+                return View(vm);
             }
             catch (Exception ex)
             {
@@ -117,21 +57,10 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult SupplierLoadToScales()
         {
-            try
-            {
-                service.LoadSupplierToScales();
+            service.LoadSupplierToScales();
 
-                TempData["Success"] = "Suppliers loaded to scales successfully.";
-                return RedirectToAction("ListSuppliers");
-            }
-            catch (Exception ex)
-            {
-                TempData["Error"] = "There was a problem loading the suppliers to scales, " +
-                    "please screenshot this entire page and submit a ticket at: " +
-                    "https://advateksupport.azurewebsites.net/Home";
-                Console.Write(ex.ToString());
-                return RedirectToAction("ListSuppliers");
-            }
+            TempData["Success"] = "Suppliers loaded to scales successfully.";
+            return RedirectToAction("ListSuppliers");
         }
 
         public ActionResult CreateSupplier()
@@ -211,83 +140,42 @@ namespace WebFrontEnd.Controllers
                 return View(info);
             }
         }
+
+        [HttpPut]
+        public JsonResult EnableDisableSupplier(int supplierID, bool enableDisable)
+        {
+            if (service.EnableDisableSupplier(supplierID, enableDisable))
+            {
+                var _supplier = service.GetSupplier(supplierID);
+                return Json(_supplier);
+            }
+
+            var errorResponse = new
+            {
+                Success = false,
+                Message = "Failed to update supplier status."
+            };
+
+            Response.StatusCode = 500;
+            return Json(errorResponse, JsonRequestBehavior.AllowGet);
+        }
         #endregion
 
         #region Clients
 
-        public ActionResult ListClients(int idQuery = 0, string nameQuery = "",
-            string addressQuery = "", string phoneQuery = "", string emailQuery = "",
-            bool showOnlyEnabled = false, int page = 1, int pageSize = 10)
+        public ActionResult ListClients()
         {
             try
             {
-                List<Client> filteredClients = new List<Client>();
-                filteredClients = service.GetClients();
+                var clients = service.GetClients();
 
-                nameQuery = nameQuery?.TrimStart() ?? "";
-                addressQuery = addressQuery?.TrimStart() ?? "";
-                phoneQuery = phoneQuery?.Trim() ?? "";
-                emailQuery = emailQuery?.Trim() ?? "";
-
-                bool searchDone = idQuery > 0 ||
-                    !string.IsNullOrEmpty(nameQuery) ||
-                    !string.IsNullOrEmpty(addressQuery) ||
-                    !string.IsNullOrEmpty(phoneQuery) ||
-                    !string.IsNullOrEmpty(emailQuery)
-                    || showOnlyEnabled;
-
-                ViewBag.SearchDone = searchDone;
-
-                if (idQuery > 0)
+                ClientListVM vm = new ClientListVM()
                 {
-                    filteredClients = filteredClients.Where(c =>
-                    c.ClientID == idQuery).ToList();
-                }
-                else
-                {
+                    DisplayClient = new Client(),
+                    Clients = clients
+                };
 
-                    if (!string.IsNullOrEmpty(nameQuery))
-                    {
-                        filteredClients = filteredClients.Where(c =>
-                        c.ClientName.ToLower().Contains(nameQuery.ToLower())).ToList();
-                    }
-
-                    if (!string.IsNullOrEmpty(addressQuery))
-                    {
-                        filteredClients = filteredClients.Where(c =>
-                        c.ClientAddress.ToLower().Contains(addressQuery.ToLower())).ToList();
-                    }
-
-                    if (!string.IsNullOrEmpty(phoneQuery))
-                    {
-                        filteredClients = filteredClients.Where(c =>
-                        c.ClientPhone.ToLower().Contains(phoneQuery.ToLower())).ToList();
-                    }
-
-                    if (!string.IsNullOrEmpty(emailQuery))
-                    {
-                        filteredClients = filteredClients.Where(c =>
-                        c.ClientEmail.ToLower().Contains(emailQuery.ToLower())).ToList();
-                    }
-
-                    if (showOnlyEnabled)
-                    {
-                        filteredClients = filteredClients.Where(s =>
-                        s.Enabled).ToList();
-                    }
-                }
-                // Pagination
-                int totalItems = filteredClients.Count();
-                filteredClients = filteredClients.Skip((page - 1) * pageSize).Take(pageSize).ToList();
-
-                ViewBag.Page = page;
-                ViewBag.PageSize = pageSize;
-                ViewBag.TotalItems = totalItems;
-
-                return View(new ClientFilterViewModel
-                {
-                    Clients = filteredClients
-                });
+                return View(vm);
             }
             catch (Exception ex)
             {
@@ -386,36 +274,36 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ProductLoadToScales()
         {
-            try
-            {
-                service.LoadProdToScales();
+            service.LoadProdToScales();
 
-                TempData["Success"] = "Products loaded to scales successfully.";
-                return RedirectToAction("ListProduct");
-            }
-            catch (Exception ex)
-            {
-                TempData["Error"] = "There was a problem loading the products to scales, " +
-                    "please screenshot this entire page and submit a ticket at: " +
-                    "https://advateksupport.azurewebsites.net/Home";
-                Console.Write(ex.ToString());
-                return RedirectToAction("ListProduct");
-            }
+            TempData["Success"] = "Products loaded to scales successfully.";
+            return RedirectToAction("ListProduct");
         }
 
         public ActionResult ListProduct()
         {
-            var products = service.GetProducts();
-
-            ProductListVM vm = new ProductListVM()
+            try
             {
-                DisplayProduct = new Product(),
-                Products = products
-            };
+                var products = service.GetProducts();
 
-            ViewBag.Categories = lookups.GetProductCategorys();
+                ProductListVM vm = new ProductListVM()
+                {
+                    DisplayProduct = new Product(),
+                    Products = products
+                };
 
-            return View(vm);
+                ViewBag.Categories = lookups.GetProductCategorys();
+
+                return View(vm);
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem retrieving the products, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+                return View();
+            }
         }
 
         public ActionResult CreateProduct()
@@ -651,14 +539,33 @@ namespace WebFrontEnd.Controllers
         #region Category
         public ActionResult ListCategory()
         {
-            return View();
+            try
+            {
+                var categories = service.GetCategorys();
+
+                CategoryListVM vm = new CategoryListVM()
+                {
+                    DisplayCategory = new Category(),
+                    Categories = categories
+                };
+
+                return View(vm);
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem retrieving the suppliers, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+                return View();
+            }
         }
 
-        //public ActionResult CreateCategory()
-        //{
-        //    ViewBag.ProdCategory = lookups.GetProductCategorys();
-        //    return View(new Category());
-        //}
+        public ActionResult CreateCategory()
+        {
+            ViewBag.ProdCategory = lookups.GetProductCategorys();
+            return View(new Category());
+        }
 
         //[HttpPost]
         //public ActionResult CreateCategory(Category info)
@@ -673,7 +580,7 @@ namespace WebFrontEnd.Controllers
         //    }
 
 
-        //    if (!service.CreateCategory(info))
+        //    if (service.CreateCategory(info) == 0)
         //    {
         //        ViewBag.Msg = "There was a problem saving that Category, please try again or contact your system administrators.";
         //        return View(info);
@@ -751,11 +658,14 @@ namespace WebFrontEnd.Controllers
             int newCategoryID = service.CreateCategory(category);
             if (newCategoryID != -1)
             {
-                category.ProductCategoryID = newCategoryID;
-                return Json(new { success = true, category });
+                TempData["Success"] = $"New Category #{newCategoryID}: {category.ProductCategory} was successfully created!";
+            }
+            else
+            {
+                TempData["Error"] = "Failed to create Category.";
             }
 
-            return Json(new { success = false });
+            return RedirectToAction("ListCategory");
         }
 
         [HttpPut]

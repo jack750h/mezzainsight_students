@@ -6,12 +6,17 @@
 
 <div class="card border-dark">
     <div class="card-body">
-        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <a href="@Url.Action("Index", "Home")" class="btn btn-secondary mb-3" data-toggle="tooltip" title="Go Back">
+            <i class="fa-solid fa-arrow-left"></i><span class="d-none d-sm-inline-block ms-2">Go Back</span>
+        </a>
 
-        <h2 class="my-3">Groupings</h2>
+        <h2 class="text-center">
+            <i class="fa-solid fa-object-group sitecolor me-2"></i><b>Groups</b>
+        </h2>
+        <br />
 
         <div class="d-flex mb-2 justify-content-center">
-            <a href="#" data-bs-toggle="modal" data-bs-target="#createGroupModal" class="btn btn-success">
+            <a href="#" data-bs-toggle="modal" data-bs-target="#createGroupModal" class="btn btn-sitecolor">
                 <i class="fas fa-add"></i> Create New Group
             </a>
         </div>
@@ -51,15 +56,13 @@
 
         <form action="@Url.Action("ListGroupingInfo")" method="get">
             <div class="form-horizontal">
-                <div class="row justify-content-center">
-                    <div class="col-4">
+                <div class="flex-row row justify-content-center w-50 mx-auto">
+                    <div class="col-9">
                         @Html.DropDownList("groupID", new SelectList(ViewBag.Groups, "GroupID", "GroupName"),
                         new { @class = "form-control border-dark" })
                     </div>
-                    <div class="col-2">
-                        <button type="submit" class="btn btn-primary">
-                            Go
-                        </button>
+                    <div class="col-3">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-door-open me-2"></i>Go</button>
                     </div>
                 </div>
 

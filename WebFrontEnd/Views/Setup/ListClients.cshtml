@@ -1,4 +1,4 @@
-﻿@model WebFrontEnd.Models.ClientFilterViewModel
+﻿@model WebFrontEnd.Models.ClientListVM
 
 @{
     ViewBag.Title = "List Clients";
@@ -7,298 +7,285 @@
 <div class="container-fluid mt-2">
     <div class="card">
         <div class="card-body">
-            <div class="d-flex justify-content-between">
-                <div class="position-relative">
-                    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
-                        <i class="fas fa-arrow-left me-2"></i> Go Back
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary mb-3" data-toggle="tooltip" title="Go Back">
+                <i class="fa-solid fa-arrow-left"></i><span class="d-none d-sm-inline-block ms-2">Go Back</span>
+            </a>
+
+            <h2 class="text-center">
+                <i class="fa-solid fa-right-left-large sitecolor me-2"></i><b>Clients List</b>
+            </h2>
+
+            <div class="d-flex justify-content-between flex-wrap my-4 gap-2">
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("CreateClient", "Setup")" class="btn btn-sitecolor" data-toggle="tooltip" title="Create New Client">
+                        <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
                     </a>
+                    <button id="toggleFiltersBtn" class="btn btn-secondary" data-toggle="tooltip" title="Filter Clients">
+                        <i class="fas fa-filter"></i><span class="d-none d-sm-inline-block ms-2">Filter</span>
+                    </button>
                 </div>
             </div>
 
-            <h1 class="mt-4 text-center">
-                <i class="fa-solid fa-hand-holding-dollar fa-1x me-2"></i>
-                Manage Clients
-            </h1>
-
-            <div class="d-flex justify-content-start gap-2 my-4">
-                <div class="position-relative">
-                    <a href="@Url.Action("CreateClient", "Setup")" class="btn btn-sitecolor">
-                        <i class="fas fa-plus"></i> New
-                    </a>
-                </div>
-                <div class="position-relative">
-                    <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="btn btn-secondary">
-                        <i class="fas fa-filter"></i> Filter
-                    </a>
-                </div>
-            </div>
-
-            <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="filterModalLabel">
-                                <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Clients</b>
-                            </h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <form method="get" id="searchForm" action="">
-                                <div class="row" style="margin: 0 auto;">
-                                    <div class="col">
-                                        @Html.EditorFor(model => model.IDQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Client ID", @id = "idQuery" } })
-                                    </div>
-                                    <div class="col">
-                                        @Html.EditorFor(model => model.NameQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Client Name", @id = "nameQuery" } })
-                                    </div>
-                                </div>
-                                <div class="row" style="margin: 0 auto;">
-                                    <div class="col">
-                                        @Html.EditorFor(model => model.AddressQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Client Address", @id = "addressQuery" } })
-                                    </div>
-                                    <div class="col">
-                                        @Html.EditorFor(model => model.PhoneQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Client Phone", @id = "phoneQuery" } })
-                                    </div>
-                                </div>
-                                <div class="row" style="margin: 0 auto;">
-                                    <div class="col">
-                                        @Html.EditorFor(model => model.EmailQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Client Email", @id = "emailQuery" } })
-                                    </div>
-                                    <div class="col d-flex align-items-center" style="margin-top: 15px;">
-                                        <div class="form-check form-switch ms-2">
-                                            <input type="checkbox" class="form-check-input border-dark search-text" id="showOnlyEnabledChk" name="showOnlyEnabled" value="true" />
-                                            <label class="form-check-label" for="showOnlyEnabledChk">Show Only Enabled</label>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="d-flex justify-content-center my-2" style="margin: 0 auto;">
-                                        <button type="submit" class="btn btn-sitecolor" style="margin: 8px;">
-                                            <i class="fas fa-search me-2"></i>Search
-                                        </button>
-                                        <button id="clearFiltersBtn" type="button" class="btn btn-secondary" style="margin: 8px;">
-                                            <i class="fas fa-broom me-2"></i>Clear Filters
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
+            <div id="filterDropdown" class="card mb-4" style="display: none;">
+                <div class="d-flex flex-row row p-3 my-2 mx-2 mx-lg-3">
+                    <div class="col-6 col-lg-4 me-0 mb-3">
+                        @Html.Label("Client ID", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.Editor("ClientIDQuery", new { htmlAttributes = new { @class = "form-control search-text border-dark", @id = "clientIDQuery" } })
+                    </div>
+                    <div class="col-6 col-lg-4 me-0 mb-3">
+                        @Html.Label("Client Name", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.Editor("ClientNameQuery", new { htmlAttributes = new { @class = "form-control search-text border-dark", @id = "clientNameQuery" } })
+                    </div>
+                    <div class="col-6 col-lg-4 me-0 mb-3">
+                        @Html.Label("Client Address", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.Editor("ClientAddressQuery", new { htmlAttributes = new { @class = "form-control search-text border-dark", @id = "clientAddressQuery" } })
+                    </div>
+                    <div class="col-6 col-lg-4 me-0 mb-3">
+                        @Html.Label("Client Phone", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.Editor("ClientPhoneQuery", new { htmlAttributes = new { @class = "form-control search-text border-dark", @id = "clientPhoneQuery" } })
+                    </div>
+                    <div class="col-6 col-lg-4 me-0 mb-3">
+                        @Html.Label("Client Email", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.Editor("ClientEmailQuery", new { htmlAttributes = new { @class = "form-control search-text border-dark", @id = "clientEmailQuery" } })
+                    </div>
+                    <div class="col-6 col-lg-4 me-0 mb-3">
+                        @Html.Label("Enabled?", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.DropDownList("EnabledQuery",
+                        new List<SelectListItem>
+                            {
+                            new SelectListItem { Text = "Yes", Value = "Y" },
+                            new SelectListItem { Text = "No", Value = "N" }
+                            }, "-- Select a Status --", new { @class = "form-control search-text border-dark", @id = "enabledQuery" })
+                    </div>
+                    <div class="col-6 col-lg d-flex justify-content-center align-items-center m-0 p-0 h-50 m-auto">
+                        <button id="clearFiltersBtn" type="button" class="btn btn-secondary">
+                            <i class="fas fa-broom me-2"></i>Clear Filters
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <div class="card border table-responsive">
-                <table class="table table-striped text-center">
-                    <thead class="bg-black text-white">
-                        <tr class="align-middle">
-                            <th>
-                                @Html.DisplayNameFor(model => model.DisplayClient.ClientID)
-                            </th>
-                            <th>
-                                @Html.DisplayNameFor(model => model.DisplayClient.ClientName)
-                            </th>
-                            <th>
-                                @Html.DisplayNameFor(model => model.DisplayClient.ClientAddress)
-                            </th>
-                            <th>
-                                @Html.DisplayNameFor(model => model.DisplayClient.ClientPhone)
-                            </th>
-                            <th>
-                                @Html.DisplayNameFor(model => model.DisplayClient.ClientEmail)
-                            </th>
-                            <th>
-                                @Html.DisplayNameFor(model => model.DisplayClient.Enabled)
-                            </th>
-                            <th>
-                            </th>
-                        </tr>
-                    </thead>
-
-                    @if (Model != null)
-                    {
-                        if (Model.Clients.Count > 0)
-                        {
-                            <tbody>
-                                @foreach (var item in Model.Clients)
-                                {
-                                    <tr>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.ClientID)
-                                        </td>
-                                        <td>
-                                            @(item.ClientName.IsEmpty() ? "-" :
-                                @Html.DisplayFor(modelItem => item.ClientName))
-                                        </td>
-                                        <td>
-                                            @(item.ClientAddress.IsEmpty() ? "-" :
-                                @Html.DisplayFor(modelItem => item.ClientAddress))
-                                        </td>
-                                        <td>
-                                            @(item.ClientPhone.IsEmpty() ? "-" :
-                                @Html.DisplayFor(modelItem => item.ClientPhone))
-                                        </td>
-                                        <td>
-                                            @if (item.ClientEmail.IsEmpty())
-                                            {
-                                                <p>-</p>
-                                            }
-                                            else
-                                            {
-                                                <a href="mailto:@item.ClientEmail" class="sitecolor">@item.ClientEmail</a>
-                                            }
-                                        </td>
-                                        <td class="text-center">
-                                            @if (item.Enabled)
-                                            {
-                                                <i class="fas fa-check fa-lg text-success" title="Yes"></i>
-                                            }
-                                            else
-                                            {
-                                                <i class="fas fa-times fa-lg text-danger" title="No"></i>
-                                            }
-                                        </td>
-                                        <td style="position: sticky; right: 0;">
-                                            <div class="d-flex flex-row gap-1">
-                                                <a href="@Url.Action("EditClient", new { ClientID = item.ClientID })"
-                                                   class="btn btn-sm btn-warning"
-                                                   title="Edit"
-                                                   data-toggle="tooltip">
-                                                    <i class="fas fa-edit"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                }
-                            </tbody>
-                        }
-                    }
-                </table>
-
-                @if (TempData["Error"] == null && (Model == null || !Model.Clients.Any()))
-                {
-                    if (ViewBag.SearchDone == true)
-                    {
-                        <div class="alert alert-primary" style="margin-top: 20px;">
-                            <p style="margin: 0 auto; text-align: center;">No clients found with the specified criteria.</p>
-                        </div>
-                    }
-                    else
-                    {
-                        <div class="alert alert-primary" style="margin-top: 20px;">
-                            <p style="margin: 0 auto; text-align: center;">No clients found in the database.</p>
-                        </div>
-                    }
-                }
+            <div id="client-list-div">
+                <div style="max-height: 62vh;" class="overflow-scroll">
+                    <table class="table">
+                        <thead class="sticky-top">
+                            <tr>
+                                <th class="sortable" data-sort="number">
+                                    @Html.DisplayNameFor(model => model.DisplayClient.ClientID)
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayClient.ClientName)
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayClient.ClientAddress)
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayClient.ClientPhone)
+                                </th>
+                                <th class="sortable" data-sort="string">
+                                    @Html.DisplayNameFor(model => model.DisplayClient.ClientEmail)
+                                </th>
+                                <th class="sortable" data-sort="number">
+                                    @Html.DisplayNameFor(model => model.DisplayClient.Enabled)
+                                </th>
+                                <th style="position: sticky; right: 0;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-list">
+                            @foreach (var item in Model.Clients)
+                            {
+                                <tr id="row-@item.ClientID"
+                                    data-clientid="@item.ClientID"
+                                    data-clientname="@item.ClientName"
+                                    data-clientaddress="@item.ClientAddress"
+                                    data-clientphone="@item.ClientPhone"
+                                    data-clientemail="@item.ClientEmail"
+                                    data-enabled="@item.Enabled">
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ClientID)
+                                    </td>
+                                    <td>
+                                        @(!item.ClientName.Trim().IsEmpty() ? item.ClientName : "-")
+                                    </td>
+                                    <td>
+                                        @(!item.ClientAddress.Trim().IsEmpty() ? item.ClientAddress : "-")
+                                    </td>
+                                    <td>
+                                        @(!item.ClientPhone.Trim().IsEmpty() ? item.ClientPhone : "-")
+                                    </td>
+                                    <td>
+                                        @(!item.ClientPhone.Trim().IsEmpty() ? Html.Raw($"<a href='mailto:{item.ClientEmail}' class='sitecolor'>{item.ClientEmail}</a>") : "-")
+                                    </td>
+                                    <td id="clientEnabledText-@item.ClientID">
+                                        @if (item.Enabled)
+                                        {
+                                            <i class="fas fa-check fa-2x text-success" title="Yes"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-times fa-2x text-danger" title="No"></i>
+                                        }
+                                    </td>
+                                    <td style="position: sticky; right: 0;">
+                                        <div class="d-flex flex-row gap-1 z-3">
+                                            <button class="btn btn-sm @(!item.Enabled ? "btn-success" : "btn-danger") btn-enable"
+                                                    title="@(!item.Enabled ? "Enable" : "Disable")"
+                                                    data-toggle="tooltip"
+                                                    data-clientid="@item.ClientID"
+                                                    data-clientname="@item.ClientName"
+                                                    data-enabled="@item.Enabled">
+                                                <i class="fas @(!item.Enabled ? "fa-check" : "fa-ban")"></i>
+                                            </button>
+                                            <a href="@Url.Action("EditClient", new { clientID = item.ClientID })"
+                                               class="btn btn-sm btn-warning"
+                                               title="Edit"
+                                               data-toggle="tooltip">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
-            @{
-                int page = ViewBag.Page ?? 1;
-                int pageSize = ViewBag.PageSize ?? 10;
-                int totalItems = ViewBag.TotalItems ?? 0;
-                int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+            <div id="noResultsFoundMsg" class="alert alert-primary text-center" style="display: none;">
+                No clients found with the specified criteria.
+            </div>
 
-                int visiblePages = 5; // Number of page numbers to show
-                int startPage = Math.Max(1, page - visiblePages / 2);
-                int endPage = Math.Min(totalPages, startPage + visiblePages - 1);
-                if (endPage - startPage < visiblePages - 1)
-                {
-                    startPage = Math.Max(1, endPage - visiblePages + 1);
-                }
-                string nameQuery = Request.QueryString["nameQuery"];
-                string addressQuery = Request.QueryString["addressQuery"];
-                string phoneQuery = Request.QueryString["phoneQuery"];
-                string emailQuery = Request.QueryString["emailQuery"];
-
-                string showOnlyEnabledQuery = Request.QueryString["showOnlyEnabled"];
-            }
-
-            @if (totalPages > 1)
-            {
-                <nav aria-label="Client pagination" style="margin-top: 30px;">
-                    <ul class="pagination justify-content-center">
-                        <li class="page-item @(page == 1 ? "disabled" : "")">
-                            <a class="page-link" href="@Url.Action("ListClients", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = 1, pageSize = pageSize })" aria-label="First">
-                                <span class="fas fa-angle-double-left"></span>
-                            </a>
-                        </li>
-                        <li class="page-item @(page == 1 ? "disabled" : "")">
-                            <a class="page-link" href="@Url.Action("ListClients", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = page - 1, pageSize = pageSize })" aria-label="Previous">
-                                <span class="fas fa-angle-left"></span>
-                            </a>
-                        </li>
-                        @if (startPage > 1)
-                        {
-                            <li class="page-item">
-                                <a class="page-link" href="@Url.Action("ListClients", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = 1, pageSize = pageSize })">1</a>
-                            </li>
-                            if (startPage > 2)
-                            {
-                                <li class="page-item disabled"><span class="page-link">...</span></li>
-                            }
-                        }
-                        @for (int i = startPage; i <= endPage; i++)
-                        {
-                            <li class="page-item @(i == page ? "active" : "")">
-                                <a class="page-link" href="@Url.Action("ListClients", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = i, pageSize = pageSize })">@i</a>
-                            </li>
-                        }
-                        @if (endPage < totalPages)
-                        {
-                            if (endPage < totalPages - 1)
-                            {
-                                <li class="page-item disabled"><span class="page-link">...</span></li>
-                            }
-                            <li class="page-item">
-                                <a class="page-link" href="@Url.Action("ListClients", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = totalPages, pageSize = pageSize })">@totalPages</a>
-                            </li>
-                        }
-                        <li class="page-item @(page == totalPages ? "disabled" : "")">
-                            <a class="page-link" href="@Url.Action("ListClients", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = page + 1, pageSize = pageSize })" aria-label="Next">
-                                <span class="fas fa-angle-right"></span>
-                            </a>
-                        </li>
-                        <li class="page-item @(page == totalPages ? "disabled" : "")">
-                            <a class="page-link" href="@Url.Action("ListClients", new { nameQuery = nameQuery, addressQuery = addressQuery, phoneQuery = phoneQuery, emailQuery = emailQuery, showOnlyEnabled = showOnlyEnabledQuery, page = totalPages, pageSize = pageSize })" aria-label="Last">
-                                <span class="fas fa-angle-double-right"></span>
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
-            }
         </div>
     </div>
 </div>
 
 <script>
-    $(function () {
-        $('[data-toggle="tooltip"]').tooltip()
-    });
+    $(document).ready(function () {
+        console.log("jQuery loaded!");
 
-    const params = new URLSearchParams(window.location.search);
+        $(document).on("click", "#toggleFiltersBtn", function (e) {
+            e.preventDefault();
+            var dropdownVisible = $("#filterDropdown").is(":visible");
 
-    var searchForm = document.querySelector("#searchForm");
+            $("#filterDropdown").slideToggle("fast");
+        })
 
-    var enabledChk = document.querySelector("#showOnlyEnabledChk");
-    enabledChk.checked = params.get("showOnlyEnabled");
+        $(document).on("click", "#clearFiltersBtn", function (e) {
+            e.preventDefault();
+            $(".search-text").val('');
+            filterClients();
+        });
 
-    var clearFiltersBtn = document.querySelector("#clearFiltersBtn");
+        $(document).on("input", ".search-text", filterClients);
 
-    function clearFilters() {
-        var searchTextInputs = document.querySelectorAll(".search-text");
+        $(document).on("click", ".btn-enable", function (e) {
+            e.preventDefault();
 
-        for (input of searchTextInputs) {
-            input.value = "";
+            var btn = $(this);
+
+            var clientID = btn.data("clientid");
+            var clientName = btn.data("clientname");
+            var enabled = btn.attr("data-enabled").toLowerCase() === "true";
+
+            console.log(clientID + " is " + enabled);
+
+            var formData = new FormData();
+            formData.append("clientID", clientID);
+            formData.append("enableDisable", !enabled);
+
+            $.ajax({
+                type: 'PUT',
+                url: '@Url.Action("EnableDisableClient", "Setup")',
+                contentType: false,
+                processData: false,
+                cache: false,
+                data: formData,
+                success: function () {
+                    enabled = !enabled;
+
+                    btn.attr("data-enabled", enabled);
+                    successMessage(`Client #${clientID}: ${clientName} was successfully ${enabled ? 'enabled' : 'disabled'}!`);
+                    changeEnabled(btn);
+                },
+                error: function (response) {
+                    errorMessage(`Failed to ${enabled ? 'disable' : 'enable'} Client #${clientID}: ${clientName}.`);
+                    console.log(response);
+                }
+            });
+        });
+
+        function changeEnabled(btn) {
+            var clientID = btn.data("clientid")
+            var enabled = btn.attr("data-enabled").toLowerCase() === "true";
+            console.log(enabled);
+            btn.empty();
+            if (enabled) {
+                btn.addClass("btn-danger");
+                btn.removeClass("btn-success");
+            }
+            else {
+                btn.addClass("btn-success");
+                btn.removeClass("btn-danger");
+            }
+
+            $(`#row-${clientID}`).attr("data-enabled", enabled);
+            $(`#clientEnabledText-${clientID}`).html($(`<i class="fas fa-${enabled ? "check" : "times"} fa-2x text-${enabled ? "success" : "danger"}"></i>`));
+            btn.attr('title', `${enabled ? "Disable" : "Enable"}`);
+            btn.append(`<i class="fas fa-${enabled ? "ban" : "check"}"></i>`)
         }
 
-        searchForm.submit();
-    }
+        function filterClients() {
+            var rowCount = 0;
 
-    clearFiltersBtn.addEventListener("click", clearFilters)
+            var clientIDQuery = $("#clientIDQuery").val().trim();
+            var clientNameQuery = $("#clientNameQuery").val().trim().toLowerCase();
+            var clientAddressQuery = $("#clientAddressQuery").val().trim().toLowerCase();
+            var clientPhoneQuery = $("#clientPhoneQuery").val().trim();
+            var clientEmailQuery = $("#clientEmailQuery").val().trim().toLowerCase();
+            var enabledQuery = null;
+            if ($("#enabledQuery").val() != "") {
+                enabledQuery = $("#enabledQuery").val() === "Y" ? "TRUE" : "FALSE"
+            }
 
-    var id = document.querySelector(`#idQuery`);
+            $("tbody tr").each(function () {
+                var $row = $(this);
+                var clientID = $row.data("clientid").toString();
+                var clientName = $row.data("clientname").toString().toLowerCase();
+                var clientAddress = $row.data("clientaddress").toString().toLowerCase();
+                var clientPhone = $row.data("clientphone").toString();
+                var clientEmail = $row.data("clientemail").toString().toLowerCase();
+                var enabled = $row.data("enabled").toString().toUpperCase();
 
-    if (id.value == 0) {
-        id.value = "";
-    }
+                //console.log(productID + " compared to " + productIDQuery + " query")
+                //console.log(productName + " compared to " + productNameQuery + " query")
+                //console.log(categoryID + " compared to " + categoryQuery + " query")
+                //console.log(enabled + " compared to " + enabledQuery + " query")
+
+                var matchesID = clientID.includes(clientIDQuery);
+                var matchesName = clientName.includes(clientNameQuery);
+                var matchesAddress = clientAddress.includes(clientAddressQuery)
+                var matchesPhone = clientPhone.includes(clientPhoneQuery)
+                var matchesEmail = clientEmail.includes(clientEmailQuery)
+                var matchesEnabled = enabledQuery === null || enabled === enabledQuery;
+
+                if (matchesID && matchesName && matchesAddress &&
+                    matchesPhone && matchesEmail && matchesEnabled)
+                {
+                    $row.show();
+                    rowCount++;
+                } else {
+                    $row.hide();
+                }
+            });
+
+            if (rowCount == 0) {
+                $("#client-list-div").hide();
+                $("#noResultsFoundMsg").show();
+            }
+            else {
+                $("#client-list-div").show();
+                $("#noResultsFoundMsg").hide();
+            }
+        }
+    });
 </script>
