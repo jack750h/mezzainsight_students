@@ -31,7 +31,7 @@
         </Field>
         <Field Name="OrderRecDateTime">
           <DataField>OrderRecDateTime</DataField>
-          <rd:TypeName>System.DateTime</rd:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="Completed">
           <DataField>Completed</DataField>
@@ -51,19 +51,27 @@
         </Field>
         <Field Name="OrderItemRecDateTime">
           <DataField>OrderItemRecDateTime</DataField>
-          <rd:TypeName>System.DateTime</rd:TypeName>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="SerialNo">
+          <DataField>SerialNo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="BatchNo">
+          <DataField>BatchNo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="ProductID">
           <DataField>ProductID</DataField>
           <rd:TypeName>System.Int32</rd:TypeName>
         </Field>
-        <Field Name="CaseQuantity">
-          <DataField>CaseQuantity</DataField>
-          <rd:TypeName>System.Int32</rd:TypeName>
+        <Field Name="PackDate">
+          <DataField>PackDate</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
         </Field>
-        <Field Name="UnitQuantity">
-          <DataField>UnitQuantity</DataField>
-          <rd:TypeName>System.Int32</rd:TypeName>
+        <Field Name="BBD">
+          <DataField>BBD</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
         </Field>
         <Field Name="GrossWeight">
           <DataField>GrossWeight</DataField>
@@ -77,12 +85,24 @@
           <DataField>NetWeight</DataField>
           <rd:TypeName>System.Decimal</rd:TypeName>
         </Field>
-        <Field Name="PalletStatus">
-          <DataField>PalletStatus</DataField>
+        <Field Name="RecDateTime">
+          <DataField>RecDateTime</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="InsDateTime">
+          <DataField>InsDateTime</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="Deleted">
+          <DataField>Deleted</DataField>
           <rd:TypeName>System.Int32</rd:TypeName>
         </Field>
-        <Field Name="SupBBD">
-          <DataField>SupBBD</DataField>
+        <Field Name="DeviceID">
+          <DataField>DeviceID</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="PalletID">
+          <DataField>PalletID</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="ProductCode">
@@ -189,7 +209,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!GrossWeight.Value</Value>
+                                  <Value>=Fields!NetWeight.Value</Value>
                                   <Style>
                                     <FontSize>12pt</FontSize>
                                   </Style>
@@ -213,6 +233,7 @@
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
+                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                   </TablixCells>
@@ -775,14 +796,14 @@
                                               <TablixHeader>
                                                 <Size>3.11736cm</Size>
                                                 <CellContents>
-                                                  <Textbox Name="OrderItemRecDateTime">
+                                                  <Textbox Name="PackDate">
                                                     <CanGrow>true</CanGrow>
                                                     <KeepTogether>true</KeepTogether>
                                                     <Paragraphs>
                                                       <Paragraph>
                                                         <TextRuns>
                                                           <TextRun>
-                                                            <Value>=Fields!OrderItemRecDateTime.Value</Value>
+                                                            <Value>=Fields!PackDate.Value</Value>
                                                             <Style>
                                                               <FontSize>12pt</FontSize>
                                                             </Style>
@@ -793,7 +814,7 @@
                                                         </Style>
                                                       </Paragraph>
                                                     </Paragraphs>
-                                                    <rd:DefaultName>OrderItemRecDateTime</rd:DefaultName>
+                                                    <rd:DefaultName>PackDate</rd:DefaultName>
                                                     <Style>
                                                       <Border>
                                                         <Color>LightGrey</Color>
@@ -813,14 +834,14 @@
                                                   <TablixHeader>
                                                     <Size>4.24625cm</Size>
                                                     <CellContents>
-                                                      <Textbox Name="SupBBD">
+                                                      <Textbox Name="BBD">
                                                         <CanGrow>true</CanGrow>
                                                         <KeepTogether>true</KeepTogether>
                                                         <Paragraphs>
                                                           <Paragraph>
                                                             <TextRuns>
                                                               <TextRun>
-                                                                <Value>=Fields!SupBBD.Value</Value>
+                                                                <Value>=Fields!BBD.Value</Value>
                                                                 <Style>
                                                                   <FontSize>12pt</FontSize>
                                                                 </Style>
@@ -831,7 +852,7 @@
                                                             </Style>
                                                           </Paragraph>
                                                         </Paragraphs>
-                                                        <rd:DefaultName>SupBBD</rd:DefaultName>
+                                                        <rd:DefaultName>BBD</rd:DefaultName>
                                                         <Style>
                                                           <Border>
                                                             <Color>LightGrey</Color>

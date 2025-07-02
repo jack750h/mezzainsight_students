@@ -62,7 +62,7 @@ namespace Model
         public int OrderID { get; set; }
 
         [DisplayName("Pallet Number")]
-        public string PalletNumber { get; set; }
+        public string SerialNo { get; set; }
 
         [DisplayName("Product Name")]
         public string ProductName { get; set; }
@@ -105,16 +105,20 @@ namespace Model
         public string PalletOrCase { get; set; }
         public string OrderItemRecDateTime { get; set; }
 
-        // Pallet/Product Info
+        // Production Info
+        public string SerialNo { get; set; }
+        public string BatchNo { get; set; }
         public int ProductID { get; set; }
-        public int CaseQuantity { get; set; }
-        public int UnitQuantity { get; set; }
+        public string PackDate { get; set; }
+        public string BBD { get; set; }
         public decimal GrossWeight { get; set; }
         public decimal TareWeight { get; set; }
         public decimal NetWeight { get; set; }
-        public int PalletStatus { get; set; }
-        public string SupBBD { get; set; }
-        public string PONumber { get; set; }
+        public DateTime RecDateTime { get; set; }
+        public DateTime InsDateTime { get; set; }
+        public int Deleted { get; set; }
+        public int DeviceID { get; set; }
+        public string PalletID { get; set; }
 
         // Product Info
         public string ProductCode { get; set; }

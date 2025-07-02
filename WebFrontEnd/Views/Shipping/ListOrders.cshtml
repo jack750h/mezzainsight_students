@@ -133,10 +133,10 @@
             $("<td>").html(order.TrailerNumber).appendTo(row);
             $("<td>").html(order.GTIN).appendTo(row);
             $("<td>").html(order.ProductName).appendTo(row);
-            $("<td>").html(order.OrderItemRecDateTime).appendTo(row);
-            $("<td>").html(order.SupBBD).appendTo(row);
+            $("<td>").html(order.PackDate).appendTo(row);
+            $("<td>").html(order.BBD).appendTo(row);
             $("<td>").html(order.UnitQty).appendTo(row);
-            $("<td>").html(order.GrossWeight).appendTo(row);
+            $("<td>").html(order.NetWeight).appendTo(row);
 
             //var printedTd = $("<td>").attr("id", `td-isprinted-${order.OrderID}`).appendTo(row);
             //changeIcon(printedTd, !order.Printed);
