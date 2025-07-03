@@ -168,9 +168,7 @@ namespace Repository
                 GrossWeight = Convert.ToDecimal(row["GrossWgt"]),
                 TareWeight = Convert.ToDecimal(row["TareWgt"]),
                 NetWeight = Convert.ToDecimal(row["NetWgt"]),
-                RecDateTime = Convert.ToDateTime(row["RecDateTime"]),
-                InsDateTime = Convert.ToDateTime(row["InsDateTime"]),
-                Deleted = Convert.ToInt32(row["Deleted"]),
+                RecDateTime = Convert.ToDateTime(row["FirstProductionTime"]),
                 DeviceID = Convert.ToInt32(row["DeviceID"]),
                 PalletID = row["PalletID"].ToString(),
 
