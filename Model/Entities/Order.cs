@@ -61,7 +61,7 @@ namespace Model
         [DisplayName("Order ID")]
         public int OrderID { get; set; }
 
-        [DisplayName("Pallet Number")]
+        [DisplayName("Serial Number")]
         public string SerialNo { get; set; }
 
         [DisplayName("Product Name")]
@@ -115,8 +115,6 @@ namespace Model
         public decimal TareWeight { get; set; }
         public decimal NetWeight { get; set; }
         public DateTime RecDateTime { get; set; }
-        public DateTime InsDateTime { get; set; }
-        public int Deleted { get; set; }
         public int DeviceID { get; set; }
         public string PalletID { get; set; }
 
