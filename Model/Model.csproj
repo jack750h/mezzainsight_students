@@ -46,6 +46,7 @@
     <Compile Include="DTOs\BasicRecipeIngredientDTO.cs" />
     <Compile Include="Entities\AccessLevel.cs" />
     <Compile Include="Entities\BaseEntity.cs" />
+    <Compile Include="Entities\BatchInfo.cs" />
     <Compile Include="Entities\BatchTracking.cs" />
     <Compile Include="Entities\Category.cs" />
     <Compile Include="Entities\Consumption.cs" />
@@ -74,6 +75,9 @@
       <Project>{223b4e79-74f7-4103-bf33-eec6fe22b2da}</Project>
       <Name>Types</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DTOs\BatchIngredientDTO.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
