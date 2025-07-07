@@ -4,6 +4,16 @@ using System.Globalization;
 
 namespace Model
 {
+    public class FutureDateAttribute : ValidationAttribute
+    {
+        public override bool IsValid(object value)
+        {
+            DateTime dt;
+            var isValid = DateTime.TryParse(Convert.ToString(value), out dt);
+            return (isValid && dt > DateTime.Now);
+        }
+    }
+
     public class TwoDecimalPlacesAttribute : ValidationAttribute
     {
         protected override ValidationResult IsValid(object value, ValidationContext validationContext)

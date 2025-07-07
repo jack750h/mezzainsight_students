@@ -161,11 +161,11 @@ namespace Repository
 
                 // Pallet/Product Info
                 ProductID = Convert.ToInt32(row["ProductID"]),
-                CaseQuantity = Convert.ToInt32(row["CaseQuantity"]),
-                UnitQuantity = Convert.ToInt32(row["UnitQuantity"]),
-                GrossWeight = Convert.ToDecimal(row["GrossWeight"]),
-                TareWeight = Convert.ToDecimal(row["TareWeight"]),
-                NetWeight = Convert.ToDecimal(row["NetWeight"]),
+                CaseQuantity = Convert.ToInt32(row["CaseQty"]),
+                UnitQuantity = Convert.ToInt32(row["UnitQty"]),
+                GrossWeight = Convert.ToDecimal(row["GrossWgt"]),
+                TareWeight = Convert.ToDecimal(row["TareWgt"]),
+                NetWeight = Convert.ToDecimal(row["NetWgt"]),
                 PalletStatus = Convert.ToInt32(row["PalletStatus"]),
                 PONumber = row["PONumber"].ToString(),
                 SupBBD = row["SupBBD"].ToString(),

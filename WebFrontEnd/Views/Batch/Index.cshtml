@@ -1,0 +1,111 @@
+﻿@model IEnumerable<Model.Entities.BatchInfo>
+
+@{
+    ViewBag.Title = "Batch List";
+}
+
+
+<div class="container-fluid mt-2">
+    <div class="card">
+        <div class="card-body">
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary mb-3" data-toggle="tooltip" title="Go Back">
+                <i class="fa-solid fa-arrow-left"></i><span class="d-none d-sm-inline-block ms-2">Go Back</span>
+            </a>
+
+            <h2 class="text-center">
+                <i class="fa-solid fa-basket-shopping sitecolor me-2"></i><b>Batch List</b>
+            </h2>
+
+            <div class="position-relative d-flex flex-row justify-content-between mb-3">
+                <div>
+                    <a href="@Url.Action("Create")" class="btn btn-sitecolor" data-toggle="tooltip" title="Create New Batch">
+                        <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
+                    </a>
+                </div>
+            </div>
+
+            @if (Model.Count() > 0)
+            {
+                <div style="max-height: 62vh;" class="overflow-scroll">
+                    <table class="table">
+                        <thead class="sticky-top">
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.BatchNumber)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ProductName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.RecipeQty)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.StartDateTime)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.EndDateTime)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.InsDateTime)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.SignedOff)
+                                </th>
+                                <th style="position: sticky; right: 0;"></th>
+                            </tr>
+                        </thead>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.BatchNumber)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ProductName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RecipeQty)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.StartDateTime)
+                                </td>
+                                <td>
+                                    @(item.EndDateTime != null ? item.EndDateTime : Html.Raw("<span class='text-danger'>N/A</span>"))
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.InsDateTime)
+                                </td>
+                                <td>
+                                    @if (item.SignedOff)
+                                    {
+                                        <i class="fas fa-check fa-2x text-success" title="Yes"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-times fa-2x text-danger" title="No"></i>
+                                    }
+                                </td>
+                                <td style="position: sticky; right: 0;">
+                                    @if (!item.SignedOff)
+                                    {
+                                        <button class="btn btn-warning" title="Lock Batch">
+                                            <i class="fas fa-lock"></i>
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-primary">
+                    No batches found with the given criteria.
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
