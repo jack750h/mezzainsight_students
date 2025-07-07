@@ -54,10 +54,10 @@ namespace Repository
             return ingredients;
         }
 
-        public int Create(BatchInfo batch)
-        {
-            var _batchIDOutput = new ParmStruct("@NewBatchID", SqlDbType.Int, 0, null, ParameterDirection.Output);
-        }
+        //public int Create(BatchInfo batch)
+        //{
+        //    var _batchIDOutput = new ParmStruct("@NewBatchID", SqlDbType.Int, 0, null, ParameterDirection.Output);
+        //}
 
         private BatchInfo PopulateBatchInfo(DataRow row)
         {
