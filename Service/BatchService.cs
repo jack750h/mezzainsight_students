@@ -23,9 +23,24 @@ namespace Service
             return batchRepo.GetBatchList();
         }
 
-        public List<BatchIngredientDTO> GetIngredientCounts(int productID, decimal recipeQty)
+        public List<BatchIngredientDTO> GetIngredientCounts(int productID, int recipeQty)
         {
             return batchRepo.GetIngredientCounts(productID, recipeQty);
+        }
+
+        public bool Create(BatchInfo batch)
+        {
+            return batchRepo.Create(batch);
+        }
+
+        public BatchInfo GetBatchDetails(string batchNumber)
+        {
+            return batchRepo.GetBatchDetails(batchNumber);
+        }
+
+        public int GetBatchCountForDay()
+        {
+            return batchRepo.GetBatchCountForDay();
         }
     }
 }

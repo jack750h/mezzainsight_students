@@ -40,16 +40,13 @@
                                     @Html.DisplayNameFor(model => model.RecipeQty)
                                 </th>
                                 <th>
-                                    @Html.DisplayNameFor(model => model.StartDateTime)
-                                </th>
-                                <th>
-                                    @Html.DisplayNameFor(model => model.EndDateTime)
-                                </th>
-                                <th>
-                                    @Html.DisplayNameFor(model => model.InsDateTime)
+                                    @Html.DisplayNameFor(model => model.PickDate)
                                 </th>
                                 <th>
                                     @Html.DisplayNameFor(model => model.SignedOff)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Tag)
                                 </th>
                                 <th style="position: sticky; right: 0;"></th>
                             </tr>
@@ -68,13 +65,7 @@
                                     @Html.DisplayFor(modelItem => item.RecipeQty)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.StartDateTime)
-                                </td>
-                                <td>
-                                    @(item.EndDateTime != null ? item.EndDateTime : Html.Raw("<span class='text-danger'>N/A</span>"))
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.InsDateTime)
+                                    @Html.DisplayFor(modelItem => item.PickDate)
                                 </td>
                                 <td>
                                     @if (item.SignedOff)
@@ -85,6 +76,9 @@
                                     {
                                         <i class="fas fa-times fa-2x text-danger" title="No"></i>
                                     }
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Tag)
                                 </td>
                                 <td style="position: sticky; right: 0;">
                                     @if (!item.SignedOff)

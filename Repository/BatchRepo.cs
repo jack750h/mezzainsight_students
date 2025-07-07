@@ -34,7 +34,7 @@ namespace Repository
             return batches;
         }
 
-        public List<BatchIngredientDTO> GetIngredientCounts(int productID, decimal recipeQty)
+        public List<BatchIngredientDTO> GetIngredientCounts(int productID, int recipeQty)
         {
             List<BatchIngredientDTO> ingredients = new List<BatchIngredientDTO>();
 
@@ -54,10 +54,41 @@ namespace Repository
             return ingredients;
         }
 
-        //public int Create(BatchInfo batch)
-        //{
-        //    var _batchIDOutput = new ParmStruct("@NewBatchID", SqlDbType.Int, 0, null, ParameterDirection.Output);
-        //}
+        public bool Create(BatchInfo batch)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@BatchNumber", SqlDbType.VarChar, 0, batch.BatchNumber, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, batch.ProductID, ParameterDirection.Input),
+                new ParmStruct("@RecipeQty", SqlDbType.Int, 0, batch.RecipeQty, ParameterDirection.Input),
+                new ParmStruct("@PickDate", SqlDbType.DateTime, 0, batch.PickDate, ParameterDirection.Input),
+                new ParmStruct("@Tag", SqlDbType.VarChar, 0, batch.Tag, ParameterDirection.Input)
+            };
+
+            return db.SendData("spCreateBatch", parms) > 0;
+        }
+
+        public BatchInfo GetBatchDetails(string batchNumber)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@BatchNumber", SqlDbType.VarChar, 0, batchNumber, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetBatchDetails", parms);
+
+            if (dt.Rows.Count > 0)
+            {
+                return PopulateBatchInfo(dt.Rows[0]);
+            }
+
+            return null;
+        }
+
+        public int GetBatchCountForDay()
+        {
+            return (int)db.GetValue("spGetBatchCountForDay");
+        }
 
         private BatchInfo PopulateBatchInfo(DataRow row)
         {
@@ -67,10 +98,11 @@ namespace Repository
                 ProductID = Convert.ToInt32(row["ProductID"]),
                 ProductName = row["ProductName"].ToString(),
                 RecipeQty = Convert.ToInt32(row["RecipeQty"]),
-                StartDateTime = Convert.ToDateTime(row["StartDateTime"]),
-                EndDateTime = row["EndDateTime"] != DBNull.Value ? Convert.ToDateTime(row["EndDateTime"]) : (DateTime?)null,
-                InsDateTime = Convert.ToDateTime(row["InsDateTime"]),
-                SignedOff = Convert.ToBoolean(row["SignedOff"])
+                PickDate = Convert.ToDateTime(row["PickDate"]),
+                //EndDateTime = row["EndDateTime"] != DBNull.Value ? Convert.ToDateTime(row["EndDateTime"]) : (DateTime?)null,
+                //InsDateTime = Convert.ToDateTime(row["InsDateTime"]),
+                SignedOff = Convert.ToBoolean(row["SignedOff"]),
+                Tag = row["Tag"].ToString()
             };
         }
 

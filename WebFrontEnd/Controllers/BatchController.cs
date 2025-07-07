@@ -1,4 +1,5 @@
 ﻿using Model.Entities;
+using Newtonsoft.Json;
 using Service;
 using System;
 using System.Collections.Generic;
@@ -6,6 +7,7 @@ using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Web;
 using System.Web.Mvc;
+using WebFrontEnd.Models;
 
 namespace WebFrontEnd.Controllers
 {
@@ -33,12 +35,52 @@ namespace WebFrontEnd.Controllers
         {
             if (ModelState.IsValid)
             {
-                var ingredients = batchService.GetIngredientCounts(batch.ProductID.Value, batch.RecipeQty.Value);
+                batch.BatchNumber = GenerateBatchNumber();
+                batch.Tag = "00";
+
+                if (batchService.Create(batch))
+                {
+                    TempData["Success"] = $"Batch #{batch.BatchNumber} was created successfully!";
+                    return RedirectToAction("Index");
+                }
+
+                TempData["Error"] = "Failed to create batch. Please try again later.";
             }
 
             ViewBag.Recipes = recipeService.GetRecipes();
 
             return View(batch);
+        }
+
+        public ActionResult Details(string batchNumber)
+        {
+            var batch = batchService.GetBatchDetails(batchNumber);
+
+            if (batch != null)
+            {
+                var vm = new BatchDetailsVM()
+                {
+                    Batch = batch,
+                    BatchIngredients = batchService.GetIngredientCounts(batch.ProductID.Value, batch.RecipeQty.Value)
+                };
+
+                return View(vm);
+            }
+
+            TempData["Error"] = "Failed to find batch.";
+            return RedirectToAction("Index");
+        }
+
+        private string GenerateBatchNumber()
+        {
+            DateTime date = DateTime.Now;
+            string year = DateTime.Now.ToString("yy");
+            int dayOfYear = date.DayOfYear;
+            int count = batchService.GetBatchCountForDay();
+
+            string batchNumber = $"{year}{dayOfYear:D3}9{count.ToString().PadLeft(3, '0')}";
+
+            return batchNumber;
         }
     }
 }

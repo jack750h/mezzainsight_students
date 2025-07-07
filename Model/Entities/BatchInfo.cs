@@ -20,20 +20,24 @@ namespace Model.Entities
 
         [Required]
         [DisplayName("Quantity")]
-        public decimal? RecipeQty { get; set; }
+        public int? RecipeQty { get; set; }
 
-        [Required]
-        [DisplayName("Start Date Time")]
-        [FutureDate(ErrorMessage = "Start Date cannot be in the past.")]
-        public DateTime StartDateTime { get; set; }
+        public DateTime PickDate { get; set; }
 
-        [DisplayName("End Date Time")]
-        public DateTime? EndDateTime { get; set; }
+        //[Required]
+        //[DisplayName("Start Date Time")]
+        //[FutureDate(ErrorMessage = "Start Date cannot be in the past.")]
+        //public DateTime StartDateTime { get; set; }
 
-        [DisplayName("Created Date Time")]
-        public DateTime InsDateTime { get; set; }
+        //[DisplayName("End Date Time")]
+        //public DateTime? EndDateTime { get; set; }
+
+        //[DisplayName("Created Date Time")]
+        //public DateTime InsDateTime { get; set; }
 
         [DisplayName("Signed Off?")]
         public bool SignedOff { get; set; }
+
+        public string Tag { get; set; }
     }
 }

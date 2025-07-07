@@ -354,6 +354,7 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\BatchDetailsVM.cs" />
     <Compile Include="Models\CategoryListVM.cs" />
     <Compile Include="Models\ClientListVM.cs" />
     <Compile Include="Models\InventoryFilterViewModel.cs" />
