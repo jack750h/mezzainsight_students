@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Types;
 using System.Globalization;
+using Model.Entities;
 
 namespace Repository
 {
@@ -96,22 +97,63 @@ namespace Repository
             return db.SendData("spCompleteIncompleteOrder", parms) > 0;
         }
 
-        public int CreateOrder(OrderHeader order)
+        public bool CreateOrder(OrderHeader order)
         {
-            //var _orderIDOutput = new ParmStruct("@NewOrderID", SqlDbType.Int, 0, null, ParameterDirection.Output);
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderID", SqlDbType.Int, 0, order.OrderID, ParameterDirection.Input),
+                new ParmStruct("@ClientID", SqlDbType.VarChar, 50, order.ClientID, ParameterDirection.Input),
+                new ParmStruct("@TrailerNumber", SqlDbType.VarChar, 50, order.TrailerNumber, ParameterDirection.Input),
+                new ParmStruct("@ShippingDate", SqlDbType.Date, 0, order.ShippingDate, ParameterDirection.Input),
+                new ParmStruct("@RecDateTime", SqlDbType.VarChar, 100, order.RecDateTime, ParameterDirection.Input),
+            };
 
-            //List<ParmStruct> parms = new List<ParmStruct>
-            //{
-            //    _orderIDOutput,
-            //    new ParmStruct("@ClientID", SqlDbType.VarChar, 50, order.ClientID, ParameterDirection.Input),
-            //    new ParmStruct("@TrailerNumber", SqlDbType.VarChar, 50, order.ClientID, ParameterDirection.Input),
-            //};
+            return db.SendData("spCreateOrder", parms) > 0;
+        }
 
-            //db.SendData("spCreateCategory", parms);
+        public List<OrderItemsList> GetOrderItemsList(int orderID)
+        {
+            List<OrderItemsList> items = new List<OrderItemsList>();
 
-            //return _orderIDOutput.Value != DBNull.Value ? (int)_orderIDOutput.Value : -1;
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@OrderID", SqlDbType.Int, 0, orderID, ParameterDirection.Input)
+            };
 
-            return 1; // hard coded until I figure out how to set Order ID
+            DataTable dt = db.GetData("spGetOrderItemsList", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                items.Add(PopulateOrderItemsList(row));
+            }
+
+            return items;
+        }
+
+        public bool CreateOrderItemsList(OrderItemsList orderItemsList)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderID", SqlDbType.Int, 0, orderItemsList.OrderID, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, orderItemsList.ProductID, ParameterDirection.Input),
+                new ParmStruct("@Quantity", SqlDbType.Int, 50, orderItemsList.Quantity, ParameterDirection.Input),
+                new ParmStruct("@CaseOrPallet", SqlDbType.VarChar, 6, orderItemsList.CaseOrPallet, ParameterDirection.Input),
+            };
+
+            return db.SendData("spCreateOrderItemsList", parms) > 0;
+        }
+
+        private static OrderItemsList PopulateOrderItemsList(DataRow row)
+        {
+            return new OrderItemsList
+            {
+                OrderItemID = Convert.ToInt32(row["OrderItemID"]),
+                OrderID = Convert.ToInt32(row["OrderID"]),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductName = row["ProductName"].ToString(),
+                Quantity = Convert.ToInt32(row["Quantity"]),
+                CaseOrPallet = row["CaseOrPallet"].ToString()
+            };
         }
 
         private static OrderItemInfo PopulateOrderItemInfoObj(DataRow row)
@@ -183,5 +225,9 @@ namespace Repository
             };
         }
 
+        public int GetOrderCountForDay()
+        {
+            return (int)db.GetValue("spGetOrderCountForDay");
+        }
     }
 }

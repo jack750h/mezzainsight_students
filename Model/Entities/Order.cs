@@ -12,7 +12,7 @@ namespace Model
     {
         public int OrderID { get; set; }
 
-        [Range(1, int.MaxValue, ErrorMessage = "A client is required.")]
+        [Required(ErrorMessage = "A client is required.")]
         [DisplayName("Client")]
         public int? ClientID { get; set; }
 
@@ -21,6 +21,11 @@ namespace Model
         public string TrailerNumber { get; set; }
 
         public string RecDateTime { get; set; }
+
+        [Required(ErrorMessage = "A shipping date is required.")]
+        [DisplayName("Shipping Date")]
+        [DataType(DataType.Date)]
+        public DateTime ShippingDate { get; set; }
     }
 
     public class OrderHeaderInfo

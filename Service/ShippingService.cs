@@ -1,4 +1,5 @@
 ﻿using Model;
+using Model.Entities;
 using Repository;
 using System;
 using System.Collections.Generic;
@@ -46,9 +47,24 @@ namespace Service
             return repo.CompleteIncompleteOrder(orderID, completeIncomplete);
         }
 
-        public int CreateOrder(OrderHeader order)
+        public bool CreateOrder(OrderHeader order)
         {
             return repo.CreateOrder(order);
+        }
+
+        public List<OrderItemsList> GetOrderItemsList(int orderID)
+        {
+            return repo.GetOrderItemsList(orderID);
+        }
+
+        public bool CreateOrderItemsList(OrderItemsList orderItemsList)
+        {
+            return repo.CreateOrderItemsList(orderItemsList);
+        }
+
+        public int GetOrderCountForDay()
+        {
+            return repo.GetOrderCountForDay();
         }
     }
 }
