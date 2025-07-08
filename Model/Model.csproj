@@ -55,6 +55,7 @@
     <Compile Include="Entities\Grouping.cs" />
     <Compile Include="Entities\Groups.cs" />
     <Compile Include="Entities\InventoryLocation.cs" />
+    <Compile Include="Entities\OrderItemsList.cs" />
     <Compile Include="Entities\Order.cs" />
     <Compile Include="Entities\Pallet.cs" />
     <Compile Include="Entities\ProdScaleAssignment.cs" />

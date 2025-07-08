@@ -1,6 +1,7 @@
 ﻿using Microsoft.Reporting.WebForms;
 using Microsoft.ReportingServices.ReportProcessing.OnDemandReportObjectModel;
 using Model;
+using Model.Entities;
 using Service;
 using System;
 using System.Collections.Generic;
@@ -10,6 +11,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Services.Description;
+using System.Windows.Controls;
 using System.Xml.Linq;
 using WebFrontEnd.Models;
 using WebFrontEnd.Utilities;
@@ -103,13 +105,13 @@ namespace WebFrontEnd.Controllers
             return Json(errorResponse, JsonRequestBehavior.AllowGet);
         }
 
-        [HttpGet]
-        public JsonResult FetchClients()
-        {
-            var clients = lookups.GetClients().OrderBy(c => c.ClientName);
+        //[HttpGet]
+        //public JsonResult FetchClients()
+        //{
+        //    var clients = lookups.GetClients().OrderBy(c => c.ClientName);
             
-            return Json(clients, JsonRequestBehavior.AllowGet);
-        }
+        //    return Json(clients, JsonRequestBehavior.AllowGet);
+        //}
 
         private ReportViewer GenerateScannedOrderItemsReport(List<ShippingHeaderWithProductDetails> info)
         {
@@ -131,25 +133,88 @@ namespace WebFrontEnd.Controllers
             return reportViewer;
         }
 
+        public ActionResult CreateOrder()
+        {
+            ViewBag.Clients = lookups.GetClients().OrderBy(o => o.ClientName);
+
+            return View();
+        }
+
         [HttpPost]
         public ActionResult CreateOrder(OrderHeader order)
         {
-            if (!ModelState.IsValid)
+            if (ModelState.IsValid)
             {
-                Response.StatusCode = 500;
-                return PartialView("_CreateOrderForm", order);
+                order.OrderID = GenerateOrderNumber();
+                order.RecDateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+
+                if (service.CreateOrder(order))
+                {
+                    return RedirectToAction("AddOrderItems", "Shipping", new { orderID = order.OrderID });
+                }
+
+                TempData["Error"] = "Failed to create order.";
             }
 
-            order.RecDateTime = DateTime.Now.ToString();
+            ViewBag.Clients = lookups.GetClients().OrderBy(o => o.ClientName);
 
-            int newOrderID = service.CreateOrder(order);
-            if (newOrderID != -1)
+            return View(order);
+        }
+
+        public ActionResult AddOrderItems(int? orderID)
+        {
+            if (orderID == null)
             {
-                order.OrderID = newOrderID;
-                return Json(new { success = true, order });
+                return RedirectToAction("Index", "Shipping");
             }
 
-            return Json(new { success = false });
+            var order = service.GetOrder(orderID.Value);
+
+            if (order == null)
+            {
+                return RedirectToAction("Index", "Shipping");
+            }
+
+            ViewBag.Order = order;
+            ViewBag.CurrentOrderItems = service.GetOrderItemsList(order.OrderID);
+            ViewBag.Products = lookups.GetProducts();
+
+            return View(new OrderItemsList { OrderID = order.OrderID });
+        }
+
+        [HttpPost]
+        public ActionResult AddOrderItems(OrderItemsList newOrderItem)
+        {
+            var order = service.GetOrder(newOrderItem.OrderID);
+
+            if (order == null)
+            {
+                return RedirectToAction("Index", "Shipping");
+            }
+
+            if (ModelState.IsValid)
+            {
+                service.CreateOrderItemsList(newOrderItem);
+                newOrderItem = new OrderItemsList();
+            }
+
+            ViewBag.Order = order;
+            ViewBag.CurrentOrderItems = service.GetOrderItemsList(order.OrderID);
+            ViewBag.Products = lookups.GetProducts();
+
+            return View(newOrderItem);
+        }
+
+        private int GenerateOrderNumber()
+        {
+            DateTime date = DateTime.Now;
+            string year = DateTime.Now.ToString("yy");
+            int dayOfYear = date.DayOfYear;
+            int count = service.GetOrderCountForDay();
+
+            int orderNumber = Convert.ToInt32($"{year}{dayOfYear:D3}9{count.ToString().PadLeft(3, '0')}");
+
+            return orderNumber;
         }
     }
 }

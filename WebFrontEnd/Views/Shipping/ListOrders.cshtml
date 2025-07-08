@@ -15,13 +15,19 @@
             </h2>
             <br />
 
+            <div class="position-relative d-flex flex-row justify-content-between mb-3">
+                <a href="@Url.Action("CreateOrder", "Shipping")" class="btn btn-sitecolor" data-toggle="tooltip" title="Create New Order">
+                    <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
+                </a>
+            </div>
+
             @*<div class="position-relative d-flex flex-row justify-content-start mb-3">
-                <div>
-                    <a href="#" data-bs-toggle="modal" data-bs-target="#createOrderModal" class="btn btn-sitecolor" data-toggle="tooltip" title="Create New Order">
-                        <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
-                    </a>
-                </div>
-            </div>*@
+            <div>
+                <a href="#" data-bs-toggle="modal" data-bs-target="#createOrderModal" class="btn btn-sitecolor" data-toggle="tooltip" title="Create New Order">
+                    <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
+                </a>
+            </div>
+        </div>*@
 
             <div id="row-loader-icon" class="loader mx-auto p-2"></div>
 
@@ -64,22 +70,6 @@
                         <tbody id="order-list"></tbody>
                     </table>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" id="createOrderModal" tabindex="-1" aria-labelledby="createOrderModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="createOrderModalLabel">
-                    <i class="fas fa-filter me-2 sitecolor"></i><b>Create Order</b>
-                </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div id="createOrderFormContainer" class="modal-body">
-                @Html.Partial("_CreateOrderForm", Model)
             </div>
         </div>
     </div>
@@ -224,43 +214,5 @@
                 .attr("title", !complete ? "Mark as Complete" : "Mark as Incomplete")
                 .attr("data-bs-original-title", !complete ? "Mark as Complete" : "Mark as Incomplete");
         }
-
-        $(document).on('click', '#createOrderBtn', function (e) {
-            e.preventDefault();
-
-            var form = $("#createOrderForm");
-            var serialized = form.serialize();
-            var data = new URLSearchParams(serialized);
-
-            //var newCategoryName = data.get("Order");
-
-            console.log(data);
-
-            $.ajax({
-                type: 'POST',
-                url: '@Url.Action("CreateOrder", "Shipping")',
-                data: serialized,
-                success: function (response) {
-                    successMessage(`New Order was successfully created!`);
-                    $('.create-form-text').val('');
-                    $('.create-form-dropdown').val(null);
-
-                    $('#createOrderModal').modal('hide');
-
-                    var scrollDiv = $('#order-list-scroll');
-                    scrollDiv.scrollTop(scrollDiv.prop("scrollHeight"));
-                },
-                error: function (response) {
-                    if (response.status === 500) {
-                        console.log(response.responseText);
-                        $("#createOrderFormContainer").html(response.responseText);
-                        $.validator.unobtrusive.parse("#createOrderForm");
-                    } else {
-                        errorMessage("Failed to create Order.");
-                        console.log(response);
-                    }
-                }
-            });
-        })
     });
 </script>
