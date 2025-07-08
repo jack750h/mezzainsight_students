@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
 using Types;
 
 namespace Repository
@@ -15,7 +16,7 @@ namespace Repository
         private readonly SetupRepo setupRep;
         private readonly RecipeRepo recipeRepo;
         private readonly LookupsRepo lookUpRepo;
-        
+        private readonly InventoryRepo inventoryRepo;
 
         public DataRepo()
         {
@@ -23,6 +24,7 @@ namespace Repository
             setupRep = new SetupRepo();
             recipeRepo = new RecipeRepo();
             lookUpRepo = new LookupsRepo();
+            inventoryRepo = new InventoryRepo();
         }
 
         #region Gets
@@ -121,6 +123,69 @@ namespace Repository
 
             return info;
         }
+
+        public List<InventoryLocation> GetInventoryLocations()
+        {
+            return inventoryRepo.GetInventoryLocations();
+        }
+
+
+        // Asynchronously retrieves a list of BatchTracking records for a specific pick date
+        public async Task<List<BatchTracking>> GetBatchesOfTheDay(DateTime pickDate)
+        {
+            return await DbHelper.ExecuteReaderAsync(
+                // Name of the stored procedure to call
+                "spAPIGetBatchTrackingByPickDate",
+
+                // Parameters to pass into the stored procedure (in this case, @PickDate)
+                new Dictionary<string, object> { { "@PickDate", pickDate } },
+
+                // Mapping function to convert each SqlDataReader row into a BatchTracking object
+                reader => Task.FromResult(new BatchTracking
+                {
+                    // Read and convert each field from the data reader into the model's properties
+                    BatchNumber = reader["BatchNumber"].ToString(),
+                    ProductID = Convert.ToInt32(reader["ProductID"]),
+                    FinishedScanning = Convert.ToBoolean(reader["FinishedScanning"]),
+                    FinishedPackaging = Convert.ToBoolean(reader["FinishedPackaging"]),
+                    StartDateTime = reader["StartDateTime"].ToString(),
+                    EndDateTime = reader["EndDateTime"].ToString(),
+                    RecipeQty = Convert.ToInt32(reader["RecipeQty"]),
+                    PickDate = reader["PickDate"].ToString(),
+                    Tag = reader["Tag"].ToString(),
+                    SignedOff = Convert.ToBoolean(reader["SignedOff"]),
+                }));
+        }
+
+        /// <summary>
+        /// Asynchronously inserts a new batch tracking record into the database
+        /// using the stored procedure 'sp_InsertBatchTracking'.
+        /// </summary>
+        /// <param name="batch">The BatchTracking object containing data to insert.</param>
+        public async Task InsertBatchTrackingAsync(BatchTracking batch)
+        {
+            // Create a dictionary of parameters to pass to the stored procedure
+            var parameters = new Dictionary<string, object>
+            {
+                // Add required parameters from the BatchTracking object
+                { "@BatchNumber", batch.BatchNumber },
+                { "@ProductID", batch.ProductID },
+                { "@FinishedScanning", batch.FinishedScanning },
+                { "@FinishedPackaging", batch.FinishedPackaging },
+
+                // Use DBNull.Value for nullable DateTime fields if they are null
+                { "@StartDateTime", batch.StartDateTime.ToString() },
+                { "@EndDateTime", batch.EndDateTime.ToString() },
+
+                { "@RecipeQty", batch.RecipeQty },
+                { "@PickDate", batch.PickDate.ToString() }
+            };
+
+            // Call the helper method to execute the insert stored procedure asynchronously
+            await DbHelper.ExecuteNonQueryAsync("sp_InsertBatchTracking", parameters);
+        }
+
+
         #endregion
 
         #region Posts

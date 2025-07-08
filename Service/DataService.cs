@@ -71,6 +71,21 @@ namespace Service
         {
             return repo.GetPalletLocations();
         }
+
+        public List<InventoryLocation> GetInventoryLocations()
+        {
+            return repo.GetInventoryLocations();
+        }
+
+        public async Task<List<BatchTracking>> GetBatchesOfTheDay(DateTime? date)
+        {
+            if (!date.HasValue)
+                throw new ArgumentNullException(nameof(date));
+
+            return await repo.GetBatchesOfTheDay(date.Value);
+        }
+
+
         #endregion
 
         #region Posts

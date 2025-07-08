@@ -6,6 +6,9 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
+using System.Globalization;
+using System.Threading.Tasks;
+
 
 namespace WebFrontEnd.Controllers
 {
@@ -83,6 +86,28 @@ namespace WebFrontEnd.Controllers
         public IHttpActionResult GetUnitType()
         {
             return Ok(service.GetUnitType());
+        }
+
+        [Route("getInventoryLocations")]
+        [HttpGet]
+        public IHttpActionResult GetInventoryLocations()
+        {
+            return Ok(service.GetInventoryLocations());
+        }
+
+
+        [Route("getBatchesByDate")]
+        [HttpGet]
+        public async Task<IHttpActionResult> GetBatchesOfTheDay(string startDate)
+        {
+            if (!DateTime.TryParseExact(startDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsedDate))
+            {
+                return BadRequest("Invalid date format. Use yyyy-MM-dd.");
+            }
+
+
+            var result = await service.GetBatchesOfTheDay(parsedDate);
+            return Ok(result);
         }
 
         #endregion

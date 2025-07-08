@@ -19,5 +19,13 @@ namespace Model
         public string StartDateTime { get; set; }
 
         public string EndDateTime { get; set; }
+
+        public int RecipeQty { get; set; }
+
+        public string PickDate { get; set; }
+
+        public string Tag { get; set; }
+
+        public bool SignedOff { get; set; }
     }
 }
