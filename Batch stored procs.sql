@@ -44,13 +44,12 @@ CREATE OR ALTER PROCEDURE spGetBatchCountForDay AS
 	END CATCH
 GO
 
-CREATE OR ALTER PROCEDURE spGetBatchList AS
+CREATE OR ALTER   PROCEDURE [dbo].[spGetBatchList] AS
 	BEGIN TRY
-		SELECT b.BatchNumber, b.ProductID, p.ProductName, b.RecipeQty,
-		b.PickDate, b.SignedOff, b.Tag
+		SELECT b.BatchNumber, b.ProductID, p.ProductName, COALESCE(b.RecipeQty, 1) AS RecipeQty,
+			COALESCE(b.PickDate, b.StartDateTime) AS PickDate, COALESCE(b.SignedOff, 0) AS SignedOff, COALESCE(b.Tag, '11') AS Tag
 		FROM BatchTracking b
 		LEFT JOIN Product p ON b.ProductID = p.ProductID
-		WHERE RecipeQty IS NOT NULL
 	END TRY
 	BEGIN CATCH
 		;THROW
@@ -59,27 +58,31 @@ GO
 
 CREATE OR ALTER PROCEDURE spGetBatchDetails @BatchNumber VARCHAR(50) AS
 	BEGIN TRY
-		SELECT b.BatchNumber, b.ProductID, p.ProductName, b.RecipeQty,
-		b.PickDate, b.SignedOff, b.Tag
+		SELECT b.BatchNumber, b.ProductID, p.ProductName, COALESCE(b.RecipeQty, 1) AS RecipeQty,
+			COALESCE(b.PickDate, b.StartDateTime) AS PickDate, COALESCE(b.SignedOff, 0) AS SignedOff, COALESCE(b.Tag, '11') AS Tag
 		FROM BatchTracking b
 		LEFT JOIN Product p ON b.ProductID = p.ProductID
-		WHERE RecipeQty IS NOT NULL AND b.BatchNumber = @BatchNumber
+		WHERE b.BatchNumber = @BatchNumber
 	END TRY
 	BEGIN CATCH
 		;THROW
 	END CATCH
 GO
 
-CREATE OR ALTER PROC spGetBatchIngredientCounts @ProductID INT, @RecipeQty INT AS
+CREATE OR ALTER   PROC [dbo].[spGetBatchIngredientCounts] @ProductID INT, @RecipeQty INT AS
 	BEGIN TRY
 		SELECT g.GroupID, g.GroupName, ri.Quantity, (ri.Quantity * @RecipeQty) AS AmtNeeded,
+		ISNULL(SUM(pal.RemainingUnitQuantity), 0) AS AmtInInventory,
 		ut.UnitID, ut.Unit
 		FROM RecipeIngredients ri
 		LEFT JOIN Groups g ON ri.GroupID = g.GroupID
 		LEFT JOIN Recipe r ON ri.RecipeID = r.RecipeID
 		LEFT JOIN Product p ON r.ProductID = p.ProductID
+		LEFT JOIN Pallet pal ON p.ProductID = pal.ProductID
 		LEFT JOIN UnitType ut ON ri.UnitID = ut.UnitID
 		WHERE p.ProductID = @ProductID
+		GROUP BY
+			g.GroupID, g.GroupName, ri.Quantity, ut.UnitID, ut.Unit
 	END TRY
 	BEGIN CATCH
 		;THROW

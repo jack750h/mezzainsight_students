@@ -114,6 +114,7 @@ namespace Repository
                 GroupName = row["GroupName"].ToString(),
                 Quantity = Convert.ToDecimal(row["Quantity"]),
                 AmtNeeded = Convert.ToDecimal(row["AmtNeeded"]),
+                AmtInInventory = Convert.ToDecimal(row["AmtInInventory"]),
                 UnitID = Convert.ToInt32(row["UnitID"]),
                 UnitName = row["Unit"].ToString()
             };

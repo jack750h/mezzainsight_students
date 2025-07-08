@@ -1,0 +1,87 @@
+﻿@model WebFrontEnd.Models.BatchDetailsVM
+
+@{
+    ViewBag.Title = "Batch Details";
+}
+
+
+<div class="container-fluid mt-2">
+    <div class="card">
+        <div class="card-body">
+            <a href="@Url.Action("Index", "Batch")" class="btn btn-secondary mb-3" data-toggle="tooltip" title="Go Back">
+                <i class="fa-solid fa-arrow-left"></i><span class="d-none d-sm-inline-block ms-2">Go Back</span>
+            </a>
+
+            <h2 class="text-center">
+                <i class="fa-solid fa-list sitecolor me-2"></i><b>Batch Details</b>
+            </h2>
+            <h4 class="text-center">
+                <span class="fw-bold">#@Model.Batch.BatchNumber:
+                    <span class="sitecolor">@Model.Batch.ProductName</span>
+                </span> (@Model.Batch.RecipeQty)
+            </h4>
+            <br />
+
+            @if (Model.BatchIngredients.Count > 0)
+            {
+                <div style="max-height: 62vh;" class="overflow-scroll">
+                    <table class="table">
+                        <thead class="sticky-top">
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.BatchIngredients[0].GroupName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.BatchIngredients[0].Quantity)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.BatchIngredients[0].AmtNeeded)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.BatchIngredients[0].AmtInInventory)
+                                </th>
+                                <th style="position: sticky; right: 0;"></th>
+                            </tr>
+                        </thead>
+
+                        @foreach (var item in Model.BatchIngredients)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.GroupName)
+                                </td>
+                                <td>
+                                    @item.Quantity.ToString("0.####")
+                                </td>
+                                <td>
+                                    @item.AmtNeeded.ToString("0.####")
+                                </td>
+                                <td>
+                                    @if (item.AmtInInventory < item.AmtNeeded)
+                                    {
+                                        <span class="fw-bold text-danger"
+                                              data-toggle="tooltip"
+                                              title="You do not have enough @item.GroupName in inventory to create this batch.">
+                                            @item.AmtInInventory.ToString("0.####")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        @item.AmtInInventory.ToString("0.####")
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-primary">
+                    No ingredients found for this batch.
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

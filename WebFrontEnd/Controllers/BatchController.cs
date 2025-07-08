@@ -54,6 +54,11 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult Details(string batchNumber)
         {
+            if (batchNumber == null)
+            {
+                return RedirectToAction("Index");
+            }
+
             var batch = batchService.GetBatchDetails(batchNumber);
 
             if (batch != null)

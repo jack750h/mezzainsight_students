@@ -81,12 +81,17 @@
                                     @Html.DisplayFor(modelItem => item.Tag)
                                 </td>
                                 <td style="position: sticky; right: 0;">
-                                    @if (!item.SignedOff)
-                                    {
-                                        <button class="btn btn-warning" title="Lock Batch">
-                                            <i class="fas fa-lock"></i>
-                                        </button>
-                                    }
+                                    <div class="d-flex flex-row gap-2">
+                                        <a href="@Url.Action("Details", "Batch", new { batchNumber = item.BatchNumber })" class="btn btn-dark" title="Batch Details">
+                                            <i class="fas fa-list"></i>
+                                        </a>
+                                        @if (!item.SignedOff)
+                                        {
+                                            <button class="btn btn-warning" title="Lock Batch">
+                                                <i class="fas fa-lock"></i>
+                                            </button>
+                                        }
+                                    </div>
                                 </td>
                             </tr>
                         }
