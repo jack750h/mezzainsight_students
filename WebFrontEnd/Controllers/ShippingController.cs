@@ -18,7 +18,7 @@ using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
-    [AllUsersAuthorize]
+    //[AllUsersAuthorize]
     public class ShippingController : Controller
     {
         private readonly ShippingService service = new ShippingService();
@@ -27,7 +27,9 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ListOrders()
         {
-            return View();
+            var orders = service.GetOrders();
+
+            return View(orders);
         }
 
         public ActionResult ViewOrderDetails(int? orderID)
@@ -137,7 +139,7 @@ namespace WebFrontEnd.Controllers
         {
             ViewBag.Clients = lookups.GetClients().OrderBy(o => o.ClientName);
 
-            return View();
+            return View(new OrderHeader());
         }
 
         [HttpPost]
@@ -150,7 +152,7 @@ namespace WebFrontEnd.Controllers
 
                 if (service.CreateOrder(order))
                 {
-                    return RedirectToAction("AddOrderItems", "Shipping", new { orderID = order.OrderID });
+                    return RedirectToAction("OrderDetails", "Shipping", new { orderID = order.OrderID });
                 }
 
                 TempData["Error"] = "Failed to create order.";
@@ -161,18 +163,18 @@ namespace WebFrontEnd.Controllers
             return View(order);
         }
 
-        public ActionResult AddOrderItems(int? orderID)
+        public ActionResult OrderDetails(int? orderID)
         {
             if (orderID == null)
             {
-                return RedirectToAction("Index", "Shipping");
+                return RedirectToAction("ListOrders", "Shipping");
             }
 
             var order = service.GetOrder(orderID.Value);
 
             if (order == null)
             {
-                return RedirectToAction("Index", "Shipping");
+                return RedirectToAction("ListOrders", "Shipping");
             }
 
             ViewBag.Order = order;
@@ -183,24 +185,28 @@ namespace WebFrontEnd.Controllers
         }
 
         [HttpPost]
-        public ActionResult AddOrderItems(OrderItemsList newOrderItem)
+        public ActionResult OrderDetails(OrderItemsList newOrderItem)
         {
             var order = service.GetOrder(newOrderItem.OrderID);
 
             if (order == null)
             {
-                return RedirectToAction("Index", "Shipping");
+                return RedirectToAction("ListOrders", "Shipping");
             }
+
+            ViewBag.Order = order;
+            ViewBag.Products = lookups.GetProducts();
 
             if (ModelState.IsValid)
             {
                 service.CreateOrderItemsList(newOrderItem);
-                newOrderItem = new OrderItemsList();
+
+                ViewBag.CurrentOrderItems = service.GetOrderItemsList(order.OrderID);
+
+                return View(new OrderItemsList());
             }
 
-            ViewBag.Order = order;
             ViewBag.CurrentOrderItems = service.GetOrderItemsList(order.OrderID);
-            ViewBag.Products = lookups.GetProducts();
 
             return View(newOrderItem);
         }

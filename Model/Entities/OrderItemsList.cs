@@ -14,9 +14,9 @@ namespace Model.Entities
         public int OrderItemID { get; set; }
         public int OrderID { get; set; }
         [Required(ErrorMessage = "A product is required.")]
-        [DisplayName("Product")]
+        [DisplayName("Product ID")]
         public int ProductID { get; set; }
-        [DisplayName("Product")]
+        [DisplayName("Product Name")]
         public string ProductName { get; set; }
         [Required(ErrorMessage = "Quantity is required.")]
         [DisplayName("Quantity")]

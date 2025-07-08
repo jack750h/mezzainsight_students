@@ -10,7 +10,7 @@ namespace Model
         {
             DateTime dt;
             var isValid = DateTime.TryParse(Convert.ToString(value), out dt);
-            return (isValid && dt > DateTime.Now);
+            return (isValid && dt >= DateTime.Now);
         }
     }
 

@@ -177,7 +177,8 @@ namespace Repository
                 ClientID = Convert.ToInt32(row["ClientID"]),
                 ClientName = row["ClientName"].ToString(),
                 TrailerNumber = row["TrailerNumber"].ToString(),
-                RecDateTime = row["RecDateTime"].ToString(),
+                ShippingDate = Convert.ToDateTime(row["ShippingDate"]),
+                RecDateTime = Convert.ToDateTime(row["RecDateTime"]),
                 Printed = Convert.ToBoolean(row["Printed"]),
                 Completed = Convert.ToBoolean(row["Completed"])
             };

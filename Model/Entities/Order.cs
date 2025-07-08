@@ -16,6 +16,8 @@ namespace Model
         [DisplayName("Client")]
         public int? ClientID { get; set; }
 
+        public string ClientName { get; set; }
+
         [Required(ErrorMessage = "A trailer number is required.")]
         [DisplayName("Trailer Number")]
         public string TrailerNumber { get; set; }
@@ -25,20 +27,29 @@ namespace Model
         [Required(ErrorMessage = "A shipping date is required.")]
         [DisplayName("Shipping Date")]
         [DataType(DataType.Date)]
-        public DateTime ShippingDate { get; set; }
+        [FutureDate(ErrorMessage = "Shipping date cannot be in the past.")]
+        public DateTime? ShippingDate { get; set; }
     }
 
     public class OrderHeaderInfo
     {
+        [DisplayName("Order ID")]
         public int OrderID { get; set; }
 
+        [DisplayName("Client ID")]
         public int? ClientID { get; set; }
 
+        [DisplayName("Client")]
         public string ClientName { get; set; }
 
+        [DisplayName("Trailer Number")]
         public string TrailerNumber { get; set; }
 
-        public string RecDateTime { get; set; }
+        [DisplayName("Shipping Date")]
+        public DateTime ShippingDate { get; set; }
+
+        [DisplayName("Rec. Date Time")]
+        public DateTime RecDateTime { get; set; }
 
         public bool Printed { get; set; }
 

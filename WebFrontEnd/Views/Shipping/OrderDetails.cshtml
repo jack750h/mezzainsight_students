@@ -1,7 +1,7 @@
 ﻿@model Model.Entities.OrderItemsList
 
 @{
-    ViewBag.Title = "Add Order Items";
+    ViewBag.Title = "Order Details";
 }
 
 <div class="container-fluid mt-2">
@@ -14,8 +14,9 @@
             </div>
 
             <h2 class="text-center">
-                <i class="fa-solid fa-plus sitecolor me-2"></i><b>Add Order Items</b>
+                <i class="fa-solid fa-bowl-food sitecolor me-2"></i><b>Order Details</b>
             </h2>
+            <h5 class="text-center">Order <b>#@ViewBag.Order.OrderID</b> from <b>@ViewBag.Order.ClientName</b></h5>
             <br />
 
             @using (Html.BeginForm())
@@ -37,7 +38,7 @@
                         @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
                     </div>
 
-                    <div class="col-12 col-lg-4 mb-2">
+                    <div class="col-12 col-lg-4">
                         @Html.LabelFor(model => model.CaseOrPallet, htmlAttributes: new { @class = "control-label" })
                         @Html.DropDownListFor(model => model.CaseOrPallet, new List<SelectListItem>
                         {
@@ -47,12 +48,9 @@
                         @Html.ValidationMessageFor(model => model.CaseOrPallet, "", new { @class = "text-danger" })
                     </div>
 
-                    <div class="d-flex flex-row justify-content-center mb-2">
-                        <a href="@Url.Action("ListOrders", "Shipping")" class="btn btn-secondary mx-3">
-                            <i class="fa-solid fa-times me-2"></i> Cancel
-                        </a>
+                    <div class="d-flex flex-row justify-content-center my-3">
                         <button type="submit" class="btn btn-sitecolor mx-3">
-                            <i class="fa-solid fa-plus me-2"></i> Create
+                            <i class="fa-solid fa-plus me-2"></i> Add Order Item
                         </button>
                     </div>
                 </div>
@@ -61,17 +59,14 @@
             @if (ViewBag.CurrentOrderItems.Count > 0)
             {
                 <div style="max-height: 62vh;" class="overflow-scroll">
-                    <table class="table">
+                    <table class="table table-light table-striped">
                         <thead class="sticky-top">
                             <tr>
                                 <th>
                                     @Html.DisplayNameFor(model => model.OrderItemID)
                                 </th>
                                 <th>
-                                    @Html.DisplayNameFor(model => model.ProductID)
-                                </th>
-                                <th>
-                                    @Html.DisplayNameFor(model => model.ProductName)
+                                    Product
                                 </th>
                                 <th>
                                     @Html.DisplayNameFor(model => model.Quantity)
@@ -89,10 +84,7 @@
                                         @Html.DisplayFor(modelItem => item.OrderItemID)
                                     </td>
                                     <td>
-                                        @Html.DisplayFor(modelItem => item.ProductID)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.ProductName)
+                                        @item.ProductID - @item.ProductName 
                                     </td>
                                     <td>
                                         @Html.DisplayFor(modelItem => item.Quantity)
