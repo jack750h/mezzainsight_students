@@ -271,7 +271,9 @@ namespace Repository
                 new ParmStruct("MezzaItemNumber", SqlDbType.VarChar, 50, info.MezzaItemNumber, ParameterDirection.Input),
                 new ParmStruct("GTIN", SqlDbType.VarChar, 50, info.GTIN, ParameterDirection.Input),
                 new ParmStruct("@Traceable", SqlDbType.Bit, 0, info.Traceable, ParameterDirection.Input),
-                new ParmStruct("@NoHeaderOnLabel", SqlDbType.Bit, 0, info.NoHeaderOnLabel, ParameterDirection.Input)
+                new ParmStruct("@NoHeaderOnLabel", SqlDbType.Bit, 0, info.NoHeaderOnLabel, ParameterDirection.Input),
+                new ParmStruct("@TempMin", SqlDbType.Decimal, 0, info.TempMin, ParameterDirection.Input),
+                new ParmStruct("@TempMax", SqlDbType.Decimal, 0, info.TempMax, ParameterDirection.Input)
             };
 
             db.SendData("spCreateProduct", parms);
@@ -311,7 +313,9 @@ namespace Repository
                 new ParmStruct("MezzaItemNumber", SqlDbType.VarChar, 50, info.MezzaItemNumber, ParameterDirection.Input),
                 new ParmStruct("GTIN", SqlDbType.VarChar, 50, info.GTIN, ParameterDirection.Input),
                 new ParmStruct("@Traceable", SqlDbType.Bit, 0, info.Traceable, ParameterDirection.Input),
-                new ParmStruct("@NoHeaderOnLabel", SqlDbType.Bit, 0, info.NoHeaderOnLabel, ParameterDirection.Input)
+                new ParmStruct("@NoHeaderOnLabel", SqlDbType.Bit, 0, info.NoHeaderOnLabel, ParameterDirection.Input),
+                new ParmStruct("@TempMin", SqlDbType.Decimal, 0, info.TempMin, ParameterDirection.Input),
+                new ParmStruct("@TempMax", SqlDbType.Decimal, 0, info.TempMax, ParameterDirection.Input)
             };
 
             return db.SendData("spEditProduct", parms) > 0;
@@ -367,7 +371,9 @@ namespace Repository
                 MezzaItemNumber = row["MezzaItemNumber"].ToString(),
                 GTIN = row["GTIN"].ToString(),
                 Traceable = Convert.ToBoolean(row["Traceable"]),
-                NoHeaderOnLabel = Convert.ToBoolean(row["NoHeaderOnLabel"])
+                NoHeaderOnLabel = Convert.ToBoolean(row["NoHeaderOnLabel"]),
+                TempMin = row["TempMin"] != DBNull.Value ? Convert.ToDecimal(row["TempMin"]) : (decimal?)null,
+                TempMax = row["TempMax"] != DBNull.Value ? Convert.ToDecimal(row["TempMax"]) : (decimal?)null
             };
         }
         #endregion

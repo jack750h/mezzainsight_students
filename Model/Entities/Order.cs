@@ -18,8 +18,8 @@ namespace Model
 
         public string ClientName { get; set; }
 
-        [Required(ErrorMessage = "A trailer number is required.")]
-        [DisplayName("Trailer Number")]
+        [Required(ErrorMessage = "A PO number is required.")]
+        [DisplayName("PO Number")]
         public string TrailerNumber { get; set; }
 
         public string RecDateTime { get; set; }
@@ -42,7 +42,7 @@ namespace Model
         [DisplayName("Client")]
         public string ClientName { get; set; }
 
-        [DisplayName("Trailer Number")]
+        [DisplayName("PO Number")]
         public string TrailerNumber { get; set; }
 
         [DisplayName("Shipping Date")]

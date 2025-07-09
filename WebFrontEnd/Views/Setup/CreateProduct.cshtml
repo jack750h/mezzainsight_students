@@ -128,6 +128,18 @@
                     </div>
 
                     <div class="col-12 col-md-6 mb-md-2">
+                        @Html.LabelFor(model => model.TempMin, htmlAttributes: new { @class = "control-label me-2" })
+                        @Html.EditorFor(model => model.TempMin, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.TempMin, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-12 col-md-6 mb-md-2">
+                        @Html.LabelFor(model => model.TempMax, htmlAttributes: new { @class = "control-label me-2" })
+                        @Html.EditorFor(model => model.TempMax, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.TempMax, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-12 col-md-6 mb-md-2">
                         @Html.LabelFor(model => model.GTIN, htmlAttributes: new { @class = "control-label" })
                         @Html.EditorFor(model => model.GTIN, new { htmlAttributes = new { @class = "form-control" } })
                         @Html.ValidationMessageFor(model => model.GTIN, "", new { @class = "text-danger" })
