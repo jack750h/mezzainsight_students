@@ -273,7 +273,8 @@ namespace Repository
                 new ParmStruct("@Traceable", SqlDbType.Bit, 0, info.Traceable, ParameterDirection.Input),
                 new ParmStruct("@NoHeaderOnLabel", SqlDbType.Bit, 0, info.NoHeaderOnLabel, ParameterDirection.Input),
                 new ParmStruct("@TempMin", SqlDbType.Decimal, 0, info.TempMin, ParameterDirection.Input),
-                new ParmStruct("@TempMax", SqlDbType.Decimal, 0, info.TempMax, ParameterDirection.Input)
+                new ParmStruct("@TempMax", SqlDbType.Decimal, 0, info.TempMax, ParameterDirection.Input),
+                new ParmStruct("@CostPerUnit", SqlDbType.Decimal, 0, info.CostPerUnit, ParameterDirection.Input)
             };
 
             db.SendData("spCreateProduct", parms);
@@ -315,7 +316,8 @@ namespace Repository
                 new ParmStruct("@Traceable", SqlDbType.Bit, 0, info.Traceable, ParameterDirection.Input),
                 new ParmStruct("@NoHeaderOnLabel", SqlDbType.Bit, 0, info.NoHeaderOnLabel, ParameterDirection.Input),
                 new ParmStruct("@TempMin", SqlDbType.Decimal, 0, info.TempMin, ParameterDirection.Input),
-                new ParmStruct("@TempMax", SqlDbType.Decimal, 0, info.TempMax, ParameterDirection.Input)
+                new ParmStruct("@TempMax", SqlDbType.Decimal, 0, info.TempMax, ParameterDirection.Input),
+                new ParmStruct("@CostPerUnit", SqlDbType.Decimal, 0, info.CostPerUnit, ParameterDirection.Input)
             };
 
             return db.SendData("spEditProduct", parms) > 0;
@@ -373,7 +375,8 @@ namespace Repository
                 Traceable = Convert.ToBoolean(row["Traceable"]),
                 NoHeaderOnLabel = Convert.ToBoolean(row["NoHeaderOnLabel"]),
                 TempMin = row["TempMin"] != DBNull.Value ? Convert.ToDecimal(row["TempMin"]) : (decimal?)null,
-                TempMax = row["TempMax"] != DBNull.Value ? Convert.ToDecimal(row["TempMax"]) : (decimal?)null
+                TempMax = row["TempMax"] != DBNull.Value ? Convert.ToDecimal(row["TempMax"]) : (decimal?)null,
+                CostPerUnit = Convert.ToDecimal(row["CostPerUnit"])
             };
         }
         #endregion

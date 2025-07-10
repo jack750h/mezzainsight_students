@@ -82,12 +82,15 @@
                                 </td>
                                 <td style="position: sticky; right: 0;">
                                     <div class="d-flex flex-row gap-2">
-                                        <a href="@Url.Action("Details", "Batch", new { batchNumber = item.BatchNumber })" class="btn btn-dark" title="Batch Details">
+                                        <a href="@Url.Action("DocumentGoodsMovement", "Batch", new { batchNumber = item.BatchNumber })" class="btn btn-sm btn-sitecolor" title="Document Goods Movement">
+                                            <i class="fas fa-file"></i>
+                                        </a>
+                                        <a href="@Url.Action("Details", "Batch", new { batchNumber = item.BatchNumber })" class="btn btn-sm btn-dark" title="Batch Details">
                                             <i class="fas fa-list"></i>
                                         </a>
-                                        <button class="btn btn-warning lock-batch-btn" title="@(!item.SignedOff ? "Lock" : "Unlock") Batch"
-                                            data-is-locked="@item.SignedOff"
-                                            data-batch-number="@item.BatchNumber">
+                                        <button class="btn btn-sm btn-warning lock-batch-btn" title="@(!item.SignedOff ? "Lock" : "Unlock") Batch"
+                                                data-is-locked="@item.SignedOff"
+                                                data-batch-number="@item.BatchNumber">
                                             <i class="fas @(!item.SignedOff ? "fa-lock" : "fa-unlock")"></i>
                                         </button>
                                     </div>

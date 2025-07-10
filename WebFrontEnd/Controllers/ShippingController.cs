@@ -107,11 +107,81 @@ namespace WebFrontEnd.Controllers
             return Json(errorResponse, JsonRequestBehavior.AllowGet);
         }
 
+        [HttpDelete]
+        public JsonResult DeleteOrder(int orderID)
+        {
+            if (service.DeleteOrder(orderID))
+            {
+                return Json($"Deleted Order #{orderID} successfully.");
+            }
+
+            var errorResponse = new
+            {
+                Success = false,
+                Message = "Failed to delete order."
+            };
+
+            Response.StatusCode = 500;
+            return Json(errorResponse, JsonRequestBehavior.AllowGet);
+        }
+
+        public ActionResult EditOrderItem(int? orderItemID)
+        {
+            if (orderItemID != null)
+            {
+                var orderItem = service.GetOrderItem(orderItemID.Value);
+
+                if (orderItem != null)
+                {
+                    ViewBag.Products = lookups.GetProducts().OrderBy(p => p.ProductName).ToList();
+
+                    return View(orderItem);
+                }
+            }
+
+            return RedirectToAction("ListOrders");
+        }
+
+        [HttpPost]
+        public ActionResult EditOrderItem(OrderItemsList orderItem)
+        {
+            if (ModelState.IsValid)
+            {
+                if (service.EditOrderItem(orderItem))
+                {
+                    TempData["Success"] = $"Successfully edited Order Item #{orderItem.OrderItemID}!";
+                    return RedirectToAction("OrderDetails", "Shipping", new { orderID = orderItem.OrderID });
+                }
+
+                TempData["Error"] = $"Failed to edit Order Item #{orderItem.OrderItemID}.";
+            }
+
+            return View(orderItem);
+        }
+
+        [HttpDelete]
+        public JsonResult DeleteOrderItem(int orderItemID)
+        {
+            if (service.DeleteOrderItem(orderItemID))
+            {
+                return Json($"Deleted Order Item #{orderItemID} successfully.");
+            }
+
+            var errorResponse = new
+            {
+                Success = false,
+                Message = "Failed to delete order item."
+            };
+
+            Response.StatusCode = 500;
+            return Json(errorResponse, JsonRequestBehavior.AllowGet);
+        }
+
         //[HttpGet]
         //public JsonResult FetchClients()
         //{
         //    var clients = lookups.GetClients().OrderBy(c => c.ClientName);
-            
+
         //    return Json(clients, JsonRequestBehavior.AllowGet);
         //}
 

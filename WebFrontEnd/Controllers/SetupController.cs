@@ -1,9 +1,12 @@
-﻿using Microsoft.ReportingServices.RdlExpressions.ExpressionHostObjectModel;
+﻿using Microsoft.Reporting.WebForms;
+using Microsoft.ReportingServices.RdlExpressions.ExpressionHostObjectModel;
 using Microsoft.ReportingServices.ReportProcessing.OnDemandReportObjectModel;
 using Model;
+using Model.Entities;
 using Service;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing.Printing;
 using System.Linq;
 using System.Web;
@@ -23,6 +26,8 @@ namespace WebFrontEnd.Controllers
         private readonly SetupService service = new SetupService();
         private readonly LookupsService lookups = new LookupsService();
         private readonly RecipeService recipeService = new RecipeService();
+
+        private readonly ITimeZoneDateTimeProvider _timeProvider = new AtlanticDateTimeProvider();
 
         public ActionResult Index()
         {
@@ -304,6 +309,21 @@ namespace WebFrontEnd.Controllers
                 Console.Write(ex.ToString());
                 return View();
             }
+        }
+
+        public ActionResult ProductListReport()
+        {
+            List<Product> info = service.GetProducts();
+
+            if (info == null)
+            {
+                return RedirectToAction("ListProducts", "Setup");
+            }
+
+            ViewBag.Count = info.Count;
+            ViewBag.ReportViewer = GenerateProdReport(info);
+
+            return View();
         }
 
         public ActionResult CreateProduct()
@@ -781,5 +801,25 @@ namespace WebFrontEnd.Controllers
         }
 
         #endregion
+        private ReportViewer GenerateProdReport(List<Product> info)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            Debug.WriteLine(info.Count);
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductListReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductList", info));
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName", "Product List");
+            reportViewer.LocalReport.SetParameters(genDateTime);
+            reportViewer.LocalReport.SetParameters(reportName);
+
+            return reportViewer;
+        }
+
     }
 }

@@ -14,5 +14,6 @@ namespace Model.Entities
         public decimal StandardAmt { get; set; }
         public decimal UsedAmt { get; set; }
         public decimal Yield { get; set; }
+        public decimal UsedCost { get; set; }
     }
 }

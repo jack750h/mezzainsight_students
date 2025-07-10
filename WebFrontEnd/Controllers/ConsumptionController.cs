@@ -69,27 +69,6 @@ namespace WebFrontEnd.Controllers
             return View("ConsumptionReport");
         }
 
-        public ActionResult DocumentGoodsMovement(int? batchNumber)
-        {
-            if (batchNumber == null || batchNumber == 0)
-            {
-                return RedirectToAction("Index", "Home");
-            }
-
-            List<Goods> info = service.GetDGMByBatch(batchNumber.Value);
-
-            if (info == null)
-            {
-                return RedirectToAction("Index", "Home");
-            }
-
-            ViewBag.Count = info.Count;
-            ViewBag.BatchNumber = batchNumber.Value;
-            ViewBag.ReportViewer = GenerateDocumentGoodsMovement(batchNumber.Value, info);
-
-            return View();
-        }
-
         private ReportViewer GenerateConsumptionByDates(List<Consumption> info)
         {
             ReportViewer reportViewer = new ReportViewer
@@ -107,28 +86,6 @@ namespace WebFrontEnd.Controllers
             ReportParameter reportName = new ReportParameter("reportName", "Batch / Consumption");
             reportViewer.LocalReport.SetParameters(genDateTime);
             reportViewer.LocalReport.SetParameters(reportName);
-
-            return reportViewer;
-        }
-
-        private ReportViewer GenerateDocumentGoodsMovement(int batchNumber, List<Goods> info)
-        {
-            ReportViewer reportViewer = new ReportViewer
-            {
-                ProcessingMode = ProcessingMode.Local,
-                AsyncRendering = false,
-                SizeToReportContent = true
-            };
-
-            Debug.WriteLine(info.Count);
-            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\DocumentGoodsMovement.rdlc";
-            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DGMGoods", info));
-            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
-            ReportParameter reportName = new ReportParameter("reportName", "Document Goods Movement");
-            ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());
-            reportViewer.LocalReport.SetParameters(genDateTime);
-            reportViewer.LocalReport.SetParameters(reportName);
-            reportViewer.LocalReport.SetParameters(batchNum);
 
             return reportViewer;
         }

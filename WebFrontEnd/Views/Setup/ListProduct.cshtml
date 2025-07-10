@@ -26,9 +26,15 @@
                     </button>
                 </div>
 
-                <a href="@Url.Action("ProductLoadToScales", "Setup")" class="btn btn-warning" data-toggle="tooltip" title="Load Products to Scales">
-                    <i class="fa-solid fa-weight-scale"></i><span class="d-none d-sm-inline-block ms-2">Load to Scales</span>
-                </a>
+                <div>
+                    <a href="@Url.Action("ProductListReport", "Setup")" class="btn btn-sitecolor" data-toggle="tooltip" title="Generate Product Report">
+                        <i class="fa-solid fa-file"></i><span class="d-none d-sm-inline-block ms-2">Product Report</span>
+                    </a>
+
+                    <a href="@Url.Action("ProductLoadToScales", "Setup")" class="btn btn-warning" data-toggle="tooltip" title="Load Products to Scales">
+                        <i class="fa-solid fa-weight-scale"></i><span class="d-none d-sm-inline-block ms-2">Load to Scales</span>
+                    </a>
+                </div>
             </div>
 
             <div id="filterDropdown" class="card mb-4" style="display: none;">

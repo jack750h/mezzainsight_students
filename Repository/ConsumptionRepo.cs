@@ -41,25 +41,6 @@ namespace Repository
             return info;
         }
 
-        public List<Goods> GetDGMByBatch(int batchNumber)
-        {
-            List<Goods> goodsList = new List<Goods>();
-
-            List<ParmStruct> parms = new List<ParmStruct>
-            {
-                new ParmStruct("BatchNumber", SqlDbType.Int, 0, batchNumber, ParameterDirection.Input)
-            };
-
-            DataTable dt = db.GetData("spGetDGMByBatch", parms);
-
-            foreach (DataRow row in dt.Rows)
-            {
-                goodsList.Add(PopulateGoodsObj(row));
-            }
-
-            return goodsList;
-        }
-
         private static Consumption PopulateConsumptionObj(DataRow row)
         {
             return new Consumption
@@ -73,19 +54,6 @@ namespace Repository
                 Unit = Convert.ToInt32(row["Unit"]),
                 UnitName = row["UnitName"].ToString(),
                 DateTime = row["DateTime"].ToString()
-            };
-        }
-
-        private static Goods PopulateGoodsObj(DataRow row)
-        {
-            return new Goods()
-            {
-                ProductID = Convert.ToInt32(row["ProductID"]),
-                ProductName = row["ProductName"].ToString(),
-                Unit = row["Unit"].ToString(),
-                StandardAmt = Convert.ToDecimal(row["StandardAmt"]),
-                UsedAmt = Convert.ToDecimal(row["UsedAmt"]),
-                Yield = Convert.ToDecimal(row["Yield"])
             };
         }
     }
