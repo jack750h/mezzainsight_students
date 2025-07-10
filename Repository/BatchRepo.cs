@@ -90,6 +90,17 @@ namespace Repository
             return (int)db.GetValue("spGetBatchCountForDay");
         }
 
+        public bool LockUnlockBatch(string batchNumber, bool lockUnlock)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@BatchNumber", SqlDbType.VarChar, 0, batchNumber, ParameterDirection.Input),
+                new ParmStruct("@LockUnlock", SqlDbType.Bit, 0, lockUnlock, ParameterDirection.Input)
+            };
+
+            return db.SendData("spLockUnlockBatch", parms) > 0;
+        }
+
         private BatchInfo PopulateBatchInfo(DataRow row)
         {
             return new BatchInfo()
