@@ -12,6 +12,8 @@ namespace Model
 
         public int ProductID { get; set; }
 
+        public int RecipeID { get; set; }
+
         public bool FinishedScanning { get; set; }
 
         public bool FinishedPackaging { get; set; }
@@ -26,6 +28,23 @@ namespace Model
 
         public string Tag { get; set; }
 
+        public bool SignedOff { get; set; }
+
+        public string ProductName { get; set; }
+    }
+
+    public class BatchTrackingRequest
+    {
+        public string BatchNumber { get; set; }
+        public int ProductID { get; set; }
+        public bool FinishedScanning { get; set; }
+        public bool FinishedPackaging { get; set; }
+        public DateTime StartDateTime { get; set; }
+        public DateTime? EndDateTime { get; set; }
+        public DateTime InsDateTime { get; set; }
+        public int RecipeQty { get; set; }
+        public DateTime PickDate { get; set; }
+        public string Tag { get; set; }
         public bool SignedOff { get; set; }
     }
 }

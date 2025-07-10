@@ -154,6 +154,8 @@ namespace Repository
                     PickDate = reader["PickDate"].ToString(),
                     Tag = reader["Tag"].ToString(),
                     SignedOff = Convert.ToBoolean(reader["SignedOff"]),
+                    RecipeID = reader["RecipeID"] == DBNull.Value ? 0 : Convert.ToInt32(reader["RecipeID"]),
+                    ProductName = reader["ProductName"].ToString(),
                 }));
         }
 
@@ -183,6 +185,26 @@ namespace Repository
 
             // Call the helper method to execute the insert stored procedure asynchronously
             await DbHelper.ExecuteNonQueryAsync("sp_InsertBatchTracking", parameters);
+        }
+
+        public async Task SyncBatchAsync(BatchTrackingRequest request)
+        {
+            var parameters = new Dictionary<string, object>
+            {
+                { "@BatchNumber", request.BatchNumber },
+                { "@ProductID", request.ProductID },
+                { "@FinishedScanning", request.FinishedScanning },
+                { "@FinishedPackaging", request.FinishedPackaging },
+                { "@StartDateTime", request.StartDateTime },
+                { "@EndDateTime", request.EndDateTime ?? (object)DBNull.Value },
+                { "@InsDateTime", request.InsDateTime },
+                { "@RecipeQty", request.RecipeQty },
+                { "@PickDate", request.PickDate },
+                { "@Tag", request.Tag ?? (object)DBNull.Value },
+                { "@SignedOff", request.SignedOff }
+            };
+
+            await DbHelper.ExecuteNonQueryAsync("spSyncBatchTracking", parameters);
         }
 
 
@@ -228,6 +250,30 @@ namespace Repository
                     return InsertResult.OtherFailure;
             }
         }
+
+        public InsertResult UpdateConsumption(Consumption info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@BatchNumber", SqlDbType.VarChar, 50, info.BatchNumber, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, info.ProductID, ParameterDirection.Input),
+                new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
+                new ParmStruct("@UnitQuantity", SqlDbType.Decimal, 0, info.UnitQuantity, ParameterDirection.Input),
+                new ParmStruct("@Unit", SqlDbType.Int, 0, info.Unit, ParameterDirection.Input),
+                new ParmStruct("@DateTime", SqlDbType.VarChar, 0, info.DateTime, ParameterDirection.Input)
+            };
+
+                    try
+                    {
+                        int rowsAffected = db.SendData("spUpdateAPIConsumption", parms);
+                        return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+                    }
+                    catch (SqlException ex)
+                    {
+                        return InsertResult.OtherFailure;
+                    }
+        }
+
 
         //public InsertResult InsertPalletLocation(PalletLocation info)
         //{

@@ -82,7 +82,11 @@ namespace Service
             if (!date.HasValue)
                 throw new ArgumentNullException(nameof(date));
 
-            return await repo.GetBatchesOfTheDay(date.Value);
+            //return await repo.GetBatchesOfTheDay(date.Value);
+
+            var result = await repo.GetBatchesOfTheDay(date.Value);
+
+            return result ?? new List<BatchTracking>(); // ensure not null
         }
 
 
@@ -99,10 +103,22 @@ namespace Service
             return repo.InsertConsumption(info);
         }
 
+        public InsertResult UpdateConsumption(Consumption info)
+        {
+            return repo.UpdateConsumption(info);
+        }
+
+
         public InsertResult InsertPalletLocation(PalletLocation info)
         {
             return repo.InsertPalletLocation(info);
         }
+
+        public async Task SyncBatchAsync(BatchTrackingRequest request)
+        {
+            await repo.SyncBatchAsync(request);
+        }
+
 
         public InsertResult InsertBatchTracking(BatchTracking info)
         {
