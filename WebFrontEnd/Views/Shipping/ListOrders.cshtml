@@ -43,21 +43,19 @@
                                     @Html.DisplayNameFor(model => model[0].RecDateTime)
                                 </th>
                                 <th>
-                                    @Html.DisplayNameFor(model => model[0].Printed)
-                                </th>
-                                <th>
                                     @Html.DisplayNameFor(model => model[0].Completed)
                                 </th>
+                                <th style="position: sticky; right: 0;"></th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach (var order in Model)
                             {
-                                <tr>
+                                <tr id="row-@order.OrderID">
                                     <td>
                                         <a href="@Url.Action("OrderDetails", "Shipping", new { orderID = order.OrderID })"
                                            class="sitecolor text-decoration-underline fw-bold">
-                                            @order.OrderID 
+                                            @order.OrderID
                                         </a>
                                     </td>
                                     <td>
@@ -72,17 +70,24 @@
                                     <td>
                                         @order.RecDateTime.ToString("MMM dd, yyyy, hh:mm tt")
                                     </td>
-                                    <td>
-                                        @(order.Printed ?
-                                            Html.Raw("Yes<i class='fas fa-check text-success ms-1'></i>") :
-                                            Html.Raw("No<i class='fas fa-times text-danger ms-1'></i>")
-                                        )
-                                    </td>
-                                    <td>
+                                    <td id="completedIcon-@order.OrderID">
                                         @(order.Completed ?
                                             Html.Raw("Yes<i class='fas fa-check text-success ms-1'></i>") :
                                             Html.Raw("No<i class='fas fa-times text-danger ms-1'></i>")
                                         )
+                                    </td>
+                                    <td style="position: sticky; right: 0;">
+                                        <div class="d-flex flex-row gap-2">
+                                            <button class="btn btn-sm @(!order.Completed ? "btn-success" : "btn-danger") complete-order-btn" title="Mark as @(!order.Completed ? "Complete" : "Incomplete")"
+                                                    data-is-complete="@order.Completed"
+                                                    data-order-id="@order.OrderID">
+                                                <i class="fas @(!order.Completed ? "fa-check" : "fa-times")"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-dark delete-order-btn" title="Delete Order #@order.OrderID"
+                                                    data-order-id="@order.OrderID">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             }
@@ -93,3 +98,78 @@
         </div>
     </div>
 </div>
+
+<script>
+    $(document).ready(function () {
+        $(document).on("click", ".complete-order-btn", function (e) {
+            var btn = $(this);
+            var orderID = btn.data("order-id");
+            var isComplete = btn.attr("data-is-complete")
+
+            var formData = new FormData();
+            formData.append("orderID", orderID);
+            formData.append("completeIncomplete", !(isComplete == "True"));
+
+            $.ajax({
+                type: 'PUT',
+                url: '@Url.Action("CompleteIncompleteOrder", "Shipping")',
+                contentType: false,
+                processData: false,
+                cache: false,
+                data: formData,
+                success: function () {
+                    btn.html("");
+
+                    var icon = $(`#completedIcon-${orderID}`);
+                    icon.html("");
+
+                    btn.toggleClass("btn-success btn-danger");
+
+                    if (isComplete == "False") {
+                        $("<i class='fas fa-times'></i>").appendTo(btn);
+                        btn.attr("data-is-complete", "True");
+
+                        $("<span>Yes</span><i class='fas fa-check text-success ms-1'></i>").appendTo(icon);
+                    }
+                    else {
+                        $("<i class='fas fa-check'></i>").appendTo(btn);
+                        btn.attr("data-is-complete", "False");
+
+                        $("<span>No<span><i class='fas fa-times text-danger ms-1'></i>").appendTo(icon);
+                    }
+
+                    isComplete = btn.attr("data-is-complete")
+                    console.log(isComplete);
+                },
+                error: function (response) {
+                    errorMessage(`Failed to mark Order #${orderID} as ${isComplete == "True" ? 'complete' : 'incomplete'}.`);
+                    console.log(response);
+                }
+            });
+        });
+
+        $(document).on("click", ".delete-order-btn", function (e) {
+            var orderID = $(this).data("order-id");
+            console.log(orderID);
+
+            var formData = new FormData();
+            formData.append("orderID", orderID);
+
+            $.ajax({
+                type: 'DELETE',
+                url: '@Url.Action("DeleteOrder", "Shipping")',
+                contentType: false,
+                processData: false,
+                cache: false,
+                data: formData,
+                success: function () {
+                    $(`#row-${orderID}`).remove();
+                },
+                error: function (response) {
+                    errorMessage(`Failed to delete Order #${orderID}.`);
+                    console.log(response);
+                }
+            });
+        });
+    })
+</script>

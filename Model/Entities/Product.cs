@@ -115,5 +115,9 @@ namespace Model
 
         [DisplayName("Max. Temperature")]
         public decimal? TempMax { get; set; }
+
+        [Required(ErrorMessage = "Cost per Unit is required.")]
+        [DisplayName("Cost per Unit")]
+        public decimal? CostPerUnit { get; set; }
     }
 }

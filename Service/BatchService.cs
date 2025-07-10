@@ -47,5 +47,10 @@ namespace Service
         {
             return batchRepo.GetBatchCountForDay();
         }
+
+        public List<Goods> GetDGMByBatch(int batchNumber)
+        {
+            return batchRepo.GetDGMByBatch(batchNumber);
+        }
     }
 }

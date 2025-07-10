@@ -22,10 +22,5 @@ namespace Service
         {
             return repo.GetConsumptionByDates(startDate, endDate);
         }
-
-        public List<Goods> GetDGMByBatch(int batchNumber)
-        {
-            return repo.GetDGMByBatch(batchNumber);
-        }
     }
 }

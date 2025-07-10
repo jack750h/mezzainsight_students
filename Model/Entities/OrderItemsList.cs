@@ -19,6 +19,7 @@ namespace Model.Entities
         [DisplayName("Product Name")]
         public string ProductName { get; set; }
         [Required(ErrorMessage = "Quantity is required.")]
+        [Range(1, int.MaxValue)]
         [DisplayName("Quantity")]
         public int? Quantity { get; set; }
         [Required(ErrorMessage = "A unit is required.")]
