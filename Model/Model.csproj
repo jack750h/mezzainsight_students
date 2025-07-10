@@ -52,6 +52,7 @@
     <Compile Include="Entities\Consumption.cs" />
     <Compile Include="Entities\DataClass.cs" />
     <Compile Include="Entities\Device.cs" />
+    <Compile Include="Entities\Goods.cs" />
     <Compile Include="Entities\Grouping.cs" />
     <Compile Include="Entities\Groups.cs" />
     <Compile Include="Entities\InventoryLocation.cs" />

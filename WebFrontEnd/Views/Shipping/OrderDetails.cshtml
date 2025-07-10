@@ -74,23 +74,34 @@
                                 <th>
                                     @Html.DisplayNameFor(model => model.CaseOrPallet)
                                 </th>
+                                <th style="position: sticky; right: 0;"></th>
                             </tr>
                         </thead>
                         <tbody id="product-list">
                             @foreach (Model.Entities.OrderItemsList item in ViewBag.CurrentOrderItems)
                             {
-                                <tr>
+                                <tr id="row-@item.OrderItemID">
                                     <td>
                                         @Html.DisplayFor(modelItem => item.OrderItemID)
                                     </td>
                                     <td>
-                                        @item.ProductID - @item.ProductName 
+                                        @item.ProductID - @item.ProductName
                                     </td>
                                     <td>
                                         @Html.DisplayFor(modelItem => item.Quantity)
                                     </td>
                                     <td>
                                         @Html.DisplayFor(modelItem => item.CaseOrPallet)
+                                    </td>
+                                    <td style="position: sticky; right: 0;">
+                                        <a href="@Url.Action("EditOrderItem", "Shipping", new { orderItemID = item.OrderItemID })" class="btn btn-sm btn-warning" title="Edit Order Item #@item.OrderItemID - @item.ProductName">
+                                            <i class="fas fa-pen-to-square"></i>
+                                        </a>
+                                        <button class="btn btn-sm btn-dark delete-order-item-btn" title="Delete Order Item #@item.OrderItemID - @item.ProductName"
+                                                data-order-item-id="@item.OrderItemID"
+                                                data-product-name="@item.ProductName">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
                                     </td>
                                 </tr>
                             }
@@ -107,3 +118,32 @@
         </div>
     </div>
 </div>
+
+<script>
+    $(document).ready(function () {
+        $(document).on("click", ".delete-order-item-btn", function (e) {
+            var orderItemID = $(this).data("order-item-id");
+            var productName = $(this).data("product-name");
+            console.log(orderItemID);
+
+            var formData = new FormData();
+            formData.append("orderItemID", orderItemID);
+
+            $.ajax({
+                type: 'DELETE',
+                url: '@Url.Action("DeleteOrderItem", "Shipping")',
+                contentType: false,
+                processData: false,
+                cache: false,
+                data: formData,
+                success: function () {
+                    $(`#row-${orderItemID}`).remove();
+                },
+                error: function (response) {
+                    errorMessage(`Failed to delete Order Item #${orderItemID} - ${productName}.`);
+                    console.log(response);
+                }
+            });
+        });
+    })
+</script>

@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading.Tasks;
 using Types;
@@ -52,9 +53,29 @@ namespace Service
             return repo.CreateOrder(order);
         }
 
+        public bool DeleteOrder(int orderID)
+        {
+            return repo.DeleteOrder(orderID);
+        }
+
+        public bool DeleteOrderItem(int orderItemID)
+        {
+            return repo.DeleteOrderItem(orderItemID);
+        }
+
         public List<OrderItemsList> GetOrderItemsList(int orderID)
         {
             return repo.GetOrderItemsList(orderID);
+        }
+
+        public OrderItemsList GetOrderItem(int orderItemID)
+        {
+            return repo.GetOrderItem(orderItemID);
+        }
+
+        public bool EditOrderItem(OrderItemsList orderItem)
+        {
+            return repo.EditOrderItem(orderItem);
         }
 
         public bool CreateOrderItemsList(OrderItemsList orderItemsList)

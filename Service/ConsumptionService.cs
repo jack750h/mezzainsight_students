@@ -1,4 +1,5 @@
 ﻿using Model;
+using Model.Entities;
 using Repository;
 using System;
 using System.Collections.Generic;

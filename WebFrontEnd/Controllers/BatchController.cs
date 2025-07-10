@@ -1,13 +1,18 @@
-﻿using Model.Entities;
+﻿using Microsoft.Reporting.WebForms;
+using Model;
+using Model.Entities;
 using Newtonsoft.Json;
 using Service;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Web;
 using System.Web.Mvc;
+using System.Web.Services.Description;
 using WebFrontEnd.Models;
+using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
@@ -15,6 +20,7 @@ namespace WebFrontEnd.Controllers
     {
         private readonly BatchService batchService = new BatchService();
         private readonly RecipeService recipeService = new RecipeService();
+        private readonly ITimeZoneDateTimeProvider _timeProvider = new AtlanticDateTimeProvider();
 
         public ActionResult Index()
         {
@@ -76,6 +82,46 @@ namespace WebFrontEnd.Controllers
             return RedirectToAction("Index");
         }
 
+        [HttpPut]
+        public JsonResult LockUnlockBatch (string batchNumber, bool lockUnlock)
+        {
+            if (batchService.LockUnlockBatch(batchNumber, lockUnlock))
+            {
+                var _batch = batchService.GetBatchDetails(batchNumber.ToString());
+                return Json(_batch);
+            }
+
+            var errorResponse = new
+            {
+                Success = false,
+                Message = "Failed to update batch status."
+            };
+
+            Response.StatusCode = 500;
+            return Json(errorResponse, JsonRequestBehavior.AllowGet);
+        }
+
+        public ActionResult DocumentGoodsMovement(int? batchNumber)
+        {
+            if (batchNumber == null || batchNumber == 0)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            List<Goods> info = batchService.GetDGMByBatch(batchNumber.Value);
+
+            if (info == null)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            ViewBag.Count = info.Count;
+            ViewBag.BatchNumber = batchNumber.Value;
+            ViewBag.ReportViewer = GenerateDocumentGoodsMovement(batchNumber.Value, info);
+
+            return View();
+        }
+
         private string GenerateBatchNumber()
         {
             DateTime date = DateTime.Now;
@@ -86,6 +132,28 @@ namespace WebFrontEnd.Controllers
             string batchNumber = $"{year}{dayOfYear:D3}9{count.ToString().PadLeft(3, '0')}";
 
             return batchNumber;
+        }
+
+        private ReportViewer GenerateDocumentGoodsMovement(int batchNumber, List<Goods> info)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            Debug.WriteLine(info.Count);
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\DocumentGoodsMovement.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DGMGoods", info));
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName", "Document Goods Movement");
+            ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());
+            reportViewer.LocalReport.SetParameters(genDateTime);
+            reportViewer.LocalReport.SetParameters(reportName);
+            reportViewer.LocalReport.SetParameters(batchNum);
+
+            return reportViewer;
         }
     }
 }

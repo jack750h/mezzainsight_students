@@ -97,6 +97,26 @@ namespace Repository
             return db.SendData("spCompleteIncompleteOrder", parms) > 0;
         }
 
+        public bool DeleteOrder(int orderID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderID", SqlDbType.Int, 0, orderID, ParameterDirection.Input)
+            };
+
+            return db.SendData("spDeleteCancelOrder", parms) > 0;
+        }
+
+        public bool DeleteOrderItem(int orderItemID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderItemID", SqlDbType.Int, 0, orderItemID, ParameterDirection.Input)
+            };
+
+            return db.SendData("spDeleteOrderItem", parms) > 0;
+        }
+
         public bool CreateOrder(OrderHeader order)
         {
             List<ParmStruct> parms = new List<ParmStruct>
@@ -128,6 +148,36 @@ namespace Repository
             }
 
             return items;
+        }
+
+        public OrderItemsList GetOrderItem(int orderItemID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderItemID", SqlDbType.Int, 0, orderItemID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetOrderItem", parms);
+
+            if (dt.Rows.Count > 0)
+            {
+                return PopulateOrderItemsList(dt.Rows[0]);
+            }
+
+            return null;
+        }
+
+        public bool EditOrderItem(OrderItemsList orderItem)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@OrderItemID", SqlDbType.Int, 0, orderItem.OrderItemID, ParameterDirection.Input),
+                new ParmStruct("@ProductID", SqlDbType.Int, 0, orderItem.ProductID, ParameterDirection.Input),
+                new ParmStruct("@Quantity", SqlDbType.Int, 0, orderItem.Quantity, ParameterDirection.Input),
+                new ParmStruct("@CaseOrPallet", SqlDbType.VarChar, 6, orderItem.CaseOrPallet, ParameterDirection.Input),
+            };
+
+            return db.SendData("spEditOrderItem", parms) > 0;
         }
 
         public bool CreateOrderItemsList(OrderItemsList orderItemsList)

@@ -38,9 +38,19 @@ namespace Service
             return batchRepo.GetBatchDetails(batchNumber);
         }
 
+        public bool LockUnlockBatch(string batchNumber, bool lockUnlock)
+        {
+            return batchRepo.LockUnlockBatch(batchNumber, lockUnlock);
+        }
+
         public int GetBatchCountForDay()
         {
             return batchRepo.GetBatchCountForDay();
+        }
+
+        public List<Goods> GetDGMByBatch(int batchNumber)
+        {
+            return batchRepo.GetDGMByBatch(batchNumber);
         }
     }
 }
