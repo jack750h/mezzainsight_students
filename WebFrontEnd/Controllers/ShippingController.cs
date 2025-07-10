@@ -18,7 +18,7 @@ using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
-    //[AllUsersAuthorize]
+    [AllUsersAuthorize]
     public class ShippingController : Controller
     {
         private readonly ShippingService service = new ShippingService();
@@ -55,37 +55,13 @@ namespace WebFrontEnd.Controllers
             return View(vm);
         }
 
-        public ActionResult ScannedOrderItems()
+        public ActionResult ShippingReport()
         {
-            //List<ScannedOrderItem> info = lookups.GetOrdersWithScannedItems();
-            List<ShippingHeaderWithProductDetails> info = service.GetShippingListOrders();
+            List<Shipping> info = service.GetShippingReport();
             ViewBag.Count = info.Count;
-            ViewBag.ReportViewer = GenerateScannedOrderItemsReport(info);
+            ViewBag.ReportViewer = GenerateShippingReport(info);
 
-            return View("ScannedOrderItemsReport");
-        }
-
-        [HttpGet]
-        public JsonResult LoadOrderList(int? orderID, string clientName, char? completed)
-        {
-            var orders = service.GetShippingListOrders();
-
-            if (orderID != null)
-            {
-                orders = orders.Where(o => o.OrderID == orderID.Value).ToList();
-            }
-
-            //if (clientName != null && clientName.Trim().Length > 0)
-            //{
-            //    orders = orders.Where(o => o.ClientName.ToLower().Contains(clientName.ToLower())).ToList();
-            //}
-
-            if (completed != null)
-            {
-                orders = orders.Where(o => o.Completed).ToList();
-            }
-
-            return Json(orders, JsonRequestBehavior.AllowGet);
+            return View("ShippingReport");
         }
 
         [HttpPut]
@@ -145,6 +121,8 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult EditOrderItem(OrderItemsList orderItem)
         {
+            orderItem.CaseOrPallet = "Case";
+
             if (ModelState.IsValid)
             {
                 if (service.EditOrderItem(orderItem))
@@ -185,7 +163,7 @@ namespace WebFrontEnd.Controllers
         //    return Json(clients, JsonRequestBehavior.AllowGet);
         //}
 
-        private ReportViewer GenerateScannedOrderItemsReport(List<ShippingHeaderWithProductDetails> info)
+        private ReportViewer GenerateShippingReport(List<Shipping> info)
         {
             ReportViewer reportViewer = new ReportViewer
             {
@@ -195,10 +173,10 @@ namespace WebFrontEnd.Controllers
             };
 
             Debug.WriteLine(info.Count);
-            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ScannedOrderItemsReport.rdlc";
-            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ScannedOrderItemsInfo", info));
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ShippingReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ShippingItems", info));
             ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
-            ReportParameter reportName = new ReportParameter("reportName", "Scanned Order's Items");
+            ReportParameter reportName = new ReportParameter("reportName", "Scanned Shipping Order Items");
             reportViewer.LocalReport.SetParameters(genDateTime);
             reportViewer.LocalReport.SetParameters(reportName);
 
@@ -257,6 +235,8 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult OrderDetails(OrderItemsList newOrderItem)
         {
+            newOrderItem.CaseOrPallet = "Case";
+
             var order = service.GetOrder(newOrderItem.OrderID);
 
             if (order == null)

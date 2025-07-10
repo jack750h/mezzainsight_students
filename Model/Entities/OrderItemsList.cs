@@ -22,7 +22,6 @@ namespace Model.Entities
         [Range(1, int.MaxValue)]
         [DisplayName("Quantity")]
         public int? Quantity { get; set; }
-        [Required(ErrorMessage = "A unit is required.")]
         [DisplayName("Case or Pallet?")]
         public string CaseOrPallet { get; set; }
     }

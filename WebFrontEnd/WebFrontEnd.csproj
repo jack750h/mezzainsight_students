@@ -424,7 +424,7 @@
     <Content Include="Views\Inventory\ManageCurrentInventoryReports.cshtml" />
     <Content Include="Views\Inventory\RawInventoryReport.cshtml" />
     <Content Include="Views\Inventory\ProducedInventoryReport.cshtml" />
-    <Content Include="Views\Shipping\ScannedOrderItemsReport.cshtml" />
+    <Content Include="Views\Shipping\ShippingReport.cshtml" />
     <Content Include="Views\Setup\_CreateCategoryForm.cshtml" />
     <Content Include="Views\Consumption\ConsumptionByDates.cshtml" />
     <Content Include="Views\Consumption\ConsumptionReport.cshtml" />
@@ -490,7 +490,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Reports\ScannedOrderItemsReport.rdlc">
+    <Content Include="Reports\ShippingReport.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

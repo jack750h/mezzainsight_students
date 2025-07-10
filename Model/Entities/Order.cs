@@ -27,7 +27,6 @@ namespace Model
         [Required(ErrorMessage = "A shipping date is required.")]
         [DisplayName("Shipping Date")]
         [DataType(DataType.Date)]
-        [FutureDate(ErrorMessage = "Shipping date cannot be in the past.")]
         public DateTime? ShippingDate { get; set; }
     }
 

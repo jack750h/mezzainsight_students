@@ -16,6 +16,7 @@ using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
 {
+    [AllUsersAuthorize]
     public class BatchController : Controller
     {
         private readonly BatchService batchService = new BatchService();

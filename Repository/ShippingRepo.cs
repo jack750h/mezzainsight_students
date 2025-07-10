@@ -35,19 +35,18 @@ namespace Repository
             return orders;
         }
 
-        //get shipping orders from stored procedure and sanitize data.
-        public List<ShippingHeaderWithProductDetails> GetShippingListOrders()
+        public List<Shipping> GetShippingReport()
         {
-            List<ShippingHeaderWithProductDetails> orders = new List<ShippingHeaderWithProductDetails>();
+            List<Shipping> shippings = new List<Shipping>();
 
-            DataTable dt = db.GetData("spGetOrderWithProductDetails");
+            DataTable dt = db.GetData("spGetShippingReport");
 
             foreach (DataRow dr in dt.Rows)
             {
-                orders.Add(PopulateShippingOrderObj(dr));
+                shippings.Add(PopulateShippingObj(dr));
             }
 
-            return orders;
+            return shippings;
         }
 
         public OrderHeaderInfo GetOrder(int orderID)
@@ -234,45 +233,20 @@ namespace Repository
             };
         }
 
-
-        private static ShippingHeaderWithProductDetails PopulateShippingOrderObj(DataRow row)
+        private static Shipping PopulateShippingObj(DataRow row)
         {
-            return new ShippingHeaderWithProductDetails
+            return new Shipping
             {
-                // Order Header Info
-                OrderID = Convert.ToInt64(row["OrderID"]),
+                ShippingDate = (Convert.ToDateTime(row["ShippingDate"])).ToString("yyyy-MM-dd"),
+                PONumber = row["PONumber"].ToString(),
                 ClientID = Convert.ToInt32(row["ClientID"]),
-                TrailerNumber = row["TrailerNumber"].ToString(),
-                OrderRecDateTime = row["OrderRecDateTime"].ToString(),
-                Completed = Convert.ToBoolean(row["Completed"]),
-
-                // Order Item Info
-                OrderItemID = Convert.ToInt32(row["OrderItemID"]),
-                PalletNumber = row["PalletNumber"].ToString(),
-                PalletOrCase = row["PalletOrCase"].ToString(),
-                OrderItemRecDateTime = row["OrderItemRecDateTime"].ToString(),
-
-                // Production Info
-                SerialNo = row["SerialNo"].ToString(),
-                BatchNo = row["BatchNo"].ToString(),
-                ProductID = Convert.ToInt32(row["ProductID"]),
-                PackDate = Convert.ToDateTime(row["PackDate"]).ToString("yyyy-MM-dd"),
-                BBD = Convert.ToDateTime(row["BBD"]).ToString("yyyy-MM-dd"),
-                GrossWeight = Convert.ToDecimal(row["GrossWgt"]),
-                TareWeight = Convert.ToDecimal(row["TareWgt"]),
-                NetWeight = Convert.ToDecimal(row["NetWgt"]),
-                RecDateTime = Convert.ToDateTime(row["FirstProductionTime"]),
-                DeviceID = Convert.ToInt32(row["DeviceID"]),
-                PalletID = row["PalletID"].ToString(),
-
-                // Product Info
-                ProductCode = row["ProductCode"].ToString(),
-                ProductName = row["ProductName"].ToString(),
-                MeasurementType = row["MeasurementType"].ToString(),
-                UnitID = Convert.ToInt32(row["UnitID"]),
-                UnitQty = Convert.ToDecimal(row["UnitQty"]),
+                ClientName = row["ClientName"].ToString(),
+                MezzaItemNumber = row["MezzaItemNumber"].ToString(),
                 GTIN = row["GTIN"].ToString(),
-                Traceable = Convert.ToBoolean(row["Traceable"])
+                ProductName = row["ProductName"].ToString(),
+                PackDate = (Convert.ToDateTime(row["PackDate"])).ToString("yyyy-MM-dd"),
+                OldestBBD = (Convert.ToDateTime(row["OldestBBD"])).ToString("yyyy-MM-dd"),
+                TotalNetWeight = Convert.ToDecimal(row["TotalNetWeight"])
             };
         }
 

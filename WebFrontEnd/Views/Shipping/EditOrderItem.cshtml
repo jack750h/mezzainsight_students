@@ -40,11 +40,9 @@
 
                     <div class="col-12 mb-2">
                         @Html.LabelFor(model => model.CaseOrPallet, htmlAttributes: new { @class = "control-label" })
-                        @Html.DropDownListFor(model => model.CaseOrPallet, new List<SelectListItem>
-                        {
-                        new SelectListItem { Text = "Case", Value = "Case" },
-                        new SelectListItem { Text = "Pallet", Value = "Pallet" }
-                        }, "-- Select a Unit --", new { @class = "form-control" })
+                        <select class="form-control" disabled>
+                            <option>Case</option>
+                        </select>
                         @Html.ValidationMessageFor(model => model.CaseOrPallet, "", new { @class = "text-danger" })
                     </div>
 
