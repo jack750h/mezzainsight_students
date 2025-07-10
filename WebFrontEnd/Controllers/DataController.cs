@@ -96,19 +96,46 @@ namespace WebFrontEnd.Controllers
         }
 
 
-        [Route("getBatchesByDate")]
+        //[Route("getBatchesByDate")]
+        //[HttpGet]
+        //public async Task<IHttpActionResult> GetBatchesOfTheDay(string startDate)
+        //{
+        //    if (!DateTime.TryParseExact(startDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsedDate))
+        //    {
+        //        return BadRequest("Invalid date format. Use yyyy-MM-dd.");
+        //    }
+
+
+        //    var result = await service.GetBatchesOfTheDay(parsedDate);
+        //    return Ok(result);
+        //}
+
         [HttpGet]
-        public async Task<IHttpActionResult> GetBatchesOfTheDay(string startDate)
+        [Route("getBatchesByDate")]
+        public async Task<IHttpActionResult> GetBatchesByDate(string startDate)
         {
-            if (!DateTime.TryParseExact(startDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsedDate))
+            try
             {
-                return BadRequest("Invalid date format. Use yyyy-MM-dd.");
+                if (string.IsNullOrWhiteSpace(startDate))
+                    return BadRequest("Start date is required.");
+
+                if (!DateTime.TryParse(startDate, out var date))
+                    return BadRequest("Invalid date format.");
+
+                var result = await service.GetBatchesOfTheDay(date);
+
+                if (result == null || result.Count == 0)
+                    return NotFound(); // HTTP 404 if no records
+
+                return Ok(result); // HTTP 200 with data
             }
-
-
-            var result = await service.GetBatchesOfTheDay(parsedDate);
-            return Ok(result);
+            catch (Exception ex)
+            {
+                // Optional: log the exception
+                return InternalServerError(ex); // HTTP 500 with details in debug
+            }
         }
+
 
         #endregion
 
@@ -152,6 +179,54 @@ namespace WebFrontEnd.Controllers
                 return InternalServerError(ex);
             }
         }
+
+        [Route("updateConsumption")]
+        [HttpPost]
+        public IHttpActionResult UpdateConsumption([FromBody] Consumption info)
+        {
+            if (info == null)
+                return BadRequest("Invalid or missing JSON payload.");
+
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            try
+            {
+                var result = service.UpdateConsumption(info);
+                switch (result)
+                {
+                    case InsertResult.Success:
+                        return Ok();
+                    case InsertResult.AlreadyExists:
+                        return Conflict();
+                    case InsertResult.OtherFailure:
+                        return BadRequest();
+                    default:
+                        return BadRequest();
+                }
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+
+        }
+
+        [Route("syncBatch")]
+        [HttpPost]
+        public async Task<IHttpActionResult> SyncBatch([FromBody] BatchTrackingRequest request)
+        {
+            try
+            {
+                await service.SyncBatchAsync(request);
+                return Ok("Batch synced successfully");
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
 
         //[Route("insertPalletLocation")]
         //[HttpPost]
