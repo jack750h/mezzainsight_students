@@ -67,7 +67,7 @@
                                 <td>
                                     @Html.DisplayFor(modelItem => item.PickDate)
                                 </td>
-                                <td>
+                                <td id="isLockedIcon-@item.BatchNumber">
                                     @if (item.SignedOff)
                                     {
                                         <i class="fas fa-check fa-2x text-success" title="Yes"></i>
@@ -85,12 +85,11 @@
                                         <a href="@Url.Action("Details", "Batch", new { batchNumber = item.BatchNumber })" class="btn btn-dark" title="Batch Details">
                                             <i class="fas fa-list"></i>
                                         </a>
-                                        @if (!item.SignedOff)
-                                        {
-                                            <button class="btn btn-warning" title="Lock Batch">
-                                                <i class="fas fa-lock"></i>
-                                            </button>
-                                        }
+                                        <button class="btn btn-warning lock-batch-btn" title="@(!item.SignedOff ? "Lock" : "Unlock") Batch"
+                                            data-is-locked="@item.SignedOff"
+                                            data-batch-number="@item.BatchNumber">
+                                            <i class="fas @(!item.SignedOff ? "fa-lock" : "fa-unlock")"></i>
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -108,3 +107,57 @@
         </div>
     </div>
 </div>
+
+<script>
+    $(document).ready(function () {
+        $(document).on("click", ".lock-batch-btn", function (e) {
+            var btn = $(this);
+            var batchNumber = btn.data("batch-number");
+            var isLocked = btn.attr("data-is-locked")
+
+            if (confirm(`Are you sure you want to ${isLocked == "True" ? "unlock" : "lock"} Batch #${batchNumber}?`)) {
+                var formData = new FormData();
+                formData.append("batchNumber", batchNumber);
+                formData.append("lockUnlock", !(isLocked == "True"));
+
+                $.ajax({
+                    type: 'PUT',
+                    url: '@Url.Action("LockUnlockBatch", "Batch")',
+                    contentType: false,
+                    processData: false,
+                    cache: false,
+                    data: formData,
+                    success: function () {
+                        btn.html("");
+
+                        var isLocked = btn.attr("data-is-locked")
+                        console.log(isLocked);
+
+                        var icon = $(`#isLockedIcon-${batchNumber}`);
+                        icon.html("");
+
+                        if (isLocked == "False") {
+                            $("<i class='fas fa-unlock'></i>").appendTo(btn);
+                            btn.attr("data-is-locked", "True");
+
+                            $(`<i class="fas fa-check fa-2x text-success" title="Yes"></i>`).appendTo(icon);
+                        }
+                        else {
+                            $("<i class='fas fa-lock'></i>").appendTo(btn);
+                            btn.attr("data-is-locked", "False");
+
+                            $(`<i class="fas fa-times fa-2x text-danger" title="No"></i>`).appendTo(icon);
+                        }
+
+                        isLocked = btn.attr("data-is-locked")
+                        console.log(isLocked);
+                    },
+                    error: function (response) {
+                        errorMessage(`Failed to ${isLocked == "True" ? 'unlock' : 'lock'} Batch #${batchNumber}.`);
+                        console.log(response);
+                    }
+                });
+            }
+        });
+    })
+</script>

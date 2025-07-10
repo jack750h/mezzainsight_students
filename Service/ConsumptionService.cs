@@ -1,4 +1,5 @@
 ﻿using Model;
+using Model.Entities;
 using Repository;
 using System;
 using System.Collections.Generic;
@@ -20,6 +21,11 @@ namespace Service
         public List<Consumption> GetConsumptionByDates(DateTime? startDate, DateTime? endDate)
         {
             return repo.GetConsumptionByDates(startDate, endDate);
+        }
+
+        public List<Goods> GetDGMByBatch(int batchNumber)
+        {
+            return repo.GetDGMByBatch(batchNumber);
         }
     }
 }

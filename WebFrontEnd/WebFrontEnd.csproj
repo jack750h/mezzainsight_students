@@ -437,6 +437,7 @@
     <Content Include="Views\Batch\Details.cshtml" />
     <Content Include="Views\Shipping\CreateOrder.cshtml" />
     <Content Include="Views\Shipping\OrderDetails.cshtml" />
+    <Content Include="Views\Consumption\DocumentGoodsMovement.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -493,6 +494,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Reports\ConsumptionReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\DocumentGoodsMovement.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

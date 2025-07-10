@@ -1,4 +1,5 @@
-﻿using Model.Entities;
+﻿using Model;
+using Model.Entities;
 using Newtonsoft.Json;
 using Service;
 using System;
@@ -7,6 +8,7 @@ using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Web;
 using System.Web.Mvc;
+using System.Web.Services.Description;
 using WebFrontEnd.Models;
 
 namespace WebFrontEnd.Controllers
@@ -74,6 +76,25 @@ namespace WebFrontEnd.Controllers
 
             TempData["Error"] = "Failed to find batch.";
             return RedirectToAction("Index");
+        }
+
+        [HttpPut]
+        public JsonResult LockUnlockBatch (string batchNumber, bool lockUnlock)
+        {
+            if (batchService.LockUnlockBatch(batchNumber, lockUnlock))
+            {
+                var _batch = batchService.GetBatchDetails(batchNumber.ToString());
+                return Json(_batch);
+            }
+
+            var errorResponse = new
+            {
+                Success = false,
+                Message = "Failed to update batch status."
+            };
+
+            Response.StatusCode = 500;
+            return Json(errorResponse, JsonRequestBehavior.AllowGet);
         }
 
         private string GenerateBatchNumber()
