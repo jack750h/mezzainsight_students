@@ -234,7 +234,8 @@ namespace Repository
                 new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
                 new ParmStruct("@UnitQuantity", SqlDbType.Decimal, 0, info.UnitQuantity, ParameterDirection.Input),
                 new ParmStruct("@Unit", SqlDbType.Int, 0, info.Unit, ParameterDirection.Input),
-                new ParmStruct("@DateTime", SqlDbType.VarChar, 0, info.DateTime, ParameterDirection.Input)
+                new ParmStruct("@DateTime", SqlDbType.VarChar, 0, info.DateTime, ParameterDirection.Input),
+                new ParmStruct("@ReturnStatus", SqlDbType.VarChar, 0, info.ReturnStatus, ParameterDirection.Input)
             };
 
             try
@@ -260,7 +261,8 @@ namespace Repository
                 new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
                 new ParmStruct("@UnitQuantity", SqlDbType.Decimal, 0, info.UnitQuantity, ParameterDirection.Input),
                 new ParmStruct("@Unit", SqlDbType.Int, 0, info.Unit, ParameterDirection.Input),
-                new ParmStruct("@DateTime", SqlDbType.VarChar, 0, info.DateTime, ParameterDirection.Input)
+                new ParmStruct("@DateTime", SqlDbType.VarChar, 0, info.DateTime, ParameterDirection.Input),
+                new ParmStruct("@ReturnStatus", SqlDbType.VarChar, 0, info.ReturnStatus, ParameterDirection.Input)
             };
 
                     try
@@ -272,6 +274,18 @@ namespace Repository
                     {
                         return InsertResult.OtherFailure;
                     }
+        }
+
+        public async Task UpdateShippingStatus(UpdateProductionRequest request)
+        {
+            var parameters = new Dictionary<string, object>
+            {
+                ["@SerialNo"] = request.SerialNo, // Required
+                ["@PalletID"] = request.PalletID,
+                ["@Shipped"] = request.Shipped
+            };
+
+            await DbHelper.ExecuteNonQueryAsync("UpdateProductionDynamic", parameters);
         }
 
 

@@ -89,6 +89,17 @@ namespace Service
             return result ?? new List<BatchTracking>(); // ensure not null
         }
 
+        public async Task<List<BatchTracking>> GetShippingList(DateTime? date)
+        {
+            if (!date.HasValue)
+                throw new ArgumentNullException(nameof(date));
+
+            //return await repo.GetBatchesOfTheDay(date.Value);
+
+            var result = await repo.GetBatchesOfTheDay(date.Value);
+
+            return result ?? new List<BatchTracking>(); // ensure not null
+        }
 
         #endregion
 
@@ -151,6 +162,12 @@ namespace Service
         {
             repo.MarkUploadIncomplete(uploadID);
         }
+
+        public async Task UpdateShippingStatus(UpdateProductionRequest request)
+        {
+            await repo.UpdateShippingStatus(request);
+        }
+
         #endregion
     }
 }

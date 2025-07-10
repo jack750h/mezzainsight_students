@@ -136,6 +136,32 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+        //[HttpGet]
+        //[Route("getShippingList")]
+        //public async Task<IHttpActionResult> GetShippingList()
+        //{
+        //    try
+        //    {
+        //        //if (string.IsNullOrWhiteSpace(startDate))
+        //        //    return BadRequest("Start date is required.");
+
+        //        //if (!DateTime.TryParse(startDate, out var date))
+        //        //    return BadRequest("Invalid date format.");
+
+        //        //var result = await service.GetBatchesOfTheDay(date);
+
+        //        //if (result == null || result.Count == 0)
+        //        //    return NotFound(); // HTTP 404 if no records
+
+        //        //return Ok(result); // HTTP 200 with data
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        // Optional: log the exception
+        //        return InternalServerError(ex); // HTTP 500 with details in debug
+        //    }
+        //}
+
 
         #endregion
 
@@ -408,6 +434,30 @@ namespace WebFrontEnd.Controllers
                 return InternalServerError(ex);
             }
         }
+
+        [Route("updateShipping")]
+        [HttpPost]
+        public async Task<IHttpActionResult> UpdateShippingItem([FromBody] UpdateProductionRequest info)
+        {
+            if (info == null)
+                return BadRequest("Invalid or missing JSON payload.");
+
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            try
+            {
+                await service.UpdateShippingStatus(info);
+                return Ok(); // assuming success if no exception
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+
+
         #endregion
     }
 }
