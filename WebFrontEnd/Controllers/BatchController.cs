@@ -34,7 +34,7 @@ namespace WebFrontEnd.Controllers
         {
             ViewBag.Recipes = recipeService.GetRecipes();
 
-            return View();
+            return View(new BatchInfo());
         }
 
         [HttpPost]
