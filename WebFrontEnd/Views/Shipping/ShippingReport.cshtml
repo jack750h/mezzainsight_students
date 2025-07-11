@@ -1,7 +1,8 @@
 ﻿@using ReportViewerForMvc;
+@model WebFrontEnd.Models.ShippingReportSearchVM
 
 @{
-    ViewBag.Title = "Scanned Shipping Order Items Report";
+    ViewBag.Title = "Shipping Report";
 }
 
 <div class="container-fluid mt-2">
@@ -15,7 +16,42 @@
                 </div>
             </div>
             <div class="text-center my-4">
-                <h1 class="fw-bold">Scanned Shipping Order Items</h1>
+                <h1 class="fw-bold">Scanned Order Items (Shipping)</h1>
+            </div>
+
+            <div class="position-relative d-flex flex-row justify-content-between mb-3">
+                <button id="toggleFiltersBtn" class="btn btn-secondary" data-toggle="tooltip" title="Filter Products">
+                    <i class="fas fa-filter"></i><span class="d-none d-sm-inline-block ms-2">Filter</span>
+                </button>
+            </div>
+
+            <div id="filterDropdown" class="card mb-4" style="display: none;">
+                <form id="filterForm" class="d-flex flex-row row p-3 my-2 mx-2 mx-lg-3">
+                    <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
+                        @Html.Label("PO Number", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.EditorFor(model => model.PONumber, new { htmlAttributes = new { @class = "form-control search-text border-dark" } })
+                    </div>
+                    <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
+                        @Html.Label("Client Name", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.EditorFor(model => model.ClientName, new { htmlAttributes = new { @class = "form-control search-text border-dark" } })
+                    </div>
+                    <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
+                        @Html.Label("Shipping Date - Start", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.EditorFor(model => model.StartDate, new { htmlAttributes = new { @class = "form-control search-text border-dark" } })
+                    </div>
+                    <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
+                        @Html.Label("Shipping Date - End", htmlAttributes: new { @class = "control-label mb-1" })
+                        @Html.EditorFor(model => model.EndDate, new { htmlAttributes = new { @class = "form-control search-text border-dark" } })
+                    </div>
+                    <div class="col-6 col-lg d-flex justify-content-center align-items-center m-0 p-0 h-50 m-auto">
+                        <button type="submit" class="btn btn-sitecolor">
+                            <i class="fas fa-magnifying-glass me-2"></i>Search
+                        </button>
+                        <button id="clearFiltersBtn" type="button" class="btn btn-secondary">
+                            <i class="fas fa-broom me-2"></i>Clear Filters
+                        </button>
+                    </div>
+                </form>
             </div>
 
             <div class="text-center">
@@ -33,3 +69,21 @@
         </div>
     </div>
 </div>
+
+<script>
+    $(document).ready(function () {
+        $(document).on("click", "#toggleFiltersBtn", function (e) {
+            e.preventDefault();
+            var dropdownVisible = $("#filterDropdown").is(":visible");
+
+            $("#filterDropdown").slideToggle("fast");
+        });
+
+        $(document).on("click", "#clearFiltersBtn", function (e) {
+            e.preventDefault();
+            $(".search-text").val('');
+
+            $("#filterForm").submit();
+        });
+    });
+</script>

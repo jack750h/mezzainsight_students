@@ -55,9 +55,30 @@ namespace WebFrontEnd.Controllers
             return View(vm);
         }
 
-        public ActionResult ShippingReport()
+        public ActionResult ShippingReport(ShippingReportSearchVM vm)
         {
             List<Shipping> info = service.GetShippingReport();
+
+            if (vm.PONumber != null && vm.PONumber.Length > 0)
+            {
+                info = info.Where(s => s.PONumber.ToLower().Trim() == vm.PONumber.ToLower().Trim()).ToList();
+            }
+
+            if (vm.ClientName != null && vm.ClientName.Length > 0)
+            {
+                info = info.Where(s => s.ClientName.ToLower().Trim().Contains(vm.ClientName.ToLower().Trim())).ToList();
+            }
+
+            if (vm.StartDate != null)
+            {
+                info = info.Where(s => Convert.ToDateTime(s.ShippingDate) >= vm.StartDate.Value).ToList();
+            }
+
+            if (vm.EndDate != null)
+            {
+                info = info.Where(s => Convert.ToDateTime(s.ShippingDate) <= vm.EndDate.Value).ToList();
+            }
+
             ViewBag.Count = info.Count;
             ViewBag.ReportViewer = GenerateShippingReport(info);
 

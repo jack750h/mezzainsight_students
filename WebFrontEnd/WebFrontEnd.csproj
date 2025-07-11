@@ -366,6 +366,7 @@
     <Compile Include="Models\LoginEditViewModel.cs" />
     <Compile Include="Models\InventoryLocationFilterViewModel.cs" />
     <Compile Include="Models\ClientFilterViewModel.cs" />
+    <Compile Include="Models\ShippingReportSearchVM.cs" />
     <Compile Include="Models\SupplierFilterViewModel.cs" />
     <Compile Include="Models\SupplierListVM.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
