@@ -204,7 +204,7 @@ namespace Repository
                 { "@SignedOff", request.SignedOff }
             };
 
-            await DbHelper.ExecuteNonQueryAsync("spSyncBatchTracking", parameters);
+            await DbHelper.ExecuteNonQueryAsync("spAPISyncBatchTracking", parameters);
         }
 
 

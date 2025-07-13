@@ -96,20 +96,6 @@ namespace WebFrontEnd.Controllers
         }
 
 
-        //[Route("getBatchesByDate")]
-        //[HttpGet]
-        //public async Task<IHttpActionResult> GetBatchesOfTheDay(string startDate)
-        //{
-        //    if (!DateTime.TryParseExact(startDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsedDate))
-        //    {
-        //        return BadRequest("Invalid date format. Use yyyy-MM-dd.");
-        //    }
-
-
-        //    var result = await service.GetBatchesOfTheDay(parsedDate);
-        //    return Ok(result);
-        //}
-
         [HttpGet]
         [Route("getBatchesByDate")]
         public async Task<IHttpActionResult> GetBatchesByDate(string startDate)
