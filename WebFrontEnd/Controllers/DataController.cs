@@ -136,6 +136,27 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+        [HttpGet]
+        [Route("getShippingList")]
+        public async Task<IHttpActionResult> GetShippingList()
+        {
+            try
+            {
+                var result = await service.GetShippingList();
+
+                if (result == null)
+                    return NotFound(); // HTTP 404 if no records
+
+                return Ok(result); // HTTP 200 with data
+            }
+            catch (Exception ex)
+            {
+                // Optional: log the exception
+                // TEMPORARY: For debugging only — remove in production!
+                return InternalServerError(new Exception("Server error: " + ex.Message, ex));
+            }
+        }
+
 
         #endregion
 
@@ -408,6 +429,30 @@ namespace WebFrontEnd.Controllers
                 return InternalServerError(ex);
             }
         }
+
+        [Route("updateShipping")]
+        [HttpPost]
+        public async Task<IHttpActionResult> UpdateShippingItem([FromBody] UpdateProductionRequest info)
+        {
+            if (info == null)
+                return BadRequest("Invalid or missing JSON payload.");
+
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            try
+            {
+                await service.UpdateShippingStatus(info);
+                return Ok(); // assuming success if no exception
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+
+
         #endregion
     }
 }

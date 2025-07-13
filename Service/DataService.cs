@@ -89,6 +89,13 @@ namespace Service
             return result ?? new List<BatchTracking>(); // ensure not null
         }
 
+        public async Task<OrderDataResponse> GetShippingList()
+        {
+
+            var result = await repo.GetShippingOrders();
+
+            return result;
+        }
 
         #endregion
 
@@ -151,6 +158,12 @@ namespace Service
         {
             repo.MarkUploadIncomplete(uploadID);
         }
+
+        public async Task UpdateShippingStatus(UpdateProductionRequest request)
+        {
+            await repo.UpdateShippingStatus(request);
+        }
+
         #endregion
     }
 }

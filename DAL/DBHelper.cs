@@ -160,5 +160,50 @@ namespace DAL
         }
 
 
+        public static async Task<(List<T1>, List<T2>)> ExecuteTwoListResultSetsAsync<T1, T2>(
+            string storedProcedureName,
+            List<SqlParameter> parameters,
+            Func<SqlDataReader, T1> mapFirstResult,
+            Func<SqlDataReader, T2> mapSecondResult)
+            where T1 : class
+            where T2 : class {
+                    
+            var firstResults = new List<T1>();
+            var secondResults = new List<T2>();
+
+            using (var conn = new SqlConnection(_connectionString))
+            using (var cmd = new SqlCommand(storedProcedureName, conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                if (parameters != null)
+                    cmd.Parameters.AddRange(parameters.ToArray());
+
+                await conn.OpenAsync();
+
+                using (var reader = await cmd.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                    {
+                        var item = mapFirstResult(reader);
+                        if (item != null)
+                            firstResults.Add(item);
+                    }
+
+                    if (await reader.NextResultAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            var item = mapSecondResult(reader);
+                            if (item != null)
+                                secondResults.Add(item);
+                        }
+                    }
+                }
+            }
+
+            return (firstResults, secondResults);
+        }
+
     }
 }

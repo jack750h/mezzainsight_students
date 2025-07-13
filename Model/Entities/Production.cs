@@ -45,4 +45,23 @@ namespace Model
         [Display(Name = "Device Name")]
         public string DeviceName { get; set; }
     }
+
+    public class UpdateProductionRequest
+    {
+        public string SerialNo { get; set; }
+        public string BatchNo { get; set; }
+        public int? ProductID { get; set; }
+        public DateTime? PackDate { get; set; }
+        public DateTime? BBD { get; set; }
+        public double? GrossWgt { get; set; }
+        public double? TareWgt { get; set; }
+        public double? NetWgt { get; set; }
+        public DateTime? RecDateTime { get; set; }
+        public DateTime? InsDateTime { get; set; }
+        public bool? Deleted { get; set; }
+        public string DeviceID { get; set; }
+        public string PalletID { get; set; }
+        public bool? Shipped { get; set; }
+    }
+
 }
