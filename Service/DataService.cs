@@ -89,16 +89,12 @@ namespace Service
             return result ?? new List<BatchTracking>(); // ensure not null
         }
 
-        public async Task<List<BatchTracking>> GetShippingList(DateTime? date)
+        public async Task<OrderDataResponse> GetShippingList()
         {
-            if (!date.HasValue)
-                throw new ArgumentNullException(nameof(date));
 
-            //return await repo.GetBatchesOfTheDay(date.Value);
+            var result = await repo.GetShippingOrders();
 
-            var result = await repo.GetBatchesOfTheDay(date.Value);
-
-            return result ?? new List<BatchTracking>(); // ensure not null
+            return result;
         }
 
         #endregion

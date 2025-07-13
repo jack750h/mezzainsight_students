@@ -136,31 +136,26 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        //[HttpGet]
-        //[Route("getShippingList")]
-        //public async Task<IHttpActionResult> GetShippingList()
-        //{
-        //    try
-        //    {
-        //        //if (string.IsNullOrWhiteSpace(startDate))
-        //        //    return BadRequest("Start date is required.");
+        [HttpGet]
+        [Route("getShippingList")]
+        public async Task<IHttpActionResult> GetShippingList()
+        {
+            try
+            {
+                var result = await service.GetShippingList();
 
-        //        //if (!DateTime.TryParse(startDate, out var date))
-        //        //    return BadRequest("Invalid date format.");
+                if (result == null)
+                    return NotFound(); // HTTP 404 if no records
 
-        //        //var result = await service.GetBatchesOfTheDay(date);
-
-        //        //if (result == null || result.Count == 0)
-        //        //    return NotFound(); // HTTP 404 if no records
-
-        //        //return Ok(result); // HTTP 200 with data
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        // Optional: log the exception
-        //        return InternalServerError(ex); // HTTP 500 with details in debug
-        //    }
-        //}
+                return Ok(result); // HTTP 200 with data
+            }
+            catch (Exception ex)
+            {
+                // Optional: log the exception
+                // TEMPORARY: For debugging only — remove in production!
+                return InternalServerError(new Exception("Server error: " + ex.Message, ex));
+            }
+        }
 
 
         #endregion
