@@ -25,5 +25,7 @@ namespace Model
         public string UnitName { get; set; }
 
         public string DateTime { get; set; }
+
+        public Boolean ReturnStatus { get; set; }
     }
 }

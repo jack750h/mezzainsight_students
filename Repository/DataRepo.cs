@@ -204,7 +204,7 @@ namespace Repository
                 { "@SignedOff", request.SignedOff }
             };
 
-            await DbHelper.ExecuteNonQueryAsync("spSyncBatchTracking", parameters);
+            await DbHelper.ExecuteNonQueryAsync("spAPISyncBatchTracking", parameters);
         }
 
 
@@ -234,7 +234,8 @@ namespace Repository
                 new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
                 new ParmStruct("@UnitQuantity", SqlDbType.Decimal, 0, info.UnitQuantity, ParameterDirection.Input),
                 new ParmStruct("@Unit", SqlDbType.Int, 0, info.Unit, ParameterDirection.Input),
-                new ParmStruct("@DateTime", SqlDbType.VarChar, 0, info.DateTime, ParameterDirection.Input)
+                new ParmStruct("@DateTime", SqlDbType.VarChar, 0, info.DateTime, ParameterDirection.Input),
+                new ParmStruct("@ReturnStatus", SqlDbType.VarChar, 0, info.ReturnStatus, ParameterDirection.Input)
             };
 
             try
@@ -260,7 +261,8 @@ namespace Repository
                 new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
                 new ParmStruct("@UnitQuantity", SqlDbType.Decimal, 0, info.UnitQuantity, ParameterDirection.Input),
                 new ParmStruct("@Unit", SqlDbType.Int, 0, info.Unit, ParameterDirection.Input),
-                new ParmStruct("@DateTime", SqlDbType.VarChar, 0, info.DateTime, ParameterDirection.Input)
+                new ParmStruct("@DateTime", SqlDbType.VarChar, 0, info.DateTime, ParameterDirection.Input),
+                new ParmStruct("@ReturnStatus", SqlDbType.VarChar, 0, info.ReturnStatus, ParameterDirection.Input)
             };
 
                     try
@@ -272,6 +274,85 @@ namespace Repository
                     {
                         return InsertResult.OtherFailure;
                     }
+        }
+
+        public async Task UpdateShippingStatus(UpdateProductionRequest request)
+        {
+            var parameters = new Dictionary<string, object>
+            {
+                ["@SerialNo"] = request.SerialNo, // Required
+                ["@PalletID"] = request.PalletID,
+                ["@Shipped"] = request.Shipped
+            };
+
+            await DbHelper.ExecuteNonQueryAsync("UpdateProductionDynamic", parameters);
+        }
+
+        public async Task<OrderDataResponse> GetShippingOrders()
+        {
+            var (orders, items) = await DbHelper.ExecuteTwoListResultSetsAsync<OrderHeaderData, OrderItemList>(
+                "spAPIgetOrdersAndItems",
+                parameters: null,
+                mapFirstResult: reader =>
+                {
+                    try
+                    {
+                        return new OrderHeaderData
+                        {
+                            OrderID = reader.GetInt32(reader.GetOrdinal("OrderID")),
+                            ClientID = reader.GetInt32(reader.GetOrdinal("ClientID")),
+                            TrailerNumber = reader.IsDBNull(reader.GetOrdinal("TrailerNumber"))
+                                ? null
+                                : reader.GetString(reader.GetOrdinal("TrailerNumber")),
+                            RecDateTime = reader.IsDBNull(reader.GetOrdinal("RecDateTime"))
+                                ? (DateTime?)null
+                                : reader.GetDateTime(reader.GetOrdinal("RecDateTime")),
+                            Printed = !reader.IsDBNull(reader.GetOrdinal("Printed")) &&
+                                      Convert.ToBoolean(reader["Printed"]),
+                            Completed = !reader.IsDBNull(reader.GetOrdinal("Completed")) &&
+                                        Convert.ToBoolean(reader["Completed"]),
+                            ShippingDate = reader.IsDBNull(reader.GetOrdinal("ShippingDate"))
+                                ? (DateTime?)null
+                                : reader.GetDateTime(reader.GetOrdinal("ShippingDate"))
+                        };
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("Error mapping OrderHeaderData: " + ex.Message);
+                        throw; // rethrow so you can catch at top level
+                    }
+                },
+                mapSecondResult: reader =>
+                {
+                    try
+                    {
+                        return new OrderItemList
+                        {
+                            OrderItemID = reader.GetInt32(reader.GetOrdinal("OrderItemID")),
+                            OrderID = reader.GetInt32(reader.GetOrdinal("OrderID")),
+                            ProductID = reader.GetInt32(reader.GetOrdinal("ProductID")),
+                            Quantity = reader.GetInt32(reader.GetOrdinal("Quantity")),
+                            CaseOrPallet = reader.IsDBNull(reader.GetOrdinal("CaseOrPallet"))
+                                ? null
+                                : reader.GetString(reader.GetOrdinal("CaseOrPallet")),
+                            Deleted = !reader.IsDBNull(reader.GetOrdinal("Deleted")) &&
+                                        Convert.ToBoolean(reader["Deleted"])
+                        };
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("Error mapping OrderItemList: " + ex.Message);
+                        throw;
+                    }
+                }
+
+            );
+
+            return new OrderDataResponse
+            {
+                Orders = orders,
+                Items = items
+            };
         }
 
 

@@ -66,6 +66,31 @@ namespace Model
         public string RecDateTime { get; set; }
 
         public string PalletOrCase { get; set; }
+
+        public int Quantity { get; set; }
+    }
+
+    public class OrderHeaderData
+    {
+        public int OrderID { get; set; }
+        public int ClientID { get; set; }
+        public string TrailerNumber { get; set; }
+        public DateTime? RecDateTime { get; set; }
+        public bool Printed { get; set; }
+        public bool Completed { get; set; }
+        public DateTime? ShippingDate { get; set; }
+        // public DateTime? InsDateTime { get; set; } // if needed
+    }
+
+
+    public class OrderItemList
+    {
+        public int OrderItemID { get; set; }
+        public int OrderID { get; set; }
+        public int ProductID { get; set; }
+        public int Quantity { get; set; }
+        public string CaseOrPallet { get; set; }
+        public bool Deleted { get; set; }
     }
 
     public class OrderItemInfo
@@ -142,5 +167,12 @@ namespace Model
         public string GTIN { get; set; }
         public bool Traceable { get; set; }
     }
+
+    public class OrderDataResponse
+    {
+        public List<OrderHeaderData> Orders { get; set; }
+        public List<OrderItemList> Items { get; set; }
+    }
+
 
 }

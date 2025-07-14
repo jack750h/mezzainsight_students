@@ -82,7 +82,7 @@ namespace WebFrontEnd.Controllers
             ViewBag.Count = info.Count;
             ViewBag.ReportViewer = GenerateShippingReport(info);
 
-            return View("ShippingReport");
+            return View("ShippingReport", new ShippingReportSearchVM());
         }
 
         [HttpPut]

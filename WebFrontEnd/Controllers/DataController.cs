@@ -96,20 +96,6 @@ namespace WebFrontEnd.Controllers
         }
 
 
-        //[Route("getBatchesByDate")]
-        //[HttpGet]
-        //public async Task<IHttpActionResult> GetBatchesOfTheDay(string startDate)
-        //{
-        //    if (!DateTime.TryParseExact(startDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsedDate))
-        //    {
-        //        return BadRequest("Invalid date format. Use yyyy-MM-dd.");
-        //    }
-
-
-        //    var result = await service.GetBatchesOfTheDay(parsedDate);
-        //    return Ok(result);
-        //}
-
         [HttpGet]
         [Route("getBatchesByDate")]
         public async Task<IHttpActionResult> GetBatchesByDate(string startDate)
@@ -133,6 +119,27 @@ namespace WebFrontEnd.Controllers
             {
                 // Optional: log the exception
                 return InternalServerError(ex); // HTTP 500 with details in debug
+            }
+        }
+
+        [HttpGet]
+        [Route("getShippingList")]
+        public async Task<IHttpActionResult> GetShippingList()
+        {
+            try
+            {
+                var result = await service.GetShippingList();
+
+                if (result == null)
+                    return NotFound(); // HTTP 404 if no records
+
+                return Ok(result); // HTTP 200 with data
+            }
+            catch (Exception ex)
+            {
+                // Optional: log the exception
+                // TEMPORARY: For debugging only — remove in production!
+                return InternalServerError(new Exception("Server error: " + ex.Message, ex));
             }
         }
 
@@ -408,6 +415,30 @@ namespace WebFrontEnd.Controllers
                 return InternalServerError(ex);
             }
         }
+
+        [Route("updateShipping")]
+        [HttpPost]
+        public async Task<IHttpActionResult> UpdateShippingItem([FromBody] UpdateProductionRequest info)
+        {
+            if (info == null)
+                return BadRequest("Invalid or missing JSON payload.");
+
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            try
+            {
+                await service.UpdateShippingStatus(info);
+                return Ok(); // assuming success if no exception
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+
+
         #endregion
     }
 }
