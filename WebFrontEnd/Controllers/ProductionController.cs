@@ -1,15 +1,18 @@
 ﻿using Microsoft.Reporting.WebForms;
 using Microsoft.ReportingServices.ReportProcessing.OnDemandReportObjectModel;
 using Model;
+using Model.Entities;
 using Service;
 using System;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Services.Description;
 using System.Xml.Linq;
+using WebFrontEnd.Models;
 using WebFrontEnd.Utilities;
 
 namespace WebFrontEnd.Controllers
@@ -19,6 +22,7 @@ namespace WebFrontEnd.Controllers
     {
         private readonly ProductionService service = new ProductionService();
         private readonly LookupsService lookups = new LookupsService();
+        private readonly SetupService setup = new SetupService();
         private readonly ITimeZoneDateTimeProvider _timeProvider = new AtlanticDateTimeProvider();
 
         public ActionResult ManageProduction()
@@ -120,6 +124,34 @@ namespace WebFrontEnd.Controllers
             return View("ProductionReport");
         }
 
+        public ActionResult DeltaReport()
+        {
+            ViewBag.Products = lookups.GetProducts().OrderBy(p => p.ProductName.Trim());
+
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult DeltaReport(DeltaReportSearchVM vm)
+        {
+            ViewBag.Products = lookups.GetProducts().OrderBy(p => p.ProductName.Trim());
+
+            if (vm.ProductID != null && vm.StartDate != null && vm.EndDate != null)
+            {
+                Product product = setup.GetProduct(vm.ProductID.Value);
+
+                if (product != null)
+                {
+                    var delta = service.GetProductionDeltaReport(product.ProductID, vm.StartDate, vm.EndDate);
+
+                    ViewBag.ReportViewer = GenerateProductionDeltaReport(product, delta);
+                    ViewBag.Count = delta.Count;
+                }
+            }
+
+            return View(vm);
+        }
+
         private ReportViewer GenerateProductionByDates(List<Production> info)
         {
             ReportViewer reportViewer = new ReportViewer
@@ -137,6 +169,31 @@ namespace WebFrontEnd.Controllers
             ReportParameter reportName = new ReportParameter("reportName", "Production");
             reportViewer.LocalReport.SetParameters(genDateTime);
             reportViewer.LocalReport.SetParameters(reportName);
+
+            return reportViewer;
+        }
+
+        private ReportViewer GenerateProductionDeltaReport(Product product, List<ProductionDelta> info)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            ViewBag.Count = info.Count();
+
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionDeltaReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionDelta", info));
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName", "Production Delta");
+            ReportParameter productID = new ReportParameter("productID", product.ProductID.ToString());
+            ReportParameter productName = new ReportParameter("productName", product.ProductName.ToString());
+            reportViewer.LocalReport.SetParameters(genDateTime);
+            reportViewer.LocalReport.SetParameters(reportName);
+            reportViewer.LocalReport.SetParameters(productID);
+            reportViewer.LocalReport.SetParameters(productName);
 
             return reportViewer;
         }

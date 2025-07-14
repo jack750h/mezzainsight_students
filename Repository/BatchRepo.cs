@@ -101,20 +101,39 @@ namespace Repository
             return db.SendData("spLockUnlockBatch", parms) > 0;
         }
 
-        public List<Goods> GetDGMByBatch(int batchNumber)
+        public List<ProductionGoods> GetDGMProductionByBatch(int batchNumber)
         {
-            List<Goods> goodsList = new List<Goods>();
+            List<ProductionGoods> goodsList = new List<ProductionGoods>();
 
             List<ParmStruct> parms = new List<ParmStruct>
             {
                 new ParmStruct("BatchNumber", SqlDbType.Int, 0, batchNumber, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetDGMByBatch", parms);
+            DataTable dt = db.GetData("spGetDGMProductionByBatch", parms);
 
             foreach (DataRow row in dt.Rows)
             {
-                goodsList.Add(PopulateGoodsObj(row));
+                goodsList.Add(PopulateProductionGoodsObj(row));
+            }
+
+            return goodsList;
+        }
+
+        public List<ConsumptionGoods> GetDGMConsumptionByBatch(int batchNumber)
+        {
+            List<ConsumptionGoods> goodsList = new List<ConsumptionGoods>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("BatchNumber", SqlDbType.Int, 0, batchNumber, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetDGMConsumptionByBatch", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                goodsList.Add(PopulateConsumptionGoodsObj(row));
             }
 
             return goodsList;
@@ -150,17 +169,34 @@ namespace Repository
             };
         }
 
-        private static Goods PopulateGoodsObj(DataRow row)
+        private static ProductionGoods PopulateProductionGoodsObj(DataRow row)
         {
-            return new Goods()
+            return new ProductionGoods()
             {
+                BatchNumber = Convert.ToInt32(row["BatchNumber"]),
+                SerialNo = row["SerialNo"].ToString(),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductName = row["ProductName"].ToString(),
+                Unit = row["Unit"].ToString(),
+                NetWgt = Convert.ToDecimal(row["NetWgt"]),
+                DateTime = Convert.ToDateTime(row["DateTime"])
+            };
+        }
+
+        private static ConsumptionGoods PopulateConsumptionGoodsObj(DataRow row)
+        {
+            return new ConsumptionGoods()
+            {
+                BatchNumber = Convert.ToInt32(row["BatchNumber"]),
+                PalletNumber = row["PalletNumber"].ToString(),
                 ProductID = Convert.ToInt32(row["ProductID"]),
                 ProductName = row["ProductName"].ToString(),
                 Unit = row["Unit"].ToString(),
                 StandardAmt = Convert.ToDecimal(row["StandardAmt"]),
                 UsedAmt = Convert.ToDecimal(row["UsedAmt"]),
                 Yield = Convert.ToDecimal(row["Yield"]),
-                UsedCost = Convert.ToDecimal(row["UsedCost"])
+                UsedCost = Convert.ToDecimal(row["UsedCost"]),
+                DateTime = Convert.ToDateTime(row["DateTime"])
             };
         }
     }

@@ -6,14 +6,14 @@ using System.Threading.Tasks;
 
 namespace Model.Entities
 {
-    public class Goods
+    public class ProductionGoods
     {
+        public int BatchNumber { get; set; }
+        public string SerialNo { get; set; }
         public int ProductID { get; set; }
         public string ProductName { get; set; }
         public string Unit { get; set; }
-        public decimal StandardAmt { get; set; }
-        public decimal UsedAmt { get; set; }
-        public decimal Yield { get; set; }
-        public decimal UsedCost { get; set; }
+        public decimal NetWgt { get; set; }
+        public DateTime DateTime { get; set; }
     }
 }

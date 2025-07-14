@@ -357,6 +357,7 @@
     <Compile Include="Models\BatchDetailsVM.cs" />
     <Compile Include="Models\CategoryListVM.cs" />
     <Compile Include="Models\ClientListVM.cs" />
+    <Compile Include="Models\DeltaReportSearchVM.cs" />
     <Compile Include="Models\InventoryFilterViewModel.cs" />
     <Compile Include="Models\GroupingListVM.cs" />
     <Compile Include="Models\NewOrderItemVM.cs" />
@@ -441,6 +442,8 @@
     <Content Include="Views\Batch\DocumentGoodsMovement.cshtml" />
     <Content Include="Views\Shipping\EditOrderItem.cshtml" />
     <Content Include="Views\Setup\ProductListReport.cshtml" />
+    <Content Include="Views\Recipe\RecipeListReport.cshtml" />
+    <Content Include="Views\Production\DeltaReport.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -501,12 +504,27 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Reports\DocumentGoodsMovement.rdlc">
+    <Content Include="Reports\DGMConsumption.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Reports\ProductListReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\RecipeListReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\DGMProduction.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\ProductionDeltaReport.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

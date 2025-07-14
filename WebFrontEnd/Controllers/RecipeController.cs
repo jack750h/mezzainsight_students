@@ -1,7 +1,10 @@
+using Microsoft.Reporting.WebForms;
 using Model;
+using Model.DTOs;
 using Service;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -15,6 +18,8 @@ namespace WebFrontEnd.Controllers
         public readonly RecipeService service = new RecipeService();
         public readonly SetupService setupService = new SetupService();
         public readonly LookupsService lookupService = new LookupsService();
+
+        private readonly ITimeZoneDateTimeProvider _timeProvider = new AtlanticDateTimeProvider();
 
         public ActionResult Index()
         {
@@ -162,6 +167,41 @@ namespace WebFrontEnd.Controllers
             var ingredients = service.GetInventoryCountsByRecipe(recipeID);
 
             return Json(ingredients, JsonRequestBehavior.AllowGet);
+        }
+
+        public ActionResult RecipeListReport()
+        {
+            List<RecipeReportItem> info = service.GetRecipeReport();
+
+            if (info == null)
+            {
+                return RedirectToAction("Index", "Recipe");
+            }
+
+            ViewBag.Count = info.Count;
+            ViewBag.ReportViewer = GenerateRecipeReport(info);
+
+            return View();
+        }
+
+        private ReportViewer GenerateRecipeReport(List<RecipeReportItem> info)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            Debug.WriteLine(info.Count);
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\RecipeListReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("RecipeList", info));
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName", "Recipe List");
+            reportViewer.LocalReport.SetParameters(genDateTime);
+            reportViewer.LocalReport.SetParameters(reportName);
+
+            return reportViewer;
         }
     }
 }

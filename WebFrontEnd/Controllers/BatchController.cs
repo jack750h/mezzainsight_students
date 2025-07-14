@@ -109,16 +109,21 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("Index", "Home");
             }
 
-            List<Goods> info = batchService.GetDGMByBatch(batchNumber.Value);
+            ViewBag.BatchNumber = batchNumber.Value;
 
-            if (info == null)
+            List<ConsumptionGoods> consInfo = batchService.GetDGMConsumptionByBatch(batchNumber.Value);
+            List<ProductionGoods> prodInfo = batchService.GetDGMProductionByBatch(batchNumber.Value);
+
+            if (prodInfo == null || consInfo == null)
             {
                 return RedirectToAction("Index", "Home");
             }
 
-            ViewBag.Count = info.Count;
-            ViewBag.BatchNumber = batchNumber.Value;
-            ViewBag.ReportViewer = GenerateDocumentGoodsMovement(batchNumber.Value, info);
+            ViewBag.ProdCount = prodInfo.Count;
+            ViewBag.ConsCount = consInfo.Count;
+
+            ViewBag.ProductionReportViewer = GenerateProductionDGM(batchNumber.Value, prodInfo);
+            ViewBag.ConsumptionReportViewer = GenerateConsumptionDGM(batchNumber.Value, consInfo);
 
             return View();
         }
@@ -135,7 +140,7 @@ namespace WebFrontEnd.Controllers
             return batchNumber;
         }
 
-        private ReportViewer GenerateDocumentGoodsMovement(int batchNumber, List<Goods> info)
+        private ReportViewer GenerateProductionDGM(int batchNumber, List<ProductionGoods> info)
         {
             ReportViewer reportViewer = new ReportViewer
             {
@@ -145,8 +150,30 @@ namespace WebFrontEnd.Controllers
             };
 
             Debug.WriteLine(info.Count);
-            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\DocumentGoodsMovement.rdlc";
-            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("DGMGoods", info));
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\DGMProduction.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionList", info));
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName", "Document Goods Movement");
+            ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());
+            reportViewer.LocalReport.SetParameters(genDateTime);
+            reportViewer.LocalReport.SetParameters(reportName);
+            reportViewer.LocalReport.SetParameters(batchNum);
+
+            return reportViewer;
+        }
+
+        private ReportViewer GenerateConsumptionDGM(int batchNumber, List<ConsumptionGoods> info)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            Debug.WriteLine(info.Count);
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\DGMConsumption.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ConsumptionList", info));
             ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
             ReportParameter reportName = new ReportParameter("reportName", "Document Goods Movement");
             ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());

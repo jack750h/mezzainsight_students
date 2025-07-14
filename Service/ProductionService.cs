@@ -1,4 +1,5 @@
 ﻿using Model;
+using Model.Entities;
 using Repository;
 using System;
 using System.Collections.Generic;
@@ -28,6 +29,11 @@ namespace Service
         public List<Production> GetProductionByRoomAndDates(DateTime? startDate, DateTime? endDate, int deviceID)
         {
             return repo.GetProductionByRoomAndDates(startDate, endDate, deviceID);
+        }
+
+        public List<ProductionDelta> GetProductionDeltaReport(int productID, DateTime? startDate, DateTime? endDate)
+        {
+            return repo.GetProductionDeltaReport(productID, startDate, endDate);
         }
         #endregion
 

@@ -48,9 +48,14 @@ namespace Service
             return batchRepo.GetBatchCountForDay();
         }
 
-        public List<Goods> GetDGMByBatch(int batchNumber)
+        public List<ProductionGoods> GetDGMProductionByBatch(int batchNumber)
         {
-            return batchRepo.GetDGMByBatch(batchNumber);
+            return batchRepo.GetDGMProductionByBatch(batchNumber);
+        }
+
+        public List<ConsumptionGoods> GetDGMConsumptionByBatch(int batchNumber)
+        {
+            return batchRepo.GetDGMConsumptionByBatch(batchNumber);
         }
     }
 }

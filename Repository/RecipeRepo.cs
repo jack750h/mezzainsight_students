@@ -62,6 +62,20 @@ namespace Repository
 
             return db.SendData("spCreateRecipe", parms) > 0;
         }
+        
+        public List<RecipeReportItem> GetRecipeReport()
+        {
+            List<RecipeReportItem> items = new List<RecipeReportItem>();
+
+            DataTable dt = db.GetData("spGetRecipeReport");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                items.Add(PopulateRecipeReportItem(row));
+            }
+
+            return items;
+        }
 
         private static Recipe PopulateRecipeObj(DataRow row)
         {
@@ -71,6 +85,19 @@ namespace Repository
                 ProductID = Convert.ToInt32(row["ProductID"]),
                 ProductName = row["ProductName"].ToString(),
                 BaseQuantity = Convert.ToInt32(row["BaseQuantity"])
+            };
+        }
+
+        private static RecipeReportItem PopulateRecipeReportItem(DataRow row)
+        {
+            return new RecipeReportItem
+            {
+                RecipeID = Convert.ToInt32(row["RecipeID"]),
+                RecipeName = row["RecipeName"].ToString(),
+                GroupID = Convert.ToInt32(row["GroupID"]),
+                IngredientName = row["IngredientName"].ToString(),
+                Quantity = Convert.ToDecimal(row["Quantity"]),
+                Unit = row["Unit"].ToString()
             };
         }
         #endregion

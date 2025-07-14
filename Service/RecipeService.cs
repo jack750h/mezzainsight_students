@@ -38,6 +38,11 @@ namespace Service
             return repo.DeleteRecipe(recipeID);
         }
 
+        public List<RecipeReportItem> GetRecipeReport()
+        {
+            return repo.GetRecipeReport();
+        }
+
         public List<RecipeIngredient> GetRecipeIngredients(int recipeID)
         {
             return repo.GetRecipeIngredients(recipeID);

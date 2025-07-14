@@ -18,10 +18,15 @@
             </h2>
             <br />
 
-            <div class="position-relative d-flex flex-row justify-content-start mb-3">
+            <div class="position-relative d-flex flex-row justify-content-between mb-3">
                 <div>
                     <a href="@Url.Action("CreateRecipe", "Recipe")" class="btn btn-sitecolor" data-toggle="tooltip" title="Create New Recipe">
                         <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
+                    </a>
+                </div>
+                <div>
+                    <a href="@Url.Action("RecipeListReport", "Recipe")" class="btn btn-sitecolor" data-toggle="tooltip" title="Generate Recipe Report">
+                        <i class="fa-solid fa-file"></i><span class="d-none d-sm-inline-block ms-2">Recipe Report</span>
                     </a>
                 </div>
             </div>

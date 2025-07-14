@@ -1,5 +1,6 @@
 ﻿using DAL;
 using Model;
+using Model.Entities;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -41,6 +42,33 @@ namespace Repository
             return info;
         }
 
+        public List<ProductionDelta> GetProductionDeltaReport(int productID, DateTime? startDate, DateTime? endDate)
+        {
+            List<ProductionDelta> delta = new List<ProductionDelta>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("ProductID", SqlDbType.Int, 0, productID, ParameterDirection.Input),
+                new ParmStruct("StartDate", SqlDbType.DateTime, 0, startDate, ParameterDirection.Input),
+                new ParmStruct("EndDate", SqlDbType.DateTime, 0, endDate, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetProductionDeltaReport", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                delta.Add(
+                    new ProductionDelta
+                    {
+                        ProductID = Convert.ToInt32(row["ProductID"]),
+                        ProductName = row["ProductName"].ToString(),
+                        WeightDelta = Convert.ToDecimal(row["WeightDelta"])
+                    }
+                );
+            }
+
+            return delta;
+        }
 
         private static Production PopulateProductionObj(DataRow row)
         {

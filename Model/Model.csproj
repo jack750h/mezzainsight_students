@@ -44,6 +44,8 @@
   <ItemGroup>
     <Compile Include="CustomValidations.cs" />
     <Compile Include="DTOs\BasicRecipeIngredientDTO.cs" />
+    <Compile Include="Entities\ProductionDelta.cs" />
+    <Compile Include="Entities\RecipeReportItem.cs" />
     <Compile Include="Entities\AccessLevel.cs" />
     <Compile Include="Entities\BaseEntity.cs" />
     <Compile Include="Entities\BatchInfo.cs" />
@@ -52,7 +54,7 @@
     <Compile Include="Entities\Consumption.cs" />
     <Compile Include="Entities\DataClass.cs" />
     <Compile Include="Entities\Device.cs" />
-    <Compile Include="Entities\Goods.cs" />
+    <Compile Include="Entities\ConsumptionGoods.cs" />
     <Compile Include="Entities\Grouping.cs" />
     <Compile Include="Entities\Groups.cs" />
     <Compile Include="Entities\InventoryLocation.cs" />
@@ -66,6 +68,7 @@
     <Compile Include="Entities\Login.cs" />
     <Compile Include="Entities\Client.cs" />
     <Compile Include="Entities\Product.cs" />
+    <Compile Include="Entities\ProductionGoods.cs" />
     <Compile Include="Entities\Recipe.cs" />
     <Compile Include="Entities\Shipping.cs" />
     <Compile Include="Entities\Supplier.cs" />
