@@ -21,7 +21,7 @@
 
             <div class="text-center">
                 <h4>Production</h4>
-                @if (ViewBag.ProdCount != null && (int)ViewBag.ProdCount > 0)
+                @*@if (ViewBag.ProdCount != null && (int)ViewBag.ProdCount > 0)
                 {
                     @Html.ReportViewer(ViewBag.ProductionReportViewer as
                    Microsoft.Reporting.WebForms.ReportViewer,
@@ -38,6 +38,16 @@
                     @Html.ReportViewer(ViewBag.ConsumptionReportViewer as
                    Microsoft.Reporting.WebForms.ReportViewer,
                    new { @class = "w-75 mx-auto", @style = "background-color:white;max-height:60vh;overflow:scroll;" })
+                }
+                else
+                {
+                    <p class="text-center my-3">No results could be found for this Report.</p>
+                }*@
+                @if ((ViewBag.ProdCount != null && (int)ViewBag.ProdCount > 0) || (ViewBag.ConsCount != null && (int)ViewBag.ConsCount > 0))
+                {
+                    @Html.ReportViewer(ViewBag.CombinedReportViewer as
+                   Microsoft.Reporting.WebForms.ReportViewer,
+                   new { @class = "w-100 mx-auto", @style = "background-color:white;min-height:80vh;" })
                 }
                 else
                 {

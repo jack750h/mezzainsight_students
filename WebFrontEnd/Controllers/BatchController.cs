@@ -122,8 +122,17 @@ namespace WebFrontEnd.Controllers
             ViewBag.ProdCount = prodInfo.Count;
             ViewBag.ConsCount = consInfo.Count;
 
-            ViewBag.ProductionReportViewer = GenerateProductionDGM(batchNumber.Value, prodInfo);
-            ViewBag.ConsumptionReportViewer = GenerateConsumptionDGM(batchNumber.Value, consInfo);
+            //var productionReportViewer = GenerateProductionDGM(batchNumber.Value, prodInfo);
+            //var consumptionReportViewer = GenerateConsumptionDGM(batchNumber.Value, consInfo);
+
+            //productionReportViewer.ID = "ProductionReportViewer";
+            //consumptionReportViewer.ID = "ConsumptionReportViewer";
+
+            var combinedReportViewer = GenerateCombinedDGM(batchNumber.Value, prodInfo, consInfo);
+
+            ViewBag.CombinedReportViewer = combinedReportViewer;
+            //ViewBag.ProductionReportViewer = productionReportViewer;
+            //ViewBag.ConsumptionReportViewer = consumptionReportViewer;
 
             return View();
         }
@@ -144,6 +153,7 @@ namespace WebFrontEnd.Controllers
         {
             ReportViewer reportViewer = new ReportViewer
             {
+                ID = "ProductionReportViewer",
                 ProcessingMode = ProcessingMode.Local,
                 AsyncRendering = false,
                 SizeToReportContent = true
@@ -155,31 +165,71 @@ namespace WebFrontEnd.Controllers
             ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
             ReportParameter reportName = new ReportParameter("reportName", "Document Goods Movement");
             ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());
-            reportViewer.LocalReport.SetParameters(genDateTime);
-            reportViewer.LocalReport.SetParameters(reportName);
-            reportViewer.LocalReport.SetParameters(batchNum);
+
+            reportViewer.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, batchNum });
+
 
             return reportViewer;
         }
 
         private ReportViewer GenerateConsumptionDGM(int batchNumber, List<ConsumptionGoods> info)
         {
-            ReportViewer reportViewer = new ReportViewer
+            ReportViewer reportViewer2 = new ReportViewer
             {
+                ID = "ConsumptionReportViewer",
                 ProcessingMode = ProcessingMode.Local,
                 AsyncRendering = false,
                 SizeToReportContent = true
             };
 
             Debug.WriteLine(info.Count);
-            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\DGMConsumption.rdlc";
-            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ConsumptionList", info));
+            reportViewer2.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\DGMConsumption.rdlc";
+            reportViewer2.LocalReport.DataSources.Add(new ReportDataSource("ConsumptionList", info));
             ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
             ReportParameter reportName = new ReportParameter("reportName", "Document Goods Movement");
             ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());
-            reportViewer.LocalReport.SetParameters(genDateTime);
-            reportViewer.LocalReport.SetParameters(reportName);
-            reportViewer.LocalReport.SetParameters(batchNum);
+
+            reportViewer2.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, batchNum });
+
+            return reportViewer2;
+        }
+
+        private ReportViewer GenerateCombinedDGM(int batchNumber, List<ProductionGoods> productionInfo, List<ConsumptionGoods> consumptionInfo)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ID = "CombinedReportViewer",
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\DGMCombined.rdlc";
+
+            // Add both data sources
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionList", productionInfo));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ConsumptionList", consumptionInfo));
+
+            // Set parameters
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName", "Document Goods Movement");
+            ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());
+
+            reportViewer.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, batchNum });
+
+            // Handle subreport processing
+            reportViewer.LocalReport.SubreportProcessing += (sender, e) =>
+            {
+                switch (e.ReportPath)
+                {
+                    case "DGMProduction":
+                        e.DataSources.Add(new ReportDataSource("ProductionList", productionInfo));
+                        break;
+                    case "DGMConsumption":
+                        e.DataSources.Add(new ReportDataSource("ConsumptionList", consumptionInfo));
+                        break;
+                }
+            };
 
             return reportViewer;
         }

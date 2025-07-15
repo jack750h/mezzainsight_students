@@ -70,6 +70,7 @@
     <Compile Include="Entities\Product.cs" />
     <Compile Include="Entities\ProductionGoods.cs" />
     <Compile Include="Entities\Recipe.cs" />
+    <Compile Include="Entities\RecvRejects.cs" />
     <Compile Include="Entities\Shipping.cs" />
     <Compile Include="Entities\Supplier.cs" />
     <Compile Include="ModelHelpers.cs" />

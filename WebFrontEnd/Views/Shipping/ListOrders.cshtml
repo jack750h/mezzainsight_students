@@ -39,9 +39,9 @@
                                 <th>
                                     @Html.DisplayNameFor(model => model[0].ShippingDate)
                                 </th>
-                                <th>
+                                @*<th>
                                     @Html.DisplayNameFor(model => model[0].RecDateTime)
-                                </th>
+                                </th>*@
                                 <th>
                                     @Html.DisplayNameFor(model => model[0].Completed)
                                 </th>
@@ -67,9 +67,9 @@
                                     <td>
                                         @order.ShippingDate.ToString("ddd, MMM dd, yyyy")
                                     </td>
-                                    <td>
+                                    @*<td>
                                         @order.RecDateTime.ToString("MMM dd, yyyy, hh:mm tt")
-                                    </td>
+                                    </td>*@
                                     <td id="completedIcon-@order.OrderID">
                                         @(order.Completed ?
                                             Html.Raw("Yes<i class='fas fa-check text-success ms-1'></i>") :

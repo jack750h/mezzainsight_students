@@ -39,6 +39,27 @@ namespace Repository
             return info;
         }
 
+        public List<RecvRejects> GetReceivingRejectsByDates(DateTime? startDate, DateTime? endDate)
+        {
+            List<RecvRejects> info = new List<RecvRejects>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("StartDate", SqlDbType.DateTime, 0, startDate, ParameterDirection.Input),
+                new ParmStruct("EndDate", SqlDbType.DateTime, 0, endDate, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetReceivingRejects", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateRecvRejectsObj(row));
+            }
+
+            return info;
+        }
+
+
 
         private static Pallet PopulatePalletObj(DataRow row)
         {
@@ -63,7 +84,29 @@ namespace Repository
                 InsertDateTime = Convert.ToDateTime(row["InsertDateTime"]),
                 DeviceID = Convert.ToInt32(row["DeviceID"]),
                 DeviceName = row["DeviceName"].ToString(),
+                PO_Number = row["PONumber"].ToString(),
+                SupLotNo = row["SupLot"].ToString(),
+                SupBBD = row["SupBBD"].ToString(),
+                ProductTemp = row["TrailerTemp"].ToString()
             };
+        }
+
+         private static RecvRejects PopulateRecvRejectsObj(DataRow row)
+        {
+            return new RecvRejects
+            {
+                PO_Number = row["PO_Number"].ToString(),
+                SupplierID = Convert.ToInt32(row["SuplierID"]),
+                SupplierName = row["SupplierName"].ToString(),
+                LotNumber = row["LotNo"].ToString(),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductName = row["ProductName"].ToString(),
+                SupLotNo = row["SuplierLot"].ToString(),
+                SupBBD = row["SuplierBBD"].ToString(),
+                TransNumber = row["TransNumber"].ToString(),
+                ProductTemp = row["TrailerTemp"].ToString(),
+                RecDateTime = Convert.ToDateTime(row["RecDateTime"]),
+            }; 
         }
     }
 }

@@ -1351,7 +1351,7 @@
             <DataSetName>ConsumptionList</DataSetName>
             <Top>0.07056cm</Top>
             <Height>2.4cm</Height>
-            <Width>29.51145cm</Width>
+            <Width>29.51146cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1362,10 +1362,10 @@
         <Height>1.28516in</Height>
         <Style />
       </Body>
-      <Width>11.61868in</Width>
+      <Width>12.59785in</Width>
       <Page>
         <PageHeader>
-          <Height>2.61056cm</Height>
+          <Height>2.64584cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -1427,7 +1427,7 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox32</rd:DefaultName>
-              <Top>0.07991in</Top>
+              <Top>0.0938in</Top>
               <Height>0.91157cm</Height>
               <Width>29.51145cm</Width>
               <ZIndex>1</ZIndex>
@@ -1490,7 +1490,7 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox32</rd:DefaultName>
-              <Top>0.8734cm</Top>
+              <Top>0.90868cm</Top>
               <Height>1.56077cm</Height>
               <Width>29.51145cm</Width>
               <ZIndex>2</ZIndex>
