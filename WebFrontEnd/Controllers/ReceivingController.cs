@@ -57,15 +57,18 @@ namespace WebFrontEnd.Controllers
             }
 
             List<Pallet> info = service.GetReceivingByDates(startDate, endDate);
+
+            List<RecvRejects> info2 = service.GetReceivingRejectsByDates(startDate, endDate);
+
             ViewBag.Count = info.Count;
-            ViewBag.ReportViewer = GenerateReceivingByDates(info);
+            ViewBag.ReportViewer = GenerateReceivingByDates(info, info2);
             ViewBag.StartDate = startDate.Value.ToShortDateString();
             ViewBag.EndDate = endDate.Value.ToShortDateString();
 
             return View("ReceivingReport");
         }
 
-        private ReportViewer GenerateReceivingByDates(List<Pallet> info)
+        private ReportViewer GenerateReceivingByDates(List<Pallet> info, List<RecvRejects> info2)
         {
             ReportViewer reportViewer = new ReportViewer
             {
@@ -78,6 +81,7 @@ namespace WebFrontEnd.Controllers
 
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ReceivingReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ReceivingInfo", info));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("RecvRejectsInfo", info2));
             ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
             ReportParameter reportName = new ReportParameter("reportName", "Receiving");
             reportViewer.LocalReport.SetParameters(genDateTime);

@@ -23,5 +23,10 @@ namespace Service
         {
             return repo.GetReceivingByDates(startDate, endDate);
         }
+        public List<RecvRejects> GetReceivingRejectsByDates(DateTime? startDate, DateTime? endDate)
+        {
+            return repo.GetReceivingRejectsByDates(startDate, endDate);
+        }
+        
     }
 }

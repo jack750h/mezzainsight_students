@@ -122,14 +122,17 @@ namespace WebFrontEnd.Controllers
             ViewBag.ProdCount = prodInfo.Count;
             ViewBag.ConsCount = consInfo.Count;
 
-            var productionReportViewer = GenerateProductionDGM(batchNumber.Value, prodInfo);
-            var consumptionReportViewer = GenerateConsumptionDGM(batchNumber.Value, consInfo);
+            //var productionReportViewer = GenerateProductionDGM(batchNumber.Value, prodInfo);
+            //var consumptionReportViewer = GenerateConsumptionDGM(batchNumber.Value, consInfo);
 
-            productionReportViewer.ID = "ProductionReportViewer";
-            consumptionReportViewer.ID = "ConsumptionReportViewer";
+            //productionReportViewer.ID = "ProductionReportViewer";
+            //consumptionReportViewer.ID = "ConsumptionReportViewer";
 
-            ViewBag.ProductionReportViewer = productionReportViewer;
-            ViewBag.ConsumptionReportViewer = consumptionReportViewer;
+            var combinedReportViewer = GenerateCombinedDGM(batchNumber.Value, prodInfo, consInfo);
+
+            ViewBag.CombinedReportViewer = combinedReportViewer;
+            //ViewBag.ProductionReportViewer = productionReportViewer;
+            //ViewBag.ConsumptionReportViewer = consumptionReportViewer;
 
             return View();
         }
@@ -195,12 +198,12 @@ namespace WebFrontEnd.Controllers
         {
             ReportViewer reportViewer = new ReportViewer
             {
+                ID = "CombinedReportViewer",
                 ProcessingMode = ProcessingMode.Local,
                 AsyncRendering = false,
                 SizeToReportContent = true
             };
 
-            // Use a master report that contains both subreports
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\DGMCombined.rdlc";
 
             // Add both data sources
@@ -213,6 +216,20 @@ namespace WebFrontEnd.Controllers
             ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());
 
             reportViewer.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, batchNum });
+
+            // Handle subreport processing
+            reportViewer.LocalReport.SubreportProcessing += (sender, e) =>
+            {
+                switch (e.ReportPath)
+                {
+                    case "DGMProduction":
+                        e.DataSources.Add(new ReportDataSource("ProductionList", productionInfo));
+                        break;
+                    case "DGMConsumption":
+                        e.DataSources.Add(new ReportDataSource("ConsumptionList", consumptionInfo));
+                        break;
+                }
+            };
 
             return reportViewer;
         }

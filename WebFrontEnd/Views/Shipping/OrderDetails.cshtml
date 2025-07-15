@@ -33,12 +33,12 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-lg-4 mb-2">
-                        @Html.LabelFor(model => model.Quantity, htmlAttributes: new { @class = "control-label" })
+                        <h5>Case Quantity</h5>
                         @Html.EditorFor(model => model.Quantity, new { htmlAttributes = new { @class = "form-control" } })
                         @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
                     </div>
 
-                    <div class="col-12 col-lg-4">
+                    <div class="col-12 col-lg-4" style="display: none;">
                         @Html.LabelFor(model => model.CaseOrPallet, htmlAttributes: new { @class = "control-label" })
                         <select class="form-control" disabled>
                             <option>Case</option>
@@ -67,10 +67,10 @@
                                     Product
                                 </th>
                                 <th>
-                                    @Html.DisplayNameFor(model => model.Quantity)
+                                    Quantity
                                 </th>
                                 <th>
-                                    @Html.DisplayNameFor(model => model.CaseOrPallet)
+                                    Case
                                 </th>
                                 <th style="position: sticky; right: 0;"></th>
                             </tr>

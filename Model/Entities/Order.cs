@@ -88,6 +88,7 @@ namespace Model
         public int OrderItemID { get; set; }
         public int OrderID { get; set; }
         public int ProductID { get; set; }
+        [DisplayName("Case Quantity")]
         public int Quantity { get; set; }
         public string CaseOrPallet { get; set; }
         public bool Deleted { get; set; }

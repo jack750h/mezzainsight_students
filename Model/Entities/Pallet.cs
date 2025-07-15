@@ -48,6 +48,12 @@ namespace Model
         public string DeviceName { get; set; }
 
         public string SupBBD { get; set; }
+
+        public string PO_Number { get; set; }
+
+        public string ProductTemp { get; set; }
+
+        public string SupLotNo { get; set; }
     }
 
     public class PalletLocation
