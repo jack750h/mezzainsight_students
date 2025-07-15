@@ -144,6 +144,27 @@ namespace WebFrontEnd.Controllers
         }
 
 
+        [HttpGet]
+        [Route("getProductionByProduct")]
+        public async Task<IHttpActionResult> GetProductionByProduct(int productId)
+        {
+            try
+            {
+                var result = await service.GetGetProductionByProduct(productId);
+
+                if (result == null)
+                    return NotFound(); // HTTP 404 if no records
+
+                return Ok(result); // HTTP 200 with data
+            }
+            catch (Exception ex)
+            {
+                // Optional: log the exception
+                return InternalServerError(ex); // HTTP 500 with details in debug
+            }
+        }
+
+
         #endregion
 
         #region Posts
@@ -235,30 +256,7 @@ namespace WebFrontEnd.Controllers
         }
 
 
-        //[Route("insertPalletLocation")]
-        //[HttpPost]
-        //public IHttpActionResult InsertPalletLocation([FromBody] PalletLocation info)
-        //{
-        //    try
-        //    {
-        //        var result = service.InsertPalletLocation(info);
-        //        switch (result)
-        //        {
-        //            case InsertResult.Success:
-        //                return Ok();
-        //            case InsertResult.AlreadyExists:
-        //                return Conflict();
-        //            case InsertResult.OtherFailure:
-        //                return BadRequest();
-        //            default:
-        //                return BadRequest();
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        return InternalServerError(ex);
-        //    }
-        //}
+      
 
         [Route("insertPalletLocation")]
         [HttpPost]
@@ -437,7 +435,30 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-
+        [Route("insertShippingOrder")]
+        [HttpPost]
+        public IHttpActionResult InsertShippingOrder([FromBody] ShippingRequest info)
+        {
+            try
+            {
+                var result = service.InsertShippingInfo(info);
+                switch (result)
+                {
+                    case InsertResult.Success:
+                        return Ok();
+                    case InsertResult.AlreadyExists:
+                        return Conflict();
+                    case InsertResult.OtherFailure:
+                        return BadRequest();
+                    default:
+                        return BadRequest();
+                }
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
 
         #endregion
     }

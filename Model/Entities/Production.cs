@@ -46,6 +46,25 @@ namespace Model
         public string DeviceName { get; set; }
     }
 
+    public class ProductionScan
+    {
+        public string SerialNo { get; set; }
+        public string BatchNo { get; set; }
+        public int ProductID { get; set; }
+        public DateTime? PackDate { get; set; }
+        public DateTime? BBD { get; set; }
+        public decimal? GrossWgt { get; set; }
+        public decimal? TareWgt { get; set; }
+        public decimal? NetWgt { get; set; }
+        public DateTime? RecDateTime { get; set; }
+        public DateTime? InsDateTime { get; set; }
+        public bool Deleted { get; set; }
+        public string DeviceID { get; set; }
+        public string PalletID { get; set; }
+        public bool Shipped { get; set; }
+    }
+
+
     public class UpdateProductionRequest
     {
         public string SerialNo { get; set; }
@@ -62,6 +81,15 @@ namespace Model
         public string DeviceID { get; set; }
         public string PalletID { get; set; }
         public bool? Shipped { get; set; }
+    }
+
+    public class ShippingRequest
+    {
+        public int OrderID { get; set; }
+        public int PalletID { get; set; }
+        public int CaseID { get; set; }
+        public DateTime? ScannedDate { get; set; }
+        public bool DeleteFlag { get; set; }
     }
 
 }
