@@ -161,13 +161,13 @@ namespace DAL
 
 
         public static async Task<(List<T1>, List<T2>)> ExecuteTwoListResultSetsAsync<T1, T2>(
-            string storedProcedureName,
-            List<SqlParameter> parameters,
-            Func<SqlDataReader, T1> mapFirstResult,
-            Func<SqlDataReader, T2> mapSecondResult)
-            where T1 : class
-            where T2 : class {
-                    
+    string storedProcedureName,
+    List<SqlParameter> parameters,
+    Func<SqlDataReader, T1> mapFirstResult,
+    Func<SqlDataReader, T2> mapSecondResult)
+    where T1 : class
+    where T2 : class
+        {
             var firstResults = new List<T1>();
             var secondResults = new List<T2>();
 
@@ -181,29 +181,54 @@ namespace DAL
 
                 await conn.OpenAsync();
 
-                using (var reader = await cmd.ExecuteReaderAsync())
+                try
                 {
-                    while (await reader.ReadAsync())
+                    using (var reader = await cmd.ExecuteReaderAsync())
                     {
-                        var item = mapFirstResult(reader);
-                        if (item != null)
-                            firstResults.Add(item);
-                    }
-
-                    if (await reader.NextResultAsync())
-                    {
+                        // ✅ Read first result set
                         while (await reader.ReadAsync())
                         {
-                            var item = mapSecondResult(reader);
-                            if (item != null)
-                                secondResults.Add(item);
+                            try
+                            {
+                                var item = mapFirstResult(reader);
+                                if (item != null)
+                                    firstResults.Add(item);
+                            }
+                            catch (Exception ex)
+                            {
+                                throw new Exception("Error during mapFirstResult: " + ex.Message, ex);
+                            }
+                        }
+
+                        // ✅ Read second result set
+                        if (await reader.NextResultAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                try
+                                {
+                                    var item = mapSecondResult(reader);
+                                    if (item != null)
+                                        secondResults.Add(item);
+                                }
+                                catch (Exception ex)
+                                {
+                                    throw new Exception("Error during mapSecondResult: " + ex.Message, ex);
+                                }
+                            }
                         }
                     }
+                }
+                catch (Exception ex)
+                {
+                    // 🔴 This will hit if ExecuteReaderAsync or ReadAsync fails (before mapping)
+                    throw new Exception("Error executing reader: " + ex.Message, ex);
                 }
             }
 
             return (firstResults, secondResults);
         }
+
 
     }
 }
