@@ -265,15 +265,15 @@ namespace Repository
                 new ParmStruct("@ReturnStatus", SqlDbType.VarChar, 0, info.ReturnStatus, ParameterDirection.Input)
             };
 
-                    try
-                    {
-                        int rowsAffected = db.SendData("spUpdateAPIConsumption", parms);
-                        return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
-                    }
-                    catch (SqlException ex)
-                    {
-                        return InsertResult.OtherFailure;
-                    }
+                try
+                {
+                    int rowsAffected = db.SendData("spAPIUpdateProductionDynamic", parms);
+                    return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+                }
+                catch (SqlException ex)
+                {
+                    return InsertResult.OtherFailure;
+                }
         }
 
         public async Task UpdateShippingStatus(UpdateProductionRequest request)
@@ -285,102 +285,144 @@ namespace Repository
                 ["@Shipped"] = request.Shipped
             };
 
-            await DbHelper.ExecuteNonQueryAsync("UpdateProductionDynamic", parameters);
+            await DbHelper.ExecuteNonQueryAsync("spAPIUpdateProductionDynamic", parameters);
         }
+
+        public async Task<List<ProductionScan>> GetProductionByProduct(int productId)
+        {
+            return await DbHelper.ExecuteReaderAsync(
+                "spAPIGetProductionByProductID",
+                new Dictionary<string, object> { { "@ProductID", productId } },
+
+                reader => Task.FromResult(new ProductionScan
+                {
+                    SerialNo = reader["SerialNo"]?.ToString(),
+                    BatchNo = reader["BatchNo"]?.ToString(),
+                    ProductID = Convert.ToInt32(reader["ProductID"]),
+                    PackDate = reader["PackDate"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(reader["PackDate"]),
+                    BBD = reader["BBD"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(reader["BBD"]),
+                    GrossWgt = reader["GrossWgt"] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(reader["GrossWgt"]),
+                    TareWgt = reader["TareWgt"] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(reader["TareWgt"]),
+                    NetWgt = reader["NetWgt"] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(reader["NetWgt"]),
+                    RecDateTime = reader["RecDateTime"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(reader["RecDateTime"]),
+                    InsDateTime = reader["InsDateTime"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(reader["InsDateTime"]),
+                    Deleted = Convert.ToBoolean(reader["Deleted"]),
+                    DeviceID = reader["DeviceID"]?.ToString(),
+                    PalletID = reader["PalletID"]?.ToString(),
+                    Shipped = Convert.ToBoolean(reader["Shipped"])
+                }));
+        }
+
+
 
         public async Task<OrderDataResponse> GetShippingOrders()
         {
-            var (orders, items) = await DbHelper.ExecuteTwoListResultSetsAsync<OrderHeaderData, OrderItemList>(
-                "spAPIgetOrdersAndItems",
-                parameters: null,
-                mapFirstResult: reader =>
+            var (orders, items) = await DbHelper.ExecuteTwoListResultSetsAsync<OrderHeaderData, ShippingOrderList>(
+            "spAPIgetOrdersAndItems",
+            parameters: null,
+            mapFirstResult: reader =>
+            {
+                var order = new OrderHeaderData();
+
+                try { order.OrderID = Convert.ToInt32(reader["OrderID"]); }
+                catch (Exception ex) { order.TrailerNumber = "ERROR at OrderID: " + ex.Message; return order; }
+
+                try { order.ClientID = Convert.ToInt32(reader["ClientID"]); }
+                catch (Exception ex) { order.TrailerNumber = "ERROR at ClientID: " + ex.Message; return order; }
+
+                try { order.TrailerNumber = reader["TrailerNumber"]?.ToString(); }
+                catch (Exception ex) { order.TrailerNumber = "ERROR at TrailerNumber: " + ex.Message; return order; }
+
+                try { order.ClientName = reader["ClientName"]?.ToString(); }
+                catch (Exception ex) { order.ClientName = "ERROR at ClientName: " + ex.Message; return order; }
+
+                try
                 {
-                    try
-                    {
-                        return new OrderHeaderData
-                        {
-                            OrderID = reader.GetInt32(reader.GetOrdinal("OrderID")),
-                            ClientID = reader.GetInt32(reader.GetOrdinal("ClientID")),
-                            TrailerNumber = reader.IsDBNull(reader.GetOrdinal("TrailerNumber"))
-                                ? null
-                                : reader.GetString(reader.GetOrdinal("TrailerNumber")),
-                            RecDateTime = reader.IsDBNull(reader.GetOrdinal("RecDateTime"))
-                                ? (DateTime?)null
-                                : reader.GetDateTime(reader.GetOrdinal("RecDateTime")),
-                            Printed = !reader.IsDBNull(reader.GetOrdinal("Printed")) &&
-                                      Convert.ToBoolean(reader["Printed"]),
-                            Completed = !reader.IsDBNull(reader.GetOrdinal("Completed")) &&
-                                        Convert.ToBoolean(reader["Completed"]),
-                            ShippingDate = reader.IsDBNull(reader.GetOrdinal("ShippingDate"))
-                                ? (DateTime?)null
-                                : reader.GetDateTime(reader.GetOrdinal("ShippingDate"))
-                        };
-                    }
-                    catch (Exception ex)
-                    {
-                        Console.WriteLine("Error mapping OrderHeaderData: " + ex.Message);
-                        throw; // rethrow so you can catch at top level
-                    }
-                },
-                mapSecondResult: reader =>
+                    DateTime recDt;
+                    if (DateTime.TryParse(reader["RecDateTime"]?.ToString(), out recDt))
+                        order.RecDateTime = recDt;
+                    else
+                        order.RecDateTime = null;
+                }
+                catch (Exception ex)
                 {
-                    try
-                    {
-                        return new OrderItemList
-                        {
-                            OrderItemID = reader.GetInt32(reader.GetOrdinal("OrderItemID")),
-                            OrderID = reader.GetInt32(reader.GetOrdinal("OrderID")),
-                            ProductID = reader.GetInt32(reader.GetOrdinal("ProductID")),
-                            Quantity = reader.GetInt32(reader.GetOrdinal("Quantity")),
-                            CaseOrPallet = reader.IsDBNull(reader.GetOrdinal("CaseOrPallet"))
-                                ? null
-                                : reader.GetString(reader.GetOrdinal("CaseOrPallet")),
-                            Deleted = !reader.IsDBNull(reader.GetOrdinal("Deleted")) &&
-                                        Convert.ToBoolean(reader["Deleted"])
-                        };
-                    }
-                    catch (Exception ex)
-                    {
-                        Console.WriteLine("Error mapping OrderItemList: " + ex.Message);
-                        throw;
-                    }
+                    order.TrailerNumber = "ERROR at RecDateTime parse: " + ex.Message;
+                    return order;
                 }
 
-            );
+                try { order.Printed = Convert.ToInt32(reader["Printed"]) == 1; }
+                catch (Exception ex) { order.TrailerNumber = "ERROR at Printed: " + ex.Message; return order; }
+
+                try { order.Completed = Convert.ToInt32(reader["Completed"]) == 1; }
+                catch (Exception ex) { order.TrailerNumber = "ERROR at Completed: " + ex.Message; return order; }
+
+                try
+                {
+                    DateTime shipDt;
+                    if (DateTime.TryParse(reader["ShippingDate"]?.ToString(), out shipDt))
+                        order.ShippingDate = shipDt;
+                    else
+                        order.ShippingDate = null;
+                }
+                catch (Exception ex)
+                {
+                    order.TrailerNumber = "ERROR at ShippingDate parse: " + ex.Message;
+                    return order;
+                }
+
+                // InsDateTime
+                try
+                {
+                    DateTime insDt;
+                    if (DateTime.TryParse(reader["InsDateTime"]?.ToString(), out insDt))
+                        order.InsDateTime = insDt;
+                    else
+                        order.InsDateTime = null;
+                }
+                catch (Exception ex)
+                {
+                    order.TrailerNumber = "ERROR at InsDateTime parse: " + ex.Message;
+                    return order;
+                }
+
+                return order;
+            },
+
+        mapSecondResult: reader =>
+            {
+                var item = new ShippingOrderList();
+
+                try { item.OrderItemID = Convert.ToInt32(reader["OrderItemID"]); }
+                catch (Exception ex) { item.CaseOrPallet = "ERROR at OrderItemID: " + ex.Message; return item; }
+
+                try { item.OrderID = Convert.ToInt32(reader["OrderID"]); }
+                catch (Exception ex) { item.CaseOrPallet = "ERROR at OrderID: " + ex.Message; return item; }
+
+                try { item.ProductID = Convert.ToInt32(reader["ProductID"]); }
+                catch (Exception ex) { item.CaseOrPallet = "ERROR at ProductID: " + ex.Message; return item; }
+
+                try { item.Quantity = Convert.ToInt32(reader["Quantity"]); }
+                catch (Exception ex) { item.CaseOrPallet = "ERROR at Quantity: " + ex.Message; return item; }
+
+                try { item.CaseOrPallet = reader["CaseOrPallet"]?.ToString(); }
+                catch (Exception ex) { item.CaseOrPallet = "ERROR at CaseOrPallet: " + ex.Message; return item; }
+
+                try { item.ProductName = reader["ProductName"]?.ToString(); }
+                catch (Exception ex) { item.ProductName = "ERROR at ProductName: " + ex.Message; return item; }
+
+                try { item.Deleted = Convert.ToInt32(reader["Deleted"]) == 1; }
+                catch (Exception ex) { item.CaseOrPallet = "ERROR at Deleted: " + ex.Message; return item; }
+
+                return item;
+            }
+           );
 
             return new OrderDataResponse
             {
                 Orders = orders,
-                Items = items
+                OrderItems = items
             };
         }
-
-
-        //public InsertResult InsertPalletLocation(PalletLocation info)
-        //{
-        //    List<ParmStruct> parms = new List<ParmStruct>()
-        //    {
-        //        new ParmStruct("@PalletLocationID", SqlDbType.Int, 0, info.PalletLocationID, ParameterDirection.Input),
-        //        new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
-        //        new ParmStruct("@LocationID", SqlDbType.Int, 0, info.LocationID, ParameterDirection.Input),
-        //        new ParmStruct("@ScanDateTime", SqlDbType.VarChar, 200, info.ScanDateTime, ParameterDirection.Input),
-        //        new ParmStruct("@DeleteFlag", SqlDbType.Bit, 0, info.DeleteFlag, ParameterDirection.Input),
-        //        new ParmStruct("@DeleteReason", SqlDbType.VarChar, 200, info.DeleteReason, ParameterDirection.Input)
-        //    };
-
-        //    try
-        //    {
-        //        int rowsAffected = db.SendData("spInsertAPIPalletLocation", parms);
-        //        return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
-        //    }
-        //    catch (SqlException ex)
-        //    {
-        //        if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
-        //            return InsertResult.AlreadyExists;
-        //        else
-        //            return InsertResult.OtherFailure;
-        //    }
-        //}
 
         public InsertResult InsertPalletLocation(PalletLocation info)
         {
@@ -495,6 +537,35 @@ namespace Repository
                     return InsertResult.OtherFailure;
             }
         }
+
+        public InsertResult InsertShippingInfo(ShippingRequest info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+    {
+        new ParmStruct("@OrderID", SqlDbType.Int, 0, info.OrderID, ParameterDirection.Input),
+        new ParmStruct("@PalletID", SqlDbType.Int, 0, info.PalletID, ParameterDirection.Input),
+        new ParmStruct("@CaseID", SqlDbType.Int, 0, info.CaseID, ParameterDirection.Input),
+        new ParmStruct("@ScannedDate", SqlDbType.DateTime, 0,
+            info.ScannedDate != null ? (object)info.ScannedDate : DBNull.Value,
+            ParameterDirection.Input),
+        new ParmStruct("@DeleteFlag", SqlDbType.Bit, 0, info.DeleteFlag, ParameterDirection.Input)
+    };
+
+            try
+            {
+                int rowsAffected = db.SendData("spAPIInsertOrUpdateShippin", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601)
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
+        }
+
+
 
         public bool ValidateUpload(int uploadID, int uploadedCount)
         {

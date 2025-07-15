@@ -89,6 +89,14 @@ namespace Service
             return result ?? new List<BatchTracking>(); // ensure not null
         }
 
+        public async Task<List<ProductionScan>> GetGetProductionByProduct(int ProductId)
+        {
+
+            var result = await repo.GetProductionByProduct(ProductId);
+
+            return result ?? new List<ProductionScan>(); // ensure not null
+        }
+
         public async Task<OrderDataResponse> GetShippingList()
         {
 
@@ -144,6 +152,10 @@ namespace Service
             return repo.InsertOrderItem(info);
         }
 
+        public InsertResult InsertShippingInfo(ShippingRequest info)
+        {
+            return repo.InsertShippingInfo(info);
+        }
         public bool ValidateUpload(int uploadID, int uploadedCount)
         {
             return repo.ValidateUpload(uploadID, uploadedCount);
