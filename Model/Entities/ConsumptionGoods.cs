@@ -13,10 +13,8 @@ namespace Model.Entities
         public int ProductID { get; set; }
         public string ProductName { get; set; }
         public string Unit { get; set; }
-        public decimal StandardAmt { get; set; }
-        public decimal UsedAmt { get; set; }
-        public decimal Yield { get; set; }
-        public decimal UsedCost { get; set; }
-        public DateTime DateTime { get; set; }
+        public decimal UnitQuantity { get; set; }
+        public DateTime ScannedDateTime { get; set; }
+        public string ReturnStatus { get; set; }
     }
 }
