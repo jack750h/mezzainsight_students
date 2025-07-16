@@ -192,12 +192,11 @@ namespace Repository
                 ProductID = Convert.ToInt32(row["ProductID"]),
                 ProductName = row["ProductName"].ToString(),
                 Unit = row["Unit"].ToString(),
-                StandardAmt = Convert.ToDecimal(row["StandardAmt"]),
-                UsedAmt = Convert.ToDecimal(row["UsedAmt"]),
-                Yield = Convert.ToDecimal(row["Yield"]),
-                UsedCost = Convert.ToDecimal(row["UsedCost"]),
-                DateTime = Convert.ToDateTime(row["DateTime"])
+                UnitQuantity = Convert.ToDecimal(row["UnitQuantity"]),
+                ScannedDateTime = Convert.ToDateTime(row["ScannedDateTime"]),
+                ReturnStatus = row["ReturnStatus"] != DBNull.Value ? (Convert.ToBoolean(row["ReturnStatus"]) ? "Returned" : "Not Returned") : "Not Returned"
             };
         }
     }
 }
+ 
