@@ -86,8 +86,8 @@ namespace Model
     public class ShippingRequest
     {
         public int OrderID { get; set; }
-        public int PalletID { get; set; }
-        public int CaseID { get; set; }
+        public string PalletID { get; set; }
+        public string CaseID { get; set; }
         public DateTime? ScannedDate { get; set; }
         public bool DeleteFlag { get; set; }
     }
