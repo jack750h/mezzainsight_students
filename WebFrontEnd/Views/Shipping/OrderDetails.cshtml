@@ -124,24 +124,26 @@
             var productName = $(this).data("product-name");
             console.log(orderItemID);
 
-            var formData = new FormData();
-            formData.append("orderItemID", orderItemID);
+            if (confirm(`Are you sure you want to delete Order Item #${orderItemID} - ${productName}?`)) {
+                var formData = new FormData();
+                formData.append("orderItemID", orderItemID);
 
-            $.ajax({
-                type: 'DELETE',
-                url: '@Url.Action("DeleteOrderItem", "Shipping")',
-                contentType: false,
-                processData: false,
-                cache: false,
-                data: formData,
-                success: function () {
-                    $(`#row-${orderItemID}`).remove();
-                },
-                error: function (response) {
-                    errorMessage(`Failed to delete Order Item #${orderItemID} - ${productName}.`);
-                    console.log(response);
-                }
-            });
+                $.ajax({
+                    type: 'DELETE',
+                    url: '@Url.Action("DeleteOrderItem", "Shipping")',
+                    contentType: false,
+                    processData: false,
+                    cache: false,
+                    data: formData,
+                    success: function () {
+                        $(`#row-${orderItemID}`).remove();
+                    },
+                    error: function (response) {
+                        errorMessage(`Failed to delete Order Item #${orderItemID} - ${productName}.`);
+                        console.log(response);
+                    }
+                });
+            }
         });
     })
 </script>

@@ -152,24 +152,26 @@
             var orderID = $(this).data("order-id");
             console.log(orderID);
 
-            var formData = new FormData();
-            formData.append("orderID", orderID);
+            if (confirm(`Are you sure you want to delete Order #${orderID}?`)) {
+                var formData = new FormData();
+                formData.append("orderID", orderID);
 
-            $.ajax({
-                type: 'DELETE',
-                url: '@Url.Action("DeleteOrder", "Shipping")',
-                contentType: false,
-                processData: false,
-                cache: false,
-                data: formData,
-                success: function () {
-                    $(`#row-${orderID}`).remove();
-                },
-                error: function (response) {
-                    errorMessage(`Failed to delete Order #${orderID}.`);
-                    console.log(response);
-                }
-            });
+                $.ajax({
+                    type: 'DELETE',
+                    url: '@Url.Action("DeleteOrder", "Shipping")',
+                    contentType: false,
+                    processData: false,
+                    cache: false,
+                    data: formData,
+                    success: function () {
+                        $(`#row-${orderID}`).remove();
+                    },
+                    error: function (response) {
+                        errorMessage(`Failed to delete Order #${orderID}.`);
+                        console.log(response);
+                    }
+                });
+            }
         });
     })
 </script>
