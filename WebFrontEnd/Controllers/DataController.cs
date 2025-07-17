@@ -456,7 +456,12 @@ namespace WebFrontEnd.Controllers
             }
             catch (Exception ex)
             {
-                return InternalServerError(ex);
+                return Content(HttpStatusCode.InternalServerError, new
+                {
+                    Message = ex.Message,
+                    Inner = ex.InnerException?.Message,
+                    StackTrace = ex.StackTrace
+                });
             }
         }
 

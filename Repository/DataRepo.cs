@@ -204,7 +204,9 @@ namespace Repository
                 { "@SignedOff", request.SignedOff }
             };
 
-            await DbHelper.ExecuteNonQueryAsync("spAPISyncBatchTracking", parameters);
+            //await DbHelper.ExecuteNonQueryAsync("spAPISyncBatchTracking", parameters);
+            var rowsAffected = await DbHelper.ExecuteNonQueryAsync("spAPISyncBatchTracking", parameters);
+            Console.WriteLine($"Rows affected: {rowsAffected}");
         }
 
 
@@ -285,7 +287,7 @@ namespace Repository
                 ["@Shipped"] = request.Shipped
             };
 
-            await DbHelper.ExecuteNonQueryAsync("spAPIUpdateProductionDynamic", parameters);
+            await DbHelper.ExecuteNonQueryAsync("spAPIUpdateProductionRecord", parameters);
         }
 
         public async Task<List<ProductionScan>> GetProductionByProduct(int productId)
@@ -543,8 +545,8 @@ namespace Repository
             List<ParmStruct> parms = new List<ParmStruct>()
     {
         new ParmStruct("@OrderID", SqlDbType.Int, 0, info.OrderID, ParameterDirection.Input),
-        new ParmStruct("@PalletID", SqlDbType.Int, 0, info.PalletID, ParameterDirection.Input),
-        new ParmStruct("@CaseID", SqlDbType.Int, 0, info.CaseID, ParameterDirection.Input),
+        new ParmStruct("@PalletID", SqlDbType.VarChar, 20, info.PalletID, ParameterDirection.Input),
+        new ParmStruct("@CaseID", SqlDbType.VarChar, 20, info.CaseID, ParameterDirection.Input),
         new ParmStruct("@ScannedDate", SqlDbType.DateTime, 0,
             info.ScannedDate != null ? (object)info.ScannedDate : DBNull.Value,
             ParameterDirection.Input),
@@ -553,7 +555,7 @@ namespace Repository
 
             try
             {
-                int rowsAffected = db.SendData("spAPIInsertOrUpdateShippin", parms);
+                int rowsAffected = db.SendData("spAPIInsertShipping", parms);
                 return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
             }
             catch (SqlException ex)
