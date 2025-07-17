@@ -130,7 +130,8 @@ namespace WebFrontEnd.Controllers
 
                 if (orderItem != null)
                 {
-                    ViewBag.Products = lookups.GetProducts().OrderBy(p => p.ProductName).ToList();
+                    // product is only finished good or by-product
+                    ViewBag.Products = lookups.GetProducts().Where(p => p.CategoryID == 2 || p.CategoryID == 3).OrderBy(p => p.ProductName).ToList();
 
                     return View(orderItem);
                 }
@@ -248,7 +249,7 @@ namespace WebFrontEnd.Controllers
 
             ViewBag.Order = order;
             ViewBag.CurrentOrderItems = service.GetOrderItemsList(order.OrderID);
-            ViewBag.Products = lookups.GetProducts();
+            ViewBag.Products = lookups.GetProducts().Where(p => p.CategoryID == 2 || p.CategoryID == 3).OrderBy(p => p.ProductName).ToList();
 
             return View(new OrderItemsList { OrderID = order.OrderID });
         }
@@ -266,7 +267,7 @@ namespace WebFrontEnd.Controllers
             }
 
             ViewBag.Order = order;
-            ViewBag.Products = lookups.GetProducts();
+            ViewBag.Products = lookups.GetProducts().Where(p => p.CategoryID == 2 || p.CategoryID == 3).OrderBy(p => p.ProductName).ToList();
 
             if (ModelState.IsValid)
             {

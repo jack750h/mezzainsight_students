@@ -53,7 +53,10 @@
                         {
                             <tr>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.BatchNumber)
+                                    <a href="@Url.Action("Details", "Batch", new { batchNumber = item.BatchNumber })"
+                                       class="sitecolor text-decoration-underline fw-bold">
+                                        @item.BatchNumber
+                                    </a>
                                 </td>
                                 <td>
                                     @Html.DisplayFor(modelItem => item.ProductName)
@@ -79,8 +82,8 @@
                                         <a href="@Url.Action("DocumentGoodsMovement", "Batch", new { batchNumber = item.BatchNumber })" class="btn btn-sm btn-sitecolor" title="Document Goods Movement">
                                             <i class="fas fa-file"></i>
                                         </a>
-                                        <a href="@Url.Action("Details", "Batch", new { batchNumber = item.BatchNumber })" class="btn btn-sm btn-dark" title="Batch Details">
-                                            <i class="fas fa-list"></i>
+                                        <a href="@Url.Action("Yield", "Batch", new { batchNumber = Convert.ToInt32(item.BatchNumber) })" class="btn btn-sm btn-dark" title="Yield Report">
+                                            <i class="fas fa-plus-minus"></i>
                                         </a>
                                         <button class="btn btn-sm btn-warning lock-batch-btn" title="@(!item.SignedOff ? "Lock" : "Unlock") Batch"
                                                 data-is-locked="@item.SignedOff"

@@ -444,6 +444,7 @@
     <Content Include="Views\Setup\ProductListReport.cshtml" />
     <Content Include="Views\Recipe\RecipeListReport.cshtml" />
     <Content Include="Views\Production\DeltaReport.cshtml" />
+    <Content Include="Views\Batch\Yield.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -530,6 +531,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Reports\DGMCombined.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\YieldReport.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

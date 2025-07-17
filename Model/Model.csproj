@@ -73,6 +73,7 @@
     <Compile Include="Entities\RecvRejects.cs" />
     <Compile Include="Entities\Shipping.cs" />
     <Compile Include="Entities\Supplier.cs" />
+    <Compile Include="Entities\YieldReportItem.cs" />
     <Compile Include="ModelHelpers.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ValidationError.cs" />

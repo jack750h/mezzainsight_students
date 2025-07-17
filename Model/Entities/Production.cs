@@ -44,6 +44,9 @@ namespace Model
 
         [Display(Name = "Device Name")]
         public string DeviceName { get; set; }
+
+        [Display(Name = "Employee Count")]
+        public int EmployeeCount { get; set; }
     }
 
     public class ProductionScan

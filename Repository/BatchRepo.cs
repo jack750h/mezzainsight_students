@@ -139,6 +139,25 @@ namespace Repository
             return goodsList;
         }
 
+        public List<YieldReportItem> GetYieldReportItems(int batchNumber)
+        {
+            List<YieldReportItem> items = new List<YieldReportItem>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("BatchNumber", SqlDbType.Int, 0, batchNumber, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetYieldReport", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                items.Add(PopulateYieldReportItem(row));
+            }
+
+            return items;
+        }
+
         private BatchInfo PopulateBatchInfo(DataRow row)
         {
             return new BatchInfo()
@@ -195,6 +214,23 @@ namespace Repository
                 UnitQuantity = Convert.ToDecimal(row["UnitQuantity"]),
                 ScannedDateTime = Convert.ToDateTime(row["ScannedDateTime"]),
                 ReturnStatus = row["ReturnStatus"] != DBNull.Value ? (Convert.ToBoolean(row["ReturnStatus"]) ? "Returned" : "Not Returned") : "Not Returned"
+            };
+        }
+
+        private static YieldReportItem PopulateYieldReportItem(DataRow row)
+        {
+            return new YieldReportItem()
+            {
+                BatchNumber = Convert.ToInt32(row["BatchNumber"]),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                RecipeName = row["RecipeName"].ToString(),
+                RecipeQty = Convert.ToInt32(row["RecipeQty"]),
+                GroupID = Convert.ToInt32(row["GroupID"]),
+                GroupName = row["GroupName"].ToString(),
+                AmountNeeded = Convert.ToDecimal(row["AmountNeeded"]),
+                AmountUsed = Convert.ToDecimal(row["AmountUsed"]),
+                Yield = Convert.ToDecimal(row["Yield"]),
+                Unit = row["Unit"].ToString()
             };
         }
     }

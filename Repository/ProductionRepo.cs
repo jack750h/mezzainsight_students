@@ -85,8 +85,8 @@ namespace Repository
                 NetWgt = Convert.ToDecimal(row["NetWgt"]),
                 RecDateTime = Convert.ToDateTime(row["RecDateTime"]),
                 DeviceID = Convert.ToInt32(row["DeviceID"]),
-                DeviceName = row["DeviceName"].ToString()
-
+                DeviceName = row["DeviceName"].ToString(),
+                EmployeeCount = Convert.ToInt32(row["EmployeeCount"])
             };
         }
 

@@ -106,7 +106,7 @@ namespace WebFrontEnd.Controllers
         {
             if (batchNumber == null || batchNumber == 0)
             {
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Index", "Batch");
             }
 
             ViewBag.BatchNumber = batchNumber.Value;
@@ -116,7 +116,7 @@ namespace WebFrontEnd.Controllers
 
             if (prodInfo == null || consInfo == null)
             {
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Index", "Batch");
             }
 
             ViewBag.ProdCount = prodInfo.Count;
@@ -137,6 +137,30 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
+        public ActionResult Yield(int? batchNumber)
+        {
+            if (batchNumber == null)
+            {
+                return RedirectToAction("Index", "Batch");
+            }
+
+            List<YieldReportItem> info = batchService.GetYieldReportItems(batchNumber.Value);
+
+            if (info == null)
+            {
+                return RedirectToAction("Index", "Batch");
+            }
+
+            ViewBag.Count = info.Count;
+            ViewBag.BatchNumber = batchNumber.Value;
+
+            var reportViewer = GenerateYieldReport(batchNumber.Value, info);
+
+            ViewBag.ReportViewer = reportViewer;
+
+            return View();
+        }
+
         private string GenerateBatchNumber()
         {
             DateTime date = DateTime.Now;
@@ -147,51 +171,6 @@ namespace WebFrontEnd.Controllers
             string batchNumber = $"{year}{dayOfYear:D3}9{count.ToString().PadLeft(3, '0')}";
 
             return batchNumber;
-        }
-
-        private ReportViewer GenerateProductionDGM(int batchNumber, List<ProductionGoods> info)
-        {
-            ReportViewer reportViewer = new ReportViewer
-            {
-                ID = "ProductionReportViewer",
-                ProcessingMode = ProcessingMode.Local,
-                AsyncRendering = false,
-                SizeToReportContent = true
-            };
-
-            Debug.WriteLine(info.Count);
-            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\DGMProduction.rdlc";
-            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ProductionList", info));
-            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
-            ReportParameter reportName = new ReportParameter("reportName", "Document Goods Movement");
-            ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());
-
-            reportViewer.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, batchNum });
-
-
-            return reportViewer;
-        }
-
-        private ReportViewer GenerateConsumptionDGM(int batchNumber, List<ConsumptionGoods> info)
-        {
-            ReportViewer reportViewer2 = new ReportViewer
-            {
-                ID = "ConsumptionReportViewer",
-                ProcessingMode = ProcessingMode.Local,
-                AsyncRendering = false,
-                SizeToReportContent = true
-            };
-
-            Debug.WriteLine(info.Count);
-            reportViewer2.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\DGMConsumption.rdlc";
-            reportViewer2.LocalReport.DataSources.Add(new ReportDataSource("ConsumptionList", info));
-            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
-            ReportParameter reportName = new ReportParameter("reportName", "Document Goods Movement");
-            ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());
-
-            reportViewer2.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, batchNum });
-
-            return reportViewer2;
         }
 
         private ReportViewer GenerateCombinedDGM(int batchNumber, List<ProductionGoods> productionInfo, List<ConsumptionGoods> consumptionInfo)
@@ -230,6 +209,27 @@ namespace WebFrontEnd.Controllers
                         break;
                 }
             };
+
+            return reportViewer;
+        }
+
+        private ReportViewer GenerateYieldReport(int batchNumber, List<YieldReportItem> info)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            Debug.WriteLine(info.Count);
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\YieldReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("YieldList", info));
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName", "YieldReport");
+            ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());
+
+            reportViewer.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, batchNum });
 
             return reportViewer;
         }

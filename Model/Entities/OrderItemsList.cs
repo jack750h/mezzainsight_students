@@ -18,9 +18,9 @@ namespace Model.Entities
         public int ProductID { get; set; }
         [DisplayName("Product Name")]
         public string ProductName { get; set; }
-        [Required(ErrorMessage = "Quantity is required.")]
+        [Required(ErrorMessage = "Case quantity is required.")]
         [Range(1, int.MaxValue)]
-        [DisplayName("Quantity")]
+        [DisplayName("Case Quantity")]
         public int? Quantity { get; set; }
         [DisplayName("Case or Pallet?")]
         public string CaseOrPallet { get; set; }

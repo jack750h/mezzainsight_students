@@ -57,5 +57,10 @@ namespace Service
         {
             return batchRepo.GetDGMConsumptionByBatch(batchNumber);
         }
+
+        public List<YieldReportItem> GetYieldReportItems(int batchNumber)
+        {
+            return batchRepo.GetYieldReportItems(batchNumber);
+        }
     }
 }
