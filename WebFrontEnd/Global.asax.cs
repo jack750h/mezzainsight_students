@@ -19,30 +19,30 @@ namespace WebFrontEnd
 
         protected void Application_Error()
         {
-            Exception exception = Server.GetLastError();
-            Server.ClearError();
+            //Exception exception = Server.GetLastError();
+            //Server.ClearError();
 
-            var httpException = exception as HttpException;
+            //var httpException = exception as HttpException;
 
-            if (httpException != null)
-            {
-                switch (httpException.GetHttpCode())
-                {
-                    case 404:
-                        Response.Redirect("~/Error/NotFound");
-                        break;
-                    case 500:
-                        Response.Redirect("~/Error/ServerError");
-                        break;
-                    default:
-                        Response.Redirect("~/Error/General");
-                        break;
-                }
-            }
-            else
-            {
-                Response.Redirect("~/Error/General");
-            }
+            //if (httpException != null)
+            //{
+            //    switch (httpException.GetHttpCode())
+            //    {
+            //        case 404:
+            //            Response.Redirect("~/Error/NotFound");
+            //            break;
+            //        case 500:
+            //            Response.Redirect("~/Error/ServerError");
+            //            break;
+            //        default:
+            //            Response.Redirect("~/Error/General");
+            //            break;
+            //    }
+            //}
+            //else
+            //{
+            //    Response.Redirect("~/Error/General");
+            //}
         }
     }
 }
