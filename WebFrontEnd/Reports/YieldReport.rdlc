@@ -823,7 +823,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>YieldList</DataSetName>
-            <Top>0.03528cm</Top>
+            <Top>0.10583cm</Top>
             <Left>0.00002cm</Left>
             <Height>1.2cm</Height>
             <Width>34.31333cm</Width>
@@ -834,13 +834,13 @@
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>0.75in</Height>
+        <Height>0.55208in</Height>
         <Style />
       </Body>
       <Width>13.50919in</Width>
       <Page>
         <PageHeader>
-          <Height>2.54cm</Height>
+          <Height>3.28083cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -947,6 +947,27 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
+                      <Value>Product :</Value>
+                      <Style>
+                        <FontSize>16pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                    <TextRun>
+                      <Value>=Parameters!recpName.Value</Value>
+                      <Style>
+                        <FontSize>16pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Center</TextAlign>
+                  </Style>
+                </Paragraph>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
                       <Value>Generated on: </Value>
                       <Style>
                         <FontSize>16pt</FontSize>
@@ -968,8 +989,7 @@
               </Paragraphs>
               <rd:DefaultName>Textbox32</rd:DefaultName>
               <Top>0.97923cm</Top>
-              <Left>0.00002cm</Left>
-              <Height>1.56077cm</Height>
+              <Height>2.3016cm</Height>
               <Width>34.31333cm</Width>
               <ZIndex>2</ZIndex>
               <Style>
@@ -1020,6 +1040,12 @@
       <AllowBlank>true</AllowBlank>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
+    <ReportParameter Name="recpName">
+      <DataType>String</DataType>
+      <Nullable>true</Nullable>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>ReportParameter1</Prompt>
+    </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
     <GridLayoutDefinition>
@@ -1040,6 +1066,11 @@
           <ColumnIndex>2</ColumnIndex>
           <RowIndex>0</RowIndex>
           <ParameterName>batchNum</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>3</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>recpName</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>

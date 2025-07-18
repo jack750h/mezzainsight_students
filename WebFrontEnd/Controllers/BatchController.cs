@@ -168,8 +168,9 @@ namespace WebFrontEnd.Controllers
 
             ViewBag.Count = info.Count;
             ViewBag.BatchNumber = batchNumber.Value;
+            ViewBag.ProdName = batchService.GetBatchProdName(ViewBag.BatchNumber);
 
-            var reportViewer = GenerateYieldReport(batchNumber.Value, info);
+            var reportViewer = GenerateYieldReport(batchNumber.Value, info, ViewBag.ProdName);
 
             ViewBag.ReportViewer = reportViewer;
 
@@ -228,7 +229,7 @@ namespace WebFrontEnd.Controllers
             return reportViewer;
         }
 
-        private ReportViewer GenerateYieldReport(int batchNumber, List<YieldReportItem> info)
+        private ReportViewer GenerateYieldReport(int batchNumber, List<YieldReportItem> info, string prodName)
         {
             ReportViewer reportViewer = new ReportViewer
             {
@@ -243,8 +244,9 @@ namespace WebFrontEnd.Controllers
             ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
             ReportParameter reportName = new ReportParameter("reportName", "YieldReport");
             ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());
+            ReportParameter recpName = new ReportParameter("recpName", prodName);
 
-            reportViewer.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, batchNum });
+            reportViewer.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, batchNum, recpName });
 
             return reportViewer;
         }

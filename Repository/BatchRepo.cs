@@ -112,6 +112,16 @@ namespace Repository
             return (int)db.GetValue("spGetBatchCountForDay");
         }
 
+        public string GetBatchProdName(int batchNumber)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@BatchNumber", SqlDbType.VarChar, 0, batchNumber, ParameterDirection.Input),
+            };
+            return (string)db.GetValue("spGetBatchName", parms);
+        }
+        
+
         public bool LockUnlockBatch(string batchNumber, bool lockUnlock)
         {
             List<ParmStruct> parms = new List<ParmStruct>

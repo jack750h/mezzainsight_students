@@ -67,5 +67,11 @@ namespace Service
         {
             return batchRepo.GetYieldReportItems(batchNumber);
         }
+
+        public string GetBatchProdName(int batchNumber)
+        {
+            return batchRepo.GetBatchProdName(batchNumber);
+        }
+        
     }
 }
