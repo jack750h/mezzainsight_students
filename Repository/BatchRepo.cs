@@ -68,21 +68,43 @@ namespace Repository
             return db.SendData("spCreateBatch", parms) > 0;
         }
 
-        public BatchInfo GetBatchDetails(string batchNumber)
+        public List<ShortFall> GetShortFalls(string batchNumber = null)
         {
+            List<ShortFall> shortFalls = new List<ShortFall>();
+
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("@BatchNumber", SqlDbType.VarChar, 0, batchNumber, ParameterDirection.Input)
+                new ParmStruct("@BatchNumber", SqlDbType.VarChar, 0, batchNumber, ParameterDirection.Input),
             };
 
-            DataTable dt = db.GetData("spGetBatchDetails", parms);
+            DataTable dt = db.GetData("spGetShortFalls", parms);
 
-            if (dt.Rows.Count > 0)
+            foreach (DataRow row in dt.Rows)
             {
-                return PopulateBatchInfo(dt.Rows[0]);
+                shortFalls.Add(PopulateShortFall(row));
             }
 
-            return null;
+            return shortFalls;
+        }
+
+        public List<ShortFall> GetShortFalls(DateTime? startDate = null, DateTime? endDate = null)
+        {
+            List<ShortFall> shortFalls = new List<ShortFall>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@StartDate", SqlDbType.Date, 0, startDate, ParameterDirection.Input),
+                new ParmStruct("@EndDate", SqlDbType.Date, 0, endDate, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetShortFalls", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                shortFalls.Add(PopulateShortFall(row));
+            }
+
+            return shortFalls;
         }
 
         public int GetBatchCountForDay()
@@ -156,6 +178,19 @@ namespace Repository
             }
 
             return items;
+        }
+
+        private ShortFall PopulateShortFall(DataRow row)
+        {
+            return new ShortFall()
+            {
+                GroupID = Convert.ToInt32(row["GroupID"]),
+                GroupName = row["GroupName"].ToString(),
+                TotalAmountNeeded = Convert.ToDecimal(row["TotalAmountNeeded"]),
+                Unit = row["Unit"].ToString(),
+                TotalInventory = Convert.ToDecimal(row["TotalInventory"]),
+                Difference = Convert.ToDecimal(row["Difference"])
+            };
         }
 
         private BatchInfo PopulateBatchInfo(DataRow row)

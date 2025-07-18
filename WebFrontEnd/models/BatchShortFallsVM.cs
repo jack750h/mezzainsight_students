@@ -7,7 +7,7 @@ using System.Web;
 
 namespace WebFrontEnd.Models
 {
-    public class BatchDetailsVM
+    public class BatchShortFallsVM
     {
         public BatchInfo Batch { get; set; }
         public List<BatchIngredientDTO> BatchIngredients { get; set; }

@@ -59,28 +59,43 @@ namespace WebFrontEnd.Controllers
             return View(batch);
         }
 
-        public ActionResult Details(string batchNumber)
+        public ActionResult BatchShortFalls(string batchNumber)
         {
             if (batchNumber == null)
             {
                 return RedirectToAction("Index");
             }
 
-            var batch = batchService.GetBatchDetails(batchNumber);
+            var batch = batchService.GetBatchList().FirstOrDefault(bl => bl.BatchNumber == batchNumber);
 
             if (batch != null)
             {
-                var vm = new BatchDetailsVM()
-                {
-                    Batch = batch,
-                    BatchIngredients = batchService.GetIngredientCounts(batch.ProductID.Value, batch.RecipeQty.Value)
-                };
+                ViewBag.BatchNumber = batchNumber;
+                ViewBag.ProductName = batch.ProductName;
+                ViewBag.RecipeQty = batch.RecipeQty;
 
-                return View(vm);
+                var shortFalls = batchService.GetShortFalls(batchNumber);
+
+                return View(shortFalls);
             }
 
             TempData["Error"] = "Failed to find batch.";
             return RedirectToAction("Index");
+        }
+
+        public ActionResult DateRangeShortFalls(DateTime? startDate, DateTime? endDate)
+        {
+            if (startDate != null || endDate != null)
+            {
+                ViewBag.StartDate = startDate;
+                ViewBag.EndDate = endDate;
+
+                var shortFalls = batchService.GetShortFalls(startDate, endDate);
+
+                return View(shortFalls);
+            }
+
+            return View();
         }
 
         [HttpPut]
@@ -88,7 +103,7 @@ namespace WebFrontEnd.Controllers
         {
             if (batchService.LockUnlockBatch(batchNumber, lockUnlock))
             {
-                var _batch = batchService.GetBatchDetails(batchNumber.ToString());
+                var _batch = batchService.GetBatchList().FirstOrDefault(b => b.BatchNumber == batchNumber);
                 return Json(_batch);
             }
 
