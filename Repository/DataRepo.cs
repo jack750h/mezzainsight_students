@@ -298,21 +298,22 @@ namespace Repository
 
                 reader => Task.FromResult(new ProductionScan
                 {
-                    SerialNo = reader["SerialNo"]?.ToString(),
-                    BatchNo = reader["BatchNo"]?.ToString(),
-                    ProductID = Convert.ToInt32(reader["ProductID"]),
+                    SerialNo = reader["SerialNo"]?.ToString() ?? string.Empty,
+                    BatchNo = reader["BatchNo"]?.ToString() ?? string.Empty,
+                    ProductID = reader["ProductID"] == DBNull.Value ? 0 : Convert.ToInt32(reader["ProductID"]),
                     PackDate = reader["PackDate"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(reader["PackDate"]),
                     BBD = reader["BBD"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(reader["BBD"]),
-                    GrossWgt = reader["GrossWgt"] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(reader["GrossWgt"]),
-                    TareWgt = reader["TareWgt"] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(reader["TareWgt"]),
-                    NetWgt = reader["NetWgt"] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(reader["NetWgt"]),
+                    GrossWgt = reader["GrossWgt"] == DBNull.Value ? 0m : Convert.ToDecimal(reader["GrossWgt"]),
+                    TareWgt = reader["TareWgt"] == DBNull.Value ? 0m : Convert.ToDecimal(reader["TareWgt"]),
+                    NetWgt = reader["NetWgt"] == DBNull.Value ? 0m : Convert.ToDecimal(reader["NetWgt"]),
                     RecDateTime = reader["RecDateTime"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(reader["RecDateTime"]),
                     InsDateTime = reader["InsDateTime"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(reader["InsDateTime"]),
-                    Deleted = Convert.ToBoolean(reader["Deleted"]),
-                    DeviceID = reader["DeviceID"]?.ToString(),
-                    PalletID = reader["PalletID"]?.ToString(),
-                    Shipped = Convert.ToBoolean(reader["Shipped"])
+                    Deleted = reader["Deleted"] == DBNull.Value ? false : Convert.ToBoolean(reader["Deleted"]),
+                    DeviceID = reader["DeviceID"]?.ToString() ?? string.Empty,
+                    PalletID = reader["PalletID"]?.ToString() ?? string.Empty,
+                    Shipped = reader["Shipped"] == DBNull.Value ? false : Convert.ToBoolean(reader["Shipped"])
                 }));
+
         }
 
 
