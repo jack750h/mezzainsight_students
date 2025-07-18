@@ -33,9 +33,14 @@ namespace Service
             return batchRepo.Create(batch);
         }
 
-        public BatchInfo GetBatchDetails(string batchNumber)
+        public List<ShortFall> GetShortFalls(string batchNumber = null)
         {
-            return batchRepo.GetBatchDetails(batchNumber);
+            return batchRepo.GetShortFalls(batchNumber);
+        }
+
+        public List<ShortFall> GetShortFalls(DateTime? startDate = null, DateTime? endDate = null)
+        {
+            return batchRepo.GetShortFalls(startDate, endDate);
         }
 
         public bool LockUnlockBatch(string batchNumber, bool lockUnlock)

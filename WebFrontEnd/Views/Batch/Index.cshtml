@@ -22,6 +22,12 @@
                         <i class="fa-solid fa-plus"></i><span class="d-none d-sm-inline-block ms-2">New</span>
                     </a>
                 </div>
+
+                <div>
+                    <a href="@Url.Action("DateRangeShortFalls")" class="btn btn-sitecolor" data-toggle="tooltip" title="Short Falls by Date Range">
+                        <i class="fa-solid fa-calendar"></i><span class="d-none d-sm-inline-block ms-2">Short Falls by Date Range</span>
+                    </a>
+                </div>
             </div>
 
             @if (Model.Count() > 0)
@@ -53,7 +59,7 @@
                         {
                             <tr>
                                 <td>
-                                    <a href="@Url.Action("Details", "Batch", new { batchNumber = item.BatchNumber })"
+                                    <a href="@Url.Action("BatchShortFalls", "Batch", new { batchNumber = item.BatchNumber })"
                                        class="sitecolor text-decoration-underline fw-bold">
                                         @item.BatchNumber
                                     </a>

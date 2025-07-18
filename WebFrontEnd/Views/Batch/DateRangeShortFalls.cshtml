@@ -1,0 +1,115 @@
+﻿@model List<Model.Entities.ShortFall>
+@{
+    ViewBag.Title = "Short Falls - Date Range";
+}
+
+
+<div class="container-fluid mt-2">
+    <div class="card">
+        <div class="card-body">
+            <a href="@Url.Action("Index", "Batch")" class="btn btn-secondary mb-3" data-toggle="tooltip" title="Go Back">
+                <i class="fa-solid fa-arrow-left"></i><span class="d-none d-sm-inline-block ms-2">Go Back</span>
+            </a>
+
+            <h2 class="text-center">
+                <i class="fa-solid fa-list sitecolor me-2"></i><b>Short Falls - Date Range</b>
+            </h2>
+            @if (ViewBag.StartDate != null || ViewBag.EndDate != null)
+            {
+                <h4 class="text-center">
+                    <span class="fw-bold">
+                        <span class="sitecolor">@(ViewBag.StartDate != null ? ViewBag.StartDate.ToString("yyyy-MM-dd") : "")</span> - <span class="sitecolor">@(ViewBag.EndDate != null ? ViewBag.EndDate.ToString("yyyy-MM-dd") : "")</span>
+                    </span>
+                </h4>
+            }
+            <br />
+
+            <form method="get">
+                <div class="row gap-2 justify-content-center">
+                    <div class="col-12 col-md mb-2">
+                        @Html.Label("Start Date", htmlAttributes: new { @class = "control-label" })
+                        <input type="date" name="startDate" class="form-control" value="@(ViewBag.StartDate != null ? ViewBag.StartDate.ToString("yyyy-MM-dd") : "")" />
+                    </div>
+                    <div class="col-12 col-md mb-2">
+                        @Html.Label("End Date", htmlAttributes: new { @class = "control-label" })
+                        <input type="date" name="endDate" class="form-control" value="@(ViewBag.EndDate != null ? ViewBag.EndDate.ToString("yyyy-MM-dd") : "")" />
+                    </div>
+                </div>
+
+                <div class="mx-auto w-50">
+                    <button type="submit" class="btn btn-sitecolor w-100">
+                        <i class="fa-solid fa-magnifying-glass me-2"></i>Search
+                    </button>
+                </div>
+            </form>
+
+            @if (Model != null && Model.Count > 0)
+            {
+                <div style="max-height: 62vh;" class="overflow-scroll mt-4">
+                    <table class="table">
+                        <thead class="sticky-top">
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model[0].GroupID)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model[0].GroupName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model[0].TotalAmountNeeded)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model[0].Unit)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model[0].TotalInventory)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model[0].Difference)
+                                </th>
+                                <th style="position: sticky; right: 0;"></th>
+                            </tr>
+                        </thead>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.GroupID)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.GroupName)
+                                </td>
+                                <td>
+                                    @item.TotalAmountNeeded.ToString("0.####")
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Unit)
+                                </td>
+                                <td>
+                                    @item.TotalInventory.ToString("0.####")
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-danger"
+                                          data-toggle="tooltip"
+                                          title="You need @(Math.Abs(item.Difference)) more @item.Unit of @item.GroupName to create this batch.">
+                                        @item.Difference.ToString("0.####")
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+            }
+            @*else
+        {
+            @if (ViewBag.StartDate != null || ViewBag.StartDate != null)
+            {
+                <div class="alert alert-primary">
+                    No ingredients found for this date range.
+                </div>
+            }
+        }*@
+        </div>
+    </div>
+</div>

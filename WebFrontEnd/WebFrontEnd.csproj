@@ -354,7 +354,7 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Models\BatchDetailsVM.cs" />
+    <Compile Include="Models\BatchShortFallsVM.cs" />
     <Compile Include="Models\CategoryListVM.cs" />
     <Compile Include="Models\ClientListVM.cs" />
     <Compile Include="Models\DeltaReportSearchVM.cs" />
@@ -436,7 +436,7 @@
     <Content Include="Views\Error\ServerError.cshtml" />
     <Content Include="Views\Batch\Index.cshtml" />
     <Content Include="Views\Batch\Create.cshtml" />
-    <Content Include="Views\Batch\Details.cshtml" />
+    <Content Include="Views\Batch\BatchShortFalls.cshtml" />
     <Content Include="Views\Shipping\CreateOrder.cshtml" />
     <Content Include="Views\Shipping\OrderDetails.cshtml" />
     <Content Include="Views\Batch\DocumentGoodsMovement.cshtml" />
@@ -445,6 +445,7 @@
     <Content Include="Views\Recipe\RecipeListReport.cshtml" />
     <Content Include="Views\Production\DeltaReport.cshtml" />
     <Content Include="Views\Batch\Yield.cshtml" />
+    <Content Include="Views\Batch\DateRangeShortFalls.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
