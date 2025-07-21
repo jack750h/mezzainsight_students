@@ -48,6 +48,11 @@ namespace Service
             return batchRepo.LockUnlockBatch(batchNumber, lockUnlock);
         }
 
+        public bool LoadAllBatches()
+        {
+            return batchRepo.LoadAllBatches();
+        }
+
         public int GetBatchCountForDay()
         {
             return batchRepo.GetBatchCountForDay();
