@@ -133,6 +133,11 @@ namespace Repository
             return db.SendData("spLockUnlockBatch", parms) > 0;
         }
 
+        public bool LoadAllBatches()
+        {
+            return db.SendData("adv_LoadBatchTrackingToAllDevice") > 0;
+        }
+
         public List<ProductionGoods> GetDGMProductionByBatch(int batchNumber)
         {
             List<ProductionGoods> goodsList = new List<ProductionGoods>();

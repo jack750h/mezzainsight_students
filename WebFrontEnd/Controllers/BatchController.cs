@@ -177,6 +177,14 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
+        public ActionResult LoadAllBatches()
+        {
+            batchService.LoadAllBatches();
+
+            TempData["Success"] = "All batches loaded successfully.";
+            return RedirectToAction("Index");
+        }
+
         private string GenerateBatchNumber()
         {
             DateTime date = DateTime.Now;
