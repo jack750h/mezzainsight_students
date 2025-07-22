@@ -17,6 +17,7 @@ namespace Model.Entities
         public string ProductName { get; set; }
         public string PackDate { get; set; }
         public string OldestBBD { get; set; }
+        public string Unit { get; set; }
         public decimal TotalNetWeight { get; set; }
     }
 }
