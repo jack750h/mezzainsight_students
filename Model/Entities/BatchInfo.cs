@@ -22,6 +22,8 @@ namespace Model.Entities
         [DisplayName("Quantity")]
         public int? RecipeQty { get; set; }
 
+        [Required]
+        [FutureOrPresentDate]
         public DateTime PickDate { get; set; }
 
         //[Required]

@@ -4,7 +4,7 @@ using System.Globalization;
 
 namespace Model
 {
-    public class FutureDateAttribute : ValidationAttribute
+    public class FutureOrPresentDateAttribute : ValidationAttribute
     {
         public override bool IsValid(object value)
         {
