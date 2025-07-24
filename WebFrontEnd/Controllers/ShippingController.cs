@@ -9,6 +9,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Web;
+using System.Web.Http.Routing.Constraints;
 using System.Web.Mvc;
 using System.Web.Services.Description;
 using System.Windows.Controls;
@@ -80,7 +81,7 @@ namespace WebFrontEnd.Controllers
             }
 
             ViewBag.Count = info.Count;
-            ViewBag.ReportViewer = GenerateShippingReport(info);
+            ViewBag.ReportViewer = GenerateShippingReport(info, vm.StartDate, vm.EndDate);
 
             return View("ShippingReport", new ShippingReportSearchVM());
         }
@@ -185,7 +186,7 @@ namespace WebFrontEnd.Controllers
         //    return Json(clients, JsonRequestBehavior.AllowGet);
         //}
 
-        private ReportViewer GenerateShippingReport(List<Shipping> info)
+        private ReportViewer GenerateShippingReport(List<Shipping> info, DateTime? startDate, DateTime? endDate)
         {
             ReportViewer reportViewer = new ReportViewer
             {
@@ -197,7 +198,9 @@ namespace WebFrontEnd.Controllers
             Debug.WriteLine(info.Count);
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ShippingReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ShippingItems", info));
-            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+
+            ReportParameter genDateTime = new ReportParameter("genDateTime", $"{(startDate != null ? startDate.Value.ToString("dddd, MMMM dd, yyyy") : "Start")} to {(endDate != null ? endDate.Value.ToString("dddd, MMMM dd, yyyy") : _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"))}");
+
             ReportParameter reportName = new ReportParameter("reportName", "Scanned Shipping Order Items");
             reportViewer.LocalReport.SetParameters(genDateTime);
             reportViewer.LocalReport.SetParameters(reportName);

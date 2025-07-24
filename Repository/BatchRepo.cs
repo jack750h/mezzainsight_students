@@ -204,7 +204,7 @@ namespace Repository
                 TotalAmountNeeded = Convert.ToDecimal(row["TotalAmountNeeded"]),
                 Unit = row["Unit"].ToString(),
                 TotalInventory = Convert.ToDecimal(row["TotalInventory"]),
-                Difference = Convert.ToDecimal(row["Difference"])
+                Difference = Convert.ToDecimal(row["TotalInventory"]) - Convert.ToDecimal(row["TotalAmountNeeded"])
             };
         }
 

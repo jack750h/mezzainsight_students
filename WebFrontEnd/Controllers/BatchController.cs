@@ -74,7 +74,7 @@ namespace WebFrontEnd.Controllers
                 ViewBag.ProductName = batch.ProductName;
                 ViewBag.RecipeQty = batch.RecipeQty;
 
-                var shortFalls = batchService.GetShortFalls(batchNumber);
+                var shortFalls = batchService.GetShortFalls(batchNumber).Where(b => b.Difference < 0 && b.TotalInventory != -1).ToList();
 
                 return View(shortFalls);
             }

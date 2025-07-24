@@ -65,14 +65,35 @@
                                     @Html.DisplayFor(modelItem => item.Unit)
                                 </td>
                                 <td>
-                                    @item.TotalInventory.ToString("0.####")
+                                    @if (item.TotalInventory != -1)
+                                    {
+                                        @item.TotalInventory.ToString("0.####")
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-solid fa-infinity"></i>
+                                    }
                                 </td>
                                 <td>
-                                    <span class="fw-bold text-danger"
-                                          data-toggle="tooltip"
-                                          title="You need @(Math.Abs(item.Difference)) more @item.Unit of @item.GroupName to create this batch.">
-                                        @item.Difference.ToString("0.####")
-                                    </span>
+                                    @if (item.TotalInventory != -1)
+                                    {
+                                        if (item.Difference < 0)
+                                        {
+                                            <span class="fw-bold text-danger"
+                                                  data-toggle="tooltip"
+                                                  title="You need @(Math.Abs(item.Difference).ToString("F2")) more @item.Unit of @item.GroupName to create this batch.">
+                                                @item.Difference.ToString("0.####")
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="fw-bold"
+                                                  data-toggle="tooltip"
+                                                  title="You have enough @item.GroupName for this batch!">
+                                                @item.Difference.ToString("0.####")
+                                            </span>
+                                        }
+                                    }
                                 </td>
                             </tr>
                         }
@@ -82,7 +103,7 @@
             else
             {
                 <div class="alert alert-primary">
-                    No ingredients found for this batch.
+                    No short falls found for this batch.
                 </div>
             }
 
