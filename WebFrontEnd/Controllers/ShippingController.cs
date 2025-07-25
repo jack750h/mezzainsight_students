@@ -186,6 +186,29 @@ namespace WebFrontEnd.Controllers
         //    return Json(clients, JsonRequestBehavior.AllowGet);
         //}
 
+        //private ReportViewer GenerateShippingReport(List<Shipping> info, DateTime? startDate, DateTime? endDate)
+        //{
+        //    ReportViewer reportViewer = new ReportViewer
+        //    {
+        //        ProcessingMode = ProcessingMode.Local,
+        //        AsyncRendering = false,
+        //        SizeToReportContent = true
+        //    };
+
+        //    Debug.WriteLine(info.Count);
+        //    reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ShippingReport.rdlc";
+        //    reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ShippingItems", info));
+
+        //    ReportParameter genDateTime = new ReportParameter("genDateTime", $"{(startDate != null ? startDate.Value.ToString("dddd, MMMM dd, yyyy") : "")} - {(endDate != null ? endDate.Value.ToString("dddd, MMMM dd, yyyy") : _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"))}");
+
+
+        //    //ReportParameter reportName = new ReportParameter("reportName", "Scanned Shipping Order Items");
+        //    reportViewer.LocalReport.SetParameters(genDateTime);
+        //    //reportViewer.LocalReport.SetParameters(reportName);
+
+        //    return reportViewer;
+        //}
+
         private ReportViewer GenerateShippingReport(List<Shipping> info, DateTime? startDate, DateTime? endDate)
         {
             ReportViewer reportViewer = new ReportViewer
@@ -199,14 +222,30 @@ namespace WebFrontEnd.Controllers
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ShippingReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ShippingItems", info));
 
-            ReportParameter genDateTime = new ReportParameter("genDateTime", $"{(startDate != null ? startDate.Value.ToString("dddd, MMMM dd, yyyy") : "Start")} to {(endDate != null ? endDate.Value.ToString("dddd, MMMM dd, yyyy") : _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"))}");
+            // Format logic
+            string displayDate;
+            var now = _timeProvider.NowInAtlantic();
 
-            ReportParameter reportName = new ReportParameter("reportName", "Scanned Shipping Order Items");
+            if (startDate.HasValue && endDate.HasValue && startDate.Value.Date != endDate.Value.Date)
+            {
+                displayDate = $"{startDate.Value:dddd, MMMM dd, yyyy} - {endDate.Value:dddd, MMMM dd, yyyy}";
+            }
+            else if (startDate.HasValue)
+            {
+                displayDate = $"{startDate.Value:dddd, MMMM dd, yyyy}";
+            }
+            else
+            {
+                displayDate = now.ToString("dddd, MMMM dd, yyyy");
+            }
+
+            // Set parameter
+            ReportParameter genDateTime = new ReportParameter("genDateTime", displayDate);
             reportViewer.LocalReport.SetParameters(genDateTime);
-            reportViewer.LocalReport.SetParameters(reportName);
 
             return reportViewer;
         }
+
 
         public ActionResult CreateOrder()
         {
