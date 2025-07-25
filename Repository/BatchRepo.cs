@@ -263,7 +263,8 @@ namespace Repository
                 Unit = row["Unit"].ToString(),
                 UnitQuantity = Convert.ToDecimal(row["UnitQuantity"]),
                 ScannedDateTime = Convert.ToDateTime(row["ScannedDateTime"]),
-                ReturnStatus = row["ReturnStatus"] != DBNull.Value ? (Convert.ToBoolean(row["ReturnStatus"]) ? "Returned" : "Not Returned") : "Not Returned"
+                ReturnStatus = row["ReturnStatus"] != DBNull.Value ? (Convert.ToBoolean(row["ReturnStatus"]) ? "Returned" : "Not Returned") : "Not Returned",
+                SupplierLot = row["SupLot"].ToString()
             };
         }
 

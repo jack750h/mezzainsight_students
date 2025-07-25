@@ -16,5 +16,7 @@ namespace Model.Entities
         public decimal UnitQuantity { get; set; }
         public DateTime ScannedDateTime { get; set; }
         public string ReturnStatus { get; set; }
+
+        public string SupplierLot { get; set; }
     }
 }
