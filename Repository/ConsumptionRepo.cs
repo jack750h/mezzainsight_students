@@ -53,7 +53,8 @@ namespace Repository
                 UnitQuantity = row["UnitQuantity"].ToString(),
                 Unit = Convert.ToInt32(row["Unit"]),
                 UnitName = row["UnitName"].ToString(),
-                DateTime = row["DateTime"].ToString()
+                DateTime = row["DateTime"].ToString(),
+                RecvLotNo = row["RecvLotNo"].ToString()
             };
         }
     }

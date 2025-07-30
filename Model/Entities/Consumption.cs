@@ -27,5 +27,7 @@ namespace Model
         public string DateTime { get; set; }
 
         public Boolean ReturnStatus { get; set; }
+
+        public string RecvLotNo { get; set; }
     }
 }
