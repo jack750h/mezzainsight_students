@@ -56,6 +56,33 @@ namespace Model
         public string SupLotNo { get; set; }
     }
 
+    public class ScannerPallet
+    {
+        public string PalletNumber { get; set; }
+        public string LotNumber { get; set; }
+        public int? SupplierID { get; set; }
+        public int? ProductID { get; set; }
+        public int? CaseQuantity { get; set; }
+        public int? RemainingCaseQuantity { get; set; }
+        public int? UnitsPerCase { get; set; }
+        public decimal? UnitQuantity { get; set; }
+        public decimal? RemainingUnitQuantity { get; set; }
+        public decimal? GrossWeight { get; set; }
+        public decimal? TareWeight { get; set; }
+        public decimal? NetWeight { get; set; }
+        public decimal? RemainingNetWeight { get; set; }
+        public string Unit { get; set; }
+        public string PalletStatus { get; set; }
+        public DateTime? RecordDateTime { get; set; }
+        public DateTime? InsertDateTime { get; set; }
+        public int? DeviceID { get; set; }
+        public string PONumber { get; set; }
+        public string SupLot { get; set; }
+        public DateTime? SupBBD { get; set; }
+        public decimal? TrailerTemp { get; set; }
+    }
+
+
     public class PalletLocation
     {
         [Display(Name = "Pallet Location ID")]

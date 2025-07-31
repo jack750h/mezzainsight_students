@@ -37,7 +37,7 @@ namespace Service
             return repo.GetRecipeIngredients();
         }
 
-        public List<Pallet> GetPallets()
+        public List<ScannerPallet> GetPallets()
         {
             return repo.GetPallets();
         }

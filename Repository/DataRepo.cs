@@ -70,15 +70,15 @@ namespace Repository
             return info;
         }
 
-        public List<Pallet> GetPallets()
+        public List<ScannerPallet> GetPallets()
         {
-            List<Pallet> info = new List<Pallet>();
+            List<ScannerPallet> info = new List<ScannerPallet>();
 
             DataTable dt = db.GetData("spGetAPIPallets");
 
             foreach (DataRow row in dt.Rows)
             {
-                info.Add(PopulatePalletObj(row));
+                info.Add(PopulateScanPalletObj(row));
             }
 
             return info;
@@ -627,6 +627,36 @@ namespace Repository
                 SupBBD = row["SupBBD"].ToString()
             };
         }
+
+        private static ScannerPallet PopulateScanPalletObj(DataRow row)
+        {
+            return new ScannerPallet
+            {
+                PalletNumber = row["PalletNumber"].ToString(),
+                LotNumber = row["LotNumber"].ToString(),
+                SupplierID = row["SupplierID"] != DBNull.Value ? Convert.ToInt32(row["SupplierID"]) : (int?)null,
+                ProductID = row["ProductID"] != DBNull.Value ? Convert.ToInt32(row["ProductID"]) : (int?)null,
+                CaseQuantity = row["CaseQuantity"] != DBNull.Value ? Convert.ToInt32(row["CaseQuantity"]) : (int?)null,
+                RemainingCaseQuantity = row.Table.Columns.Contains("RemainingCaseQuantity") && row["RemainingCaseQuantity"] != DBNull.Value ? Convert.ToInt32(row["RemainingCaseQuantity"]) : (int?)null,
+                UnitsPerCase = row["UnitsPerCase"] != DBNull.Value ? Convert.ToInt32(row["UnitsPerCase"]) : (int?)null,
+                UnitQuantity = row["UnitQuantity"] != DBNull.Value ? Convert.ToDecimal(row["UnitQuantity"]) : (decimal?)null,
+                RemainingUnitQuantity = row.Table.Columns.Contains("RemainingUnitQuantity") && row["RemainingUnitQuantity"] != DBNull.Value ? Convert.ToDecimal(row["RemainingUnitQuantity"]) : (decimal?)null,
+                GrossWeight = row["GrossWeight"] != DBNull.Value ? Convert.ToDecimal(row["GrossWeight"]) : (decimal?)null,
+                TareWeight = row["TareWeight"] != DBNull.Value ? Convert.ToDecimal(row["TareWeight"]) : (decimal?)null,
+                NetWeight = row["NetWeight"] != DBNull.Value ? Convert.ToDecimal(row["NetWeight"]) : (decimal?)null,
+                RemainingNetWeight = row.Table.Columns.Contains("RemainingNetWeight") && row["RemainingNetWeight"] != DBNull.Value ? Convert.ToDecimal(row["RemainingNetWeight"]) : (decimal?)null,
+                Unit = row["Unit"].ToString(),
+                PalletStatus = row["PalletStatus"].ToString(),
+                RecordDateTime = row["RecordDateTime"] != DBNull.Value ? Convert.ToDateTime(row["RecordDateTime"]) : (DateTime?)null,
+                InsertDateTime = row["InsertDateTime"] != DBNull.Value ? Convert.ToDateTime(row["InsertDateTime"]) : (DateTime?)null,
+                DeviceID = row["DeviceID"] != DBNull.Value ? Convert.ToInt32(row["DeviceID"]) : (int?)null,
+                PONumber = row["PONumber"].ToString(),
+                SupLot = row["SupLot"].ToString(),
+                SupBBD = row["SupBBD"] != DBNull.Value ? Convert.ToDateTime(row["SupBBD"]) : (DateTime?)null,
+                TrailerTemp = row["TrailerTemp"] != DBNull.Value ? Convert.ToDecimal(row["TrailerTemp"]) : (decimal?)null
+            };
+        }
+
 
         private static Client PopulateClientObj(DataRow row)
         {
