@@ -53,6 +53,14 @@
           <DataField>DateTime</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
+        <Field Name="ReturnStatus">
+          <DataField>ReturnStatus</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="RecvLotNo">
+          <DataField>RecvLotNo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>Service</rd:DataSetName>
@@ -298,14 +306,14 @@
                               <TablixHeader>
                                 <Size>2.5cm</Size>
                                 <CellContents>
-                                  <Textbox Name="Textbox65">
+                                  <Textbox Name="Textbox1">
                                     <CanGrow>true</CanGrow>
                                     <KeepTogether>true</KeepTogether>
                                     <Paragraphs>
                                       <Paragraph>
                                         <TextRuns>
                                           <TextRun>
-                                            <Value>Unit Quantity</Value>
+                                            <Value>Recv Lot </Value>
                                             <Style>
                                               <FontSize>12pt</FontSize>
                                               <FontWeight>Bold</FontWeight>
@@ -318,7 +326,7 @@
                                         </Style>
                                       </Paragraph>
                                     </Paragraphs>
-                                    <rd:DefaultName>Textbox65</rd:DefaultName>
+                                    <rd:DefaultName>Textbox1</rd:DefaultName>
                                     <Style>
                                       <Border>
                                         <Color>LightGrey</Color>
@@ -337,16 +345,16 @@
                               <TablixMembers>
                                 <TablixMember>
                                   <TablixHeader>
-                                    <Size>2.87042cm</Size>
+                                    <Size>2.5cm</Size>
                                     <CellContents>
-                                      <Textbox Name="Textbox67">
+                                      <Textbox Name="Textbox65">
                                         <CanGrow>true</CanGrow>
                                         <KeepTogether>true</KeepTogether>
                                         <Paragraphs>
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value>Unit</Value>
+                                                <Value>Unit Quantity</Value>
                                                 <Style>
                                                   <FontSize>12pt</FontSize>
                                                   <FontWeight>Bold</FontWeight>
@@ -359,7 +367,7 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <rd:DefaultName>Textbox67</rd:DefaultName>
+                                        <rd:DefaultName>Textbox65</rd:DefaultName>
                                         <Style>
                                           <Border>
                                             <Color>LightGrey</Color>
@@ -378,16 +386,16 @@
                                   <TablixMembers>
                                     <TablixMember>
                                       <TablixHeader>
-                                        <Size>3.70354cm</Size>
+                                        <Size>2.87042cm</Size>
                                         <CellContents>
-                                          <Textbox Name="Textbox69">
+                                          <Textbox Name="Textbox67">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>Date Time</Value>
+                                                    <Value>Unit</Value>
                                                     <Style>
                                                       <FontSize>12pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -400,7 +408,7 @@
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Textbox69</rd:DefaultName>
+                                            <rd:DefaultName>Textbox67</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Color>LightGrey</Color>
@@ -417,7 +425,50 @@
                                         </CellContents>
                                       </TablixHeader>
                                       <TablixMembers>
-                                        <TablixMember />
+                                        <TablixMember>
+                                          <TablixHeader>
+                                            <Size>3.70354cm</Size>
+                                            <CellContents>
+                                              <Textbox Name="Textbox69">
+                                                <CanGrow>true</CanGrow>
+                                                <KeepTogether>true</KeepTogether>
+                                                <Paragraphs>
+                                                  <Paragraph>
+                                                    <TextRuns>
+                                                      <TextRun>
+                                                        <Value>Date Time</Value>
+                                                        <Style>
+                                                          <FontSize>12pt</FontSize>
+                                                          <FontWeight>Bold</FontWeight>
+                                                          <Color>White</Color>
+                                                        </Style>
+                                                      </TextRun>
+                                                    </TextRuns>
+                                                    <Style>
+                                                      <TextAlign>Center</TextAlign>
+                                                    </Style>
+                                                  </Paragraph>
+                                                </Paragraphs>
+                                                <rd:DefaultName>Textbox69</rd:DefaultName>
+                                                <Style>
+                                                  <Border>
+                                                    <Color>LightGrey</Color>
+                                                    <Style>Solid</Style>
+                                                  </Border>
+                                                  <BackgroundColor>#4e2447</BackgroundColor>
+                                                  <VerticalAlign>Middle</VerticalAlign>
+                                                  <PaddingLeft>2pt</PaddingLeft>
+                                                  <PaddingRight>2pt</PaddingRight>
+                                                  <PaddingTop>2pt</PaddingTop>
+                                                  <PaddingBottom>2pt</PaddingBottom>
+                                                </Style>
+                                              </Textbox>
+                                            </CellContents>
+                                          </TablixHeader>
+                                          <TablixMembers>
+                                            <TablixMember />
+                                          </TablixMembers>
+                                        </TablixMember>
                                       </TablixMembers>
                                     </TablixMember>
                                   </TablixMembers>
@@ -582,27 +633,27 @@
                               </TablixHeader>
                               <TablixMembers>
                                 <TablixMember>
-                                  <Group Name="UnitQuantity">
+                                  <Group Name="RecvLotNo">
                                     <GroupExpressions>
-                                      <GroupExpression>=Fields!UnitQuantity.Value</GroupExpression>
+                                      <GroupExpression>=Fields!RecvLotNo.Value</GroupExpression>
                                     </GroupExpressions>
                                   </Group>
                                   <SortExpressions>
                                     <SortExpression>
-                                      <Value>=Fields!UnitQuantity.Value</Value>
+                                      <Value>=Fields!RecvLotNo.Value</Value>
                                     </SortExpression>
                                   </SortExpressions>
                                   <TablixHeader>
                                     <Size>2.5cm</Size>
                                     <CellContents>
-                                      <Textbox Name="UnitQuantity">
+                                      <Textbox Name="RecvLotNo">
                                         <CanGrow>true</CanGrow>
                                         <KeepTogether>true</KeepTogether>
                                         <Paragraphs>
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value>=Fields!UnitQuantity.Value</Value>
+                                                <Value>=Fields!RecvLotNo.Value</Value>
                                                 <Style>
                                                   <FontSize>12pt</FontSize>
                                                 </Style>
@@ -613,7 +664,7 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <rd:DefaultName>UnitQuantity</rd:DefaultName>
+                                        <rd:DefaultName>RecvLotNo</rd:DefaultName>
                                         <Style>
                                           <Border>
                                             <Color>LightGrey</Color>
@@ -630,27 +681,27 @@
                                   </TablixHeader>
                                   <TablixMembers>
                                     <TablixMember>
-                                      <Group Name="UnitName">
+                                      <Group Name="UnitQuantity">
                                         <GroupExpressions>
-                                          <GroupExpression>=Fields!UnitName.Value</GroupExpression>
+                                          <GroupExpression>=Fields!UnitQuantity.Value</GroupExpression>
                                         </GroupExpressions>
                                       </Group>
                                       <SortExpressions>
                                         <SortExpression>
-                                          <Value>=Fields!UnitName.Value</Value>
+                                          <Value>=Fields!UnitQuantity.Value</Value>
                                         </SortExpression>
                                       </SortExpressions>
                                       <TablixHeader>
-                                        <Size>2.87042cm</Size>
+                                        <Size>2.5cm</Size>
                                         <CellContents>
-                                          <Textbox Name="UnitName">
+                                          <Textbox Name="UnitQuantity">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!UnitName.Value</Value>
+                                                    <Value>=Fields!UnitQuantity.Value</Value>
                                                     <Style>
                                                       <FontSize>12pt</FontSize>
                                                     </Style>
@@ -661,7 +712,7 @@
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>UnitName</rd:DefaultName>
+                                            <rd:DefaultName>UnitQuantity</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Color>LightGrey</Color>
@@ -678,27 +729,27 @@
                                       </TablixHeader>
                                       <TablixMembers>
                                         <TablixMember>
-                                          <Group Name="DateTime">
+                                          <Group Name="UnitName">
                                             <GroupExpressions>
-                                              <GroupExpression>=Fields!DateTime.Value</GroupExpression>
+                                              <GroupExpression>=Fields!UnitName.Value</GroupExpression>
                                             </GroupExpressions>
                                           </Group>
                                           <SortExpressions>
                                             <SortExpression>
-                                              <Value>=Fields!DateTime.Value</Value>
+                                              <Value>=Fields!UnitName.Value</Value>
                                             </SortExpression>
                                           </SortExpressions>
                                           <TablixHeader>
-                                            <Size>3.70354cm</Size>
+                                            <Size>2.87042cm</Size>
                                             <CellContents>
-                                              <Textbox Name="DateTime">
+                                              <Textbox Name="UnitName">
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value>=Fields!DateTime.Value</Value>
+                                                        <Value>=Fields!UnitName.Value</Value>
                                                         <Style>
                                                           <FontSize>12pt</FontSize>
                                                         </Style>
@@ -709,7 +760,7 @@
                                                     </Style>
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>DateTime</rd:DefaultName>
+                                                <rd:DefaultName>UnitName</rd:DefaultName>
                                                 <Style>
                                                   <Border>
                                                     <Color>LightGrey</Color>
@@ -725,7 +776,57 @@
                                             </CellContents>
                                           </TablixHeader>
                                           <TablixMembers>
-                                            <TablixMember />
+                                            <TablixMember>
+                                              <Group Name="DateTime">
+                                                <GroupExpressions>
+                                                  <GroupExpression>=Fields!DateTime.Value</GroupExpression>
+                                                </GroupExpressions>
+                                              </Group>
+                                              <SortExpressions>
+                                                <SortExpression>
+                                                  <Value>=Fields!DateTime.Value</Value>
+                                                </SortExpression>
+                                              </SortExpressions>
+                                              <TablixHeader>
+                                                <Size>3.70354cm</Size>
+                                                <CellContents>
+                                                  <Textbox Name="DateTime">
+                                                    <CanGrow>true</CanGrow>
+                                                    <KeepTogether>true</KeepTogether>
+                                                    <Paragraphs>
+                                                      <Paragraph>
+                                                        <TextRuns>
+                                                          <TextRun>
+                                                            <Value>=Fields!DateTime.Value</Value>
+                                                            <Style>
+                                                              <FontSize>12pt</FontSize>
+                                                            </Style>
+                                                          </TextRun>
+                                                        </TextRuns>
+                                                        <Style>
+                                                          <TextAlign>Center</TextAlign>
+                                                        </Style>
+                                                      </Paragraph>
+                                                    </Paragraphs>
+                                                    <rd:DefaultName>DateTime</rd:DefaultName>
+                                                    <Style>
+                                                      <Border>
+                                                        <Color>LightGrey</Color>
+                                                        <Style>Solid</Style>
+                                                      </Border>
+                                                      <VerticalAlign>Middle</VerticalAlign>
+                                                      <PaddingLeft>2pt</PaddingLeft>
+                                                      <PaddingRight>2pt</PaddingRight>
+                                                      <PaddingTop>2pt</PaddingTop>
+                                                      <PaddingBottom>2pt</PaddingBottom>
+                                                    </Style>
+                                                  </Textbox>
+                                                </CellContents>
+                                              </TablixHeader>
+                                              <TablixMembers>
+                                                <TablixMember />
+                                              </TablixMembers>
+                                            </TablixMember>
                                           </TablixMembers>
                                         </TablixMember>
                                       </TablixMembers>
@@ -744,7 +845,7 @@
             </TablixRowHierarchy>
             <DataSetName>ConsumptionInfo</DataSetName>
             <Height>1.93738cm</Height>
-            <Width>18.83584cm</Width>
+            <Width>21.33584cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -755,7 +856,7 @@
         <Height>0.76275in</Height>
         <Style />
       </Body>
-      <Width>7.41569in</Width>
+      <Width>8.39994in</Width>
       <Page>
         <PageHeader>
           <Height>2.57528cm</Height>
