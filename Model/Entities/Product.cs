@@ -120,4 +120,36 @@ namespace Model
         [DisplayName("Cost per Unit")]
         public decimal? CostPerUnit { get; set; }
     }
+
+    public class ScannerProduct
+    {
+        public int ProductID { get; set; }
+        public string ProductCategory { get; set; }
+        public string ProductCode { get; set; }
+        public string ProductName { get; set; }
+        public string MeasurementType { get; set; }
+        public int? UnitID { get; set; }
+        public decimal? UnitQty { get; set; }
+        public bool? Enabled { get; set; }
+        public DateTime? BBD { get; set; }
+        public decimal? Tare { get; set; }
+        public decimal? ProdMinWgt { get; set; }
+        public decimal? ProdMaxWgt { get; set; }
+        public string Vendor { get; set; }
+        public string MezzaItemNumber { get; set; }
+        public string GTIN { get; set; }
+        public string GroupType { get; set; }
+        public string Allergen { get; set; }
+        public decimal? ProdTargetWgt { get; set; }
+        public int? UnitPerCase { get; set; }
+        public decimal? ConversionRate { get; set; }
+        public bool? DeleteFlag { get; set; }
+        public string DeletedBy { get; set; }
+        public bool? Traceable { get; set; }
+        public bool? NoHeaderOnLabel { get; set; }
+        public decimal? TempMin { get; set; }
+        public decimal? TempMax { get; set; }
+        public decimal? CostPerUnit { get; set; }
+    }
+
 }
