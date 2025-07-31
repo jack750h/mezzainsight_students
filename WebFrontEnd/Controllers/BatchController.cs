@@ -177,6 +177,25 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
+        public ActionResult YieldByDateRange(DateTime? startDate, DateTime? endDate)
+        {
+            ViewBag.StartDate = startDate;
+            ViewBag.EndDate = endDate;
+
+            if (startDate != null || endDate != null)
+            {
+                List<YieldReportItem> info = batchService.GetYieldReportItemsByDateRange(startDate, endDate);
+
+                ViewBag.Count = info.Count;
+
+                var reportViewer = GenerateYieldReportByDateRange(info, startDate, endDate);
+
+                ViewBag.ReportViewer = reportViewer;
+            }
+
+            return View();
+        }
+
         public ActionResult LoadAllBatches()
         {
             batchService.LoadAllBatches();
@@ -255,6 +274,28 @@ namespace WebFrontEnd.Controllers
             ReportParameter recpName = new ReportParameter("recpName", prodName);
 
             reportViewer.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, batchNum, recpName });
+
+            return reportViewer;
+        }
+
+        private ReportViewer GenerateYieldReportByDateRange(List<YieldReportItem> info, DateTime? start, DateTime? end)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            Debug.WriteLine(info.Count);
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\DateRangeYieldReport.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("YieldList", info));
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName", "YieldReport");
+            ReportParameter startDate = new ReportParameter("startDate", start?.ToString("yyyy-MM-dd") ?? "");
+            ReportParameter endDate = new ReportParameter("endDate", end?.ToString("yyyy-MM-dd") ?? "");
+
+            reportViewer.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, startDate, endDate });
 
             return reportViewer;
         }

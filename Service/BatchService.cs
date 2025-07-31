@@ -4,6 +4,7 @@ using Repository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices.ComTypes;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -71,6 +72,11 @@ namespace Service
         public List<YieldReportItem> GetYieldReportItems(int batchNumber)
         {
             return batchRepo.GetYieldReportItems(batchNumber);
+        }
+
+        public List<YieldReportItem> GetYieldReportItemsByDateRange(DateTime? startDate, DateTime? endDate)
+        {
+            return batchRepo.GetYieldReportItemsByDateRange(startDate, endDate);
         }
 
         public string GetBatchProdName(int batchNumber)

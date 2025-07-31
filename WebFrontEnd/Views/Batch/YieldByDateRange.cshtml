@@ -1,0 +1,61 @@
+﻿@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Yield Report";
+}
+
+<div class="container-fluid mt-2">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between">
+                <div class="position-relative">
+                    <a href="@Url.Action("Index", "Batch")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                        <i class="fas fa-arrow-left me-2"></i> Go Back
+                    </a>
+                </div>
+            </div>
+            <div class="text-center my-4">
+                <h1 class="fw-bold">Yield Report</h1>
+                @if (ViewBag.StartDate != null || ViewBag.EndDate != null)
+                {
+                    <h4>@(ViewBag.StartDate != null ? ViewBag.StartDate.ToString("yyyy-MM-dd") : "") - @(ViewBag.EndDate != null ? ViewBag.EndDate.ToString("yyyy-MM-dd") : "")</h4>
+                }
+            </div>
+
+            <form method="get">
+                <div class="row gap-2 justify-content-center">
+                    <div class="col-12 col-md mb-2">
+                        @Html.Label("Start Date", htmlAttributes: new { @class = "control-label" })
+                        <input type="date" name="startDate" class="form-control" value="@(ViewBag.StartDate != null ? ViewBag.StartDate.ToString("yyyy-MM-dd") : "")" />
+                    </div>
+                    <div class="col-12 col-md mb-2">
+                        @Html.Label("End Date", htmlAttributes: new { @class = "control-label" })
+                        <input type="date" name="endDate" class="form-control" value="@(ViewBag.EndDate != null ? ViewBag.EndDate.ToString("yyyy-MM-dd") : "")" />
+                    </div>
+                </div>
+
+                <div class="mx-auto w-50">
+                    <button type="submit" class="btn btn-sitecolor w-100">
+                        <i class="fa-solid fa-magnifying-glass me-2"></i>Search
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center">
+                @if ((ViewBag.Count != null && (int)ViewBag.Count > 0))
+                {
+                    @Html.ReportViewer(ViewBag.ReportViewer as
+                   Microsoft.Reporting.WebForms.ReportViewer,
+                   new { @class = "w-100 mx-auto", @style = "background-color:white;min-height:80vh;" })
+                }
+                else
+                {
+                    if ((ViewBag.StartDate != null || ViewBag.EndDate != null))
+                    {
+                        <p class="text-center my-3">No results could be found for this Report.</p>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
