@@ -84,9 +84,19 @@ namespace Repository
             return info;
         }
 
-        public List<Product> GetProducts()
+
+        public List<ScannerProduct> GetProducts()
         {
-            return setupRep.GetProducts();
+            List<ScannerProduct> info = new List<ScannerProduct>();
+
+            DataTable dt = db.GetData("spGetProducts");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateScannerProductObj(row));
+            }
+
+            return info;
         }
 
         public List<Groups> GetGroups()
@@ -673,5 +683,41 @@ namespace Repository
             };
         }
         #endregion
+
+        private ScannerProduct PopulateScannerProductObj(DataRow row)
+        {
+            return new ScannerProduct
+            {
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                ProductCategory = row["ProductCategory"].ToString(),
+                ProductCode = row["ProductCode"].ToString(),
+                ProductName = row["ProductName"].ToString(),
+                MeasurementType = row["MeasurementType"].ToString(),
+                UnitID = row["UnitID"] != DBNull.Value ? Convert.ToInt32(row["UnitID"]) : (int?)null,
+                UnitQty = row["UnitQty"] != DBNull.Value ? Convert.ToDecimal(row["UnitQty"]) : (decimal?)null,
+                Enabled = row["Enabled"] != DBNull.Value ? Convert.ToBoolean(row["Enabled"]) : (bool?)null,
+                BBD = row["BBD"] != DBNull.Value ? Convert.ToDateTime(row["BBD"]) : (DateTime?)null,
+                Tare = row["Tare"] != DBNull.Value ? Convert.ToDecimal(row["Tare"]) : (decimal?)null,
+                ProdMinWgt = row["ProdMinWgt"] != DBNull.Value ? Convert.ToDecimal(row["ProdMinWgt"]) : (decimal?)null,
+                ProdMaxWgt = row["ProdMaxWgt"] != DBNull.Value ? Convert.ToDecimal(row["ProdMaxWgt"]) : (decimal?)null,
+                Vendor = row["Vendor"].ToString(),
+                MezzaItemNumber = row["MezzaItemNumber"].ToString(),
+                GTIN = row["GTIN"].ToString(),
+                GroupType = row["GroupType"].ToString(),
+                Allergen = row["Allergen"].ToString(),
+                ProdTargetWgt = row["ProdTargetWgt"] != DBNull.Value ? Convert.ToDecimal(row["ProdTargetWgt"]) : (decimal?)null,
+                UnitPerCase = row["UnitPerCase"] != DBNull.Value ? Convert.ToInt32(row["UnitPerCase"]) : (int?)null,
+                ConversionRate = row["ConversionRate"] != DBNull.Value ? Convert.ToDecimal(row["ConversionRate"]) : (decimal?)null,
+                DeleteFlag = row["DeleteFlag"] != DBNull.Value ? Convert.ToBoolean(row["DeleteFlag"]) : (bool?)null,
+                DeletedBy = row["DeletedBy"].ToString(),
+                Traceable = row["Traceable"] != DBNull.Value ? Convert.ToBoolean(row["Traceable"]) : (bool?)null,
+                NoHeaderOnLabel = row["NoHeaderOnLabel"] != DBNull.Value ? Convert.ToBoolean(row["NoHeaderOnLabel"]) : (bool?)null,
+                TempMin = row["TempMin"] != DBNull.Value ? Convert.ToDecimal(row["TempMin"]) : (decimal?)null,
+                TempMax = row["TempMax"] != DBNull.Value ? Convert.ToDecimal(row["TempMax"]) : (decimal?)null,
+                CostPerUnit = row["CostPerUnit"] != DBNull.Value ? Convert.ToDecimal(row["CostPerUnit"]) : (decimal?)null
+            };
+        }
+
     }
+
 }
