@@ -42,7 +42,7 @@ namespace Service
             return repo.GetPallets();
         }
 
-        public List<ScannerProduct> GetProducts()
+        public List<Product> GetProducts()
         {
             return repo.GetProducts();
         }

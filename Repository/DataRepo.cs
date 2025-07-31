@@ -85,18 +85,9 @@ namespace Repository
         }
 
 
-        public List<ScannerProduct> GetProducts()
+        public List<Product> GetProducts()
         {
-            List<ScannerProduct> info = new List<ScannerProduct>();
-
-            DataTable dt = db.GetData("spGetProducts");
-
-            foreach (DataRow row in dt.Rows)
-            {
-                info.Add(PopulateScannerProductObj(row));
-            }
-
-            return info;
+            return setupRep.GetProducts();
         }
 
         public List<Groups> GetGroups()
@@ -696,7 +687,7 @@ namespace Repository
                 UnitID = row["UnitID"] != DBNull.Value ? Convert.ToInt32(row["UnitID"]) : (int?)null,
                 UnitQty = row["UnitQty"] != DBNull.Value ? Convert.ToDecimal(row["UnitQty"]) : (decimal?)null,
                 Enabled = row["Enabled"] != DBNull.Value ? Convert.ToBoolean(row["Enabled"]) : (bool?)null,
-                BBD = row["BBD"] != DBNull.Value ? Convert.ToDateTime(row["BBD"]) : (DateTime?)null,
+                BBD = row["BBD"] != DBNull.Value ? Convert.ToInt32(row["BBD"]) : (int?)null,
                 Tare = row["Tare"] != DBNull.Value ? Convert.ToDecimal(row["Tare"]) : (decimal?)null,
                 ProdMinWgt = row["ProdMinWgt"] != DBNull.Value ? Convert.ToDecimal(row["ProdMinWgt"]) : (decimal?)null,
                 ProdMaxWgt = row["ProdMaxWgt"] != DBNull.Value ? Convert.ToDecimal(row["ProdMaxWgt"]) : (decimal?)null,

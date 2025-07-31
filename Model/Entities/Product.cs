@@ -131,7 +131,7 @@ namespace Model
         public int? UnitID { get; set; }
         public decimal? UnitQty { get; set; }
         public bool? Enabled { get; set; }
-        public DateTime? BBD { get; set; }
+        public int? BBD { get; set; }  // instead of DateTime?
         public decimal? Tare { get; set; }
         public decimal? ProdMinWgt { get; set; }
         public decimal? ProdMaxWgt { get; set; }
