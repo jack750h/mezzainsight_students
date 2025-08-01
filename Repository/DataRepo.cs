@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Types;
@@ -652,10 +653,29 @@ namespace Repository
                 DeviceID = row["DeviceID"] != DBNull.Value ? Convert.ToInt32(row["DeviceID"]) : (int?)null,
                 PONumber = row["PONumber"].ToString(),
                 SupLot = row["SupLot"].ToString(),
-                SupBBD = row["SupBBD"] != DBNull.Value ? Convert.ToDateTime(row["SupBBD"]) : (DateTime?)null,
+                SupBBD = TryParseSupBBD(row["SupBBD"]),
                 TrailerTemp = row["TrailerTemp"] != DBNull.Value ? Convert.ToDecimal(row["TrailerTemp"]) : (decimal?)null
             };
         }
+
+        private static DateTime? TryParseSupBBD(object value)
+        {
+            if (value == null || value == DBNull.Value)
+                return null;
+
+            string str = value.ToString().Trim();
+
+            // Reject obviously invalid values early
+            if (string.IsNullOrEmpty(str) || str == "00000000" || str == "99999999")
+                return null;
+
+            DateTime parsed;
+            if (DateTime.TryParseExact(str, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out parsed))
+                return parsed;
+
+            return null;
+        }
+
 
 
         private static Client PopulateClientObj(DataRow row)
