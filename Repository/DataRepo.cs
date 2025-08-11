@@ -432,41 +432,40 @@ namespace Repository
         public InsertResult InsertPalletLocation(PalletLocation info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
-            {
-                new ParmStruct("@PalletLocationID", SqlDbType.Int, 0, info.PalletLocationID, ParameterDirection.Input),
-                new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
-                new ParmStruct("@LocationID", SqlDbType.Int, 0, info.LocationID, ParameterDirection.Input),
-                new ParmStruct("@ScanDateTime", SqlDbType.VarChar, 200, info.ScanDateTime, ParameterDirection.Input),
-                new ParmStruct("@DeleteFlag", SqlDbType.Bit, 0, info.DeleteFlag, ParameterDirection.Input),
-                new ParmStruct("@DeleteReason", SqlDbType.VarChar, 200, info.DeleteReason, ParameterDirection.Input),
-                new ParmStruct("@Result", SqlDbType.Int, 0, null, ParameterDirection.Output)
-            };
+    {
+            new ParmStruct("@PalletNumber", SqlDbType.VarChar, 50, info.PalletNumber, ParameterDirection.Input),
+            new ParmStruct("@LocationID", SqlDbType.Int, 0, info.LocationID, ParameterDirection.Input),
+            new ParmStruct("@ScanDateTime", SqlDbType.VarChar, 200, info.ScanDateTime, ParameterDirection.Input),
+            new ParmStruct("@DeleteFlag", SqlDbType.Bit, 0, info.DeleteFlag, ParameterDirection.Input),
+            new ParmStruct("@DeleteReason", SqlDbType.VarChar, 200, info.DeleteReason, ParameterDirection.Input),
+            new ParmStruct("@Result", SqlDbType.Int, 0, null, ParameterDirection.Output)
+        };
 
-            try
-            {
-                //int rowsAffected = db.SendData("spInsertAPIPalletLocation", parms);
-                //return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
-                db.SendData("spInsertAPIPalletLocation", parms);
-                int resultCode = (int)(parms.First(p => p.Name == "@Result").Value ?? -1);
-
-                switch (resultCode)
+                try
                 {
-                    case 1:
-                        return InsertResult.Success;
-                    case 2:
-                        return InsertResult.Success;
-                    case -1:
-                        return InsertResult.OtherFailure;
-                    default:
-                        return InsertResult.OtherFailure;
+                    db.SendData("spInsertAPIPalletLocation", parms);
+
+                    int resultCode = (int)(parms.First(p => p.Name == "@Result").Value ?? -1);
+
+                    switch (resultCode)
+                    {
+                        case 1: // Updated
+                            return InsertResult.Success;
+                        case 2: // Inserted
+                            return InsertResult.Success;
+                        case -1: // Error in SP
+                            return InsertResult.OtherFailure;
+                        default:
+                            return InsertResult.OtherFailure;
+                    }
                 }
-            }
-            catch (SqlException ex)
-            {
-                // Log ex.Message and ex.Number
-                Console.WriteLine($"SQL Error: {ex.Number} - {ex.Message}");
-                return ex.Number == 2627 || ex.Number == 2601 ? InsertResult.AlreadyExists : InsertResult.OtherFailure;
-            }
+                catch (SqlException ex)
+                {
+                    Console.WriteLine($"SQL Error: {ex.Number} - {ex.Message}");
+                    return ex.Number == 2627 || ex.Number == 2601
+                        ? InsertResult.AlreadyExists
+                        : InsertResult.OtherFailure;
+                }
         }
 
         public InsertResult InsertBatchTracking(BatchTracking info, DateTime start)
@@ -654,7 +653,7 @@ namespace Repository
                 PONumber = row["PONumber"].ToString(),
                 SupLot = row["SupLot"].ToString(),
                 SupBBD = TryParseSupBBD(row["SupBBD"]),
-                TrailerTemp = row["TrailerTemp"] != DBNull.Value ? Convert.ToDecimal(row["TrailerTemp"]) : (decimal?)null
+                TrailerTemp = row["TrailerTemp"].ToString()
             };
         }
 

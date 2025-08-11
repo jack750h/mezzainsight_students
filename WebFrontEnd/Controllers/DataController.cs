@@ -255,8 +255,36 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+        //[Route("insertPalletLocation")]
+        //[HttpPost]
+        //public IHttpActionResult InsertPalletLocation([FromBody] PalletLocation info)
+        //{
+        //    if (info == null)
+        //        return BadRequest("Invalid or missing JSON payload.");
 
-      
+        //    if (!ModelState.IsValid)
+        //        return BadRequest(ModelState);
+
+        //    try
+        //    {
+        //        var result = service.InsertPalletLocation(info);
+        //        switch (result)
+        //        {
+        //            case InsertResult.Success:
+        //                return Ok();
+        //            case InsertResult.AlreadyExists:
+        //                return Conflict();
+        //            case InsertResult.OtherFailure:
+        //                return BadRequest();
+        //            default:
+        //                return BadRequest();
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return InternalServerError(ex);
+        //    }
+        //}
 
         [Route("insertPalletLocation")]
         [HttpPost]
@@ -265,29 +293,32 @@ namespace WebFrontEnd.Controllers
             if (info == null)
                 return BadRequest("Invalid or missing JSON payload.");
 
+            // Optional: Skip model validation if you're sure payload is always valid
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            {
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage ?? e.Exception?.Message)
+                    .ToList();
+
+                return BadRequest(string.Join("; ", errors));
+            }
 
             try
             {
                 var result = service.InsertPalletLocation(info);
-                switch (result)
-                {
-                    case InsertResult.Success:
-                        return Ok();
-                    case InsertResult.AlreadyExists:
-                        return Conflict();
-                    case InsertResult.OtherFailure:
-                        return BadRequest();
-                    default:
-                        return BadRequest();
-                }
+                if (result == InsertResult.Success)
+                    return Ok();
+
+                // All failures will return BadRequest now
+                return BadRequest("Failed to insert pallet location.");
             }
             catch (Exception ex)
             {
                 return InternalServerError(ex);
             }
         }
+
 
         [Route("insertBatchTracking")]
         [HttpPost]

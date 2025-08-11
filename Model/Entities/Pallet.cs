@@ -79,7 +79,7 @@ namespace Model
         public string PONumber { get; set; }
         public string SupLot { get; set; }
         public DateTime? SupBBD { get; set; }
-        public decimal? TrailerTemp { get; set; }
+        public string TrailerTemp { get; set; }
     }
 
 
