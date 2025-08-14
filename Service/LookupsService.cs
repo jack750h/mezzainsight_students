@@ -37,6 +37,11 @@ namespace Service
             return repo.GetProducts();
         }
 
+        public List<Product> GetProducts4Orders()
+        {
+            return repo.GetProducts4Orders();
+        }
+
         public List<Product> GetFinishedProducts()
         {
             return repo.GetFinishedProducts();

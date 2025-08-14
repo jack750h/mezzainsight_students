@@ -109,6 +109,20 @@ namespace Repository
 
             return info;
         }
+        
+        public List<Product> GetProducts4Orders()
+        {
+            List<Product> info = new List<Product>();
+
+            DataTable dt = db.GetData("spGetProducts4Orders");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateProductObj(row));
+            }
+
+            return info;
+        }
 
         public List<Product> GetFinishedProducts()
         {
