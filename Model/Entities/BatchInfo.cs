@@ -23,7 +23,7 @@ namespace Model.Entities
         public int? RecipeQty { get; set; }
 
         [Required]
-        [FutureOrPresentDate]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = false)]
         public DateTime PickDate { get; set; }
 
         //[Required]

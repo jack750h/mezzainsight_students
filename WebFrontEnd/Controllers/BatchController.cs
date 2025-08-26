@@ -42,6 +42,14 @@ namespace WebFrontEnd.Controllers
         {
             if (ModelState.IsValid)
             {
+
+                if (batch.PickDate < DateTime.Today)
+                {
+                    TempData["Error"] = "Failed to create batch. Date cannot be in the past.";
+                    ViewBag.Recipes = recipeService.GetRecipes();
+
+                    return View(batch);
+                }
                 batch.BatchNumber = GenerateBatchNumber();
                 batch.Tag = "00";
 
@@ -65,6 +73,8 @@ namespace WebFrontEnd.Controllers
             {
                 return RedirectToAction("Index");
             }
+
+
 
             var batch = batchService.GetBatchList().FirstOrDefault(bl => bl.BatchNumber == batchNumber);
 
