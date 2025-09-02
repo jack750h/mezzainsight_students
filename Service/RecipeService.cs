@@ -23,7 +23,7 @@ namespace Service
             return repo.GetRecipes();
         }
 
-        public Recipe GetRecipe(int recipeID)
+        public Recipe GetRecipe(int? recipeID)
         {
             return repo.GetRecipe(recipeID);
         }

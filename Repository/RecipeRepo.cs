@@ -35,8 +35,12 @@ namespace Repository
             return info;
         }
 
-        public Recipe GetRecipe(int recipeID)
+        public Recipe GetRecipe(int? recipeID)
         {
+            if (recipeID == null)
+            {
+                recipeID = 0;
+            }
             List<ParmStruct> parms = new List<ParmStruct>()
             {
                 new ParmStruct("@RecipeID", SqlDbType.Int, 0, recipeID, ParameterDirection.Input)

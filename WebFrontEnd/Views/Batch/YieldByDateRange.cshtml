@@ -32,6 +32,10 @@
                         @Html.Label("End Date", htmlAttributes: new { @class = "control-label" })
                         <input type="date" name="endDate" class="form-control" value="@(ViewBag.EndDate != null ? ViewBag.EndDate.ToString("yyyy-MM-dd") : "")" />
                     </div>
+                    <div class="col-12 col-md mb-2">
+                        @Html.Label("Recipe", htmlAttributes: new { @class = "control-label" })
+                        @Html.DropDownList("recipeID", new SelectList(ViewBag.Recipes, "RecipeID", "ProductName", ""), new { @class = "form-control" })
+                    </div>
                 </div>
 
                 <div class="mx-auto w-50">

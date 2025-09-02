@@ -5,6 +5,7 @@ using Newtonsoft.Json;
 using Service;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlTypes;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
@@ -187,18 +188,22 @@ namespace WebFrontEnd.Controllers
             return View();
         }
 
-        public ActionResult YieldByDateRange(DateTime? startDate, DateTime? endDate)
+        public ActionResult YieldByDateRange(DateTime? startDate, DateTime? endDate, int? recipeID)
         {
             ViewBag.StartDate = startDate;
             ViewBag.EndDate = endDate;
+            ViewBag.Recipes = recipeService.GetRecipes();
+            
 
             if (startDate != null || endDate != null)
             {
-                List<YieldReportItem> info = batchService.GetYieldReportItemsByDateRange(startDate, endDate);
+
+                var recpName = recipeService.GetRecipe(recipeID);
+                List<YieldReportItem> info = batchService.GetYieldReportItemsByDateRange(startDate, endDate, recipeID);
 
                 ViewBag.Count = info.Count;
 
-                var reportViewer = GenerateYieldReportByDateRange(info, startDate, endDate);
+                var reportViewer = GenerateYieldReportByDateRange(info, startDate, endDate, recpName.ProductName);
 
                 ViewBag.ReportViewer = reportViewer;
             }
@@ -288,7 +293,7 @@ namespace WebFrontEnd.Controllers
             return reportViewer;
         }
 
-        private ReportViewer GenerateYieldReportByDateRange(List<YieldReportItem> info, DateTime? start, DateTime? end)
+        private ReportViewer GenerateYieldReportByDateRange(List<YieldReportItem> info, DateTime? start, DateTime? end, string recpName)
         {
             ReportViewer reportViewer = new ReportViewer
             {
@@ -302,10 +307,11 @@ namespace WebFrontEnd.Controllers
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("YieldList", info));
             ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
             ReportParameter reportName = new ReportParameter("reportName", "YieldReport");
+            ReportParameter recipeName = new ReportParameter("RecipeName", recpName);
             ReportParameter startDate = new ReportParameter("startDate", start?.ToString("yyyy-MM-dd") ?? "");
             ReportParameter endDate = new ReportParameter("endDate", end?.ToString("yyyy-MM-dd") ?? "");
 
-            reportViewer.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, startDate, endDate });
+            reportViewer.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, startDate, endDate, recipeName });
 
             return reportViewer;
         }
