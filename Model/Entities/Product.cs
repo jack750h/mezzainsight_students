@@ -84,9 +84,7 @@ namespace Model
         [Range(1, 10000)]
         public int? UnitPerCase { get; set; }
 
-        [Required]
         [Display(Name = "Conversion Rate to kg.")]
-        [DisplayFormat(DataFormatString = "{0:N3}", ApplyFormatInEditMode = true)]
         public decimal? ConversionRate { get; set; }
 
         [Required]
