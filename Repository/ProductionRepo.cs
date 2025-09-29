@@ -111,6 +111,16 @@ namespace Repository
             return info;
         }
 
+        public bool DeleteRecord(string id)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@SerialNo", SqlDbType.VarChar, 20, id, ParameterDirection.Input)
+
+            };
+
+            return db.SendData("spDeleteProductionBySerialNo", parms) > 0;
+        }
 
         #endregion
 

@@ -160,7 +160,7 @@ namespace WebFrontEnd.Controllers
                 AsyncRendering = false,
                 SizeToReportContent = true
             };
-
+            reportViewer.LocalReport.EnableHyperlinks = true;
             ViewBag.Count = info.Count();
 
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ProductionReport.rdlc";
@@ -169,7 +169,7 @@ namespace WebFrontEnd.Controllers
             ReportParameter reportName = new ReportParameter("reportName", "Production");
             reportViewer.LocalReport.SetParameters(genDateTime);
             reportViewer.LocalReport.SetParameters(reportName);
-
+            
             return reportViewer;
         }
 
@@ -197,5 +197,36 @@ namespace WebFrontEnd.Controllers
 
             return reportViewer;
         }
+
+        #region Delete Record
+        public ActionResult DeleteRecordConfirm(string id)
+        {
+            ViewBag.SerialNo = id;
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult DeleteRecord(string id)
+        {
+            try
+            {
+                service.DeleteRecord(id);
+
+                TempData["Success"] = "Deleted successfully.";
+
+                return RedirectToAction("ProductionByDates");
+            }
+            catch (Exception ex)
+            {
+                ViewBag.SerialNo = id;
+                TempData["Error"] = "There was a problem deleting, SerialNo=" + id  +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+
+                return RedirectToAction("DeleteRecordConfirm", new { id });
+            }
+        }
+        #endregion
     }
 }

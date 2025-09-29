@@ -447,6 +447,7 @@
     <Content Include="Views\Batch\Yield.cshtml" />
     <Content Include="Views\Batch\DateRangeShortFalls.cshtml" />
     <Content Include="Views\Batch\YieldByDateRange.cshtml" />
+    <Content Include="Views\Production\DeleteRecordConfirm.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -543,6 +544,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Reports\DateRangeYieldReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\YieldReport2.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

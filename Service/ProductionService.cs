@@ -37,6 +37,13 @@ namespace Service
         }
         #endregion
 
+        public bool DeleteRecord(string id)
+        {
+            return repo.DeleteRecord(id);
+        }
+
+
+
         #region Device
         public List<Device> GetProductionDevices()
         {

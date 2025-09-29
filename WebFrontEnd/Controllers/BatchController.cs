@@ -170,7 +170,9 @@ namespace WebFrontEnd.Controllers
                 return RedirectToAction("Index", "Batch");
             }
 
-            List<YieldReportItem> info = batchService.GetYieldReportItems(batchNumber.Value);
+            //List<YieldReportItem> info = batchService.GetYieldReportItems(batchNumber.Value);
+
+            List<YieldReportItem2> info = batchService.GetYieldReportItems2(batchNumber.Value);
 
             if (info == null)
             {
@@ -181,8 +183,8 @@ namespace WebFrontEnd.Controllers
             ViewBag.BatchNumber = batchNumber.Value;
             ViewBag.ProdName = batchService.GetBatchProdName(ViewBag.BatchNumber);
 
-            var reportViewer = GenerateYieldReport(batchNumber.Value, info, ViewBag.ProdName);
-
+            //var reportViewer = GenerateYieldReport(batchNumber.Value, info, ViewBag.ProdName);
+            var reportViewer = GenerateYieldReport2(batchNumber.Value, info, ViewBag.ProdName);
             ViewBag.ReportViewer = reportViewer;
 
             return View();
@@ -283,6 +285,28 @@ namespace WebFrontEnd.Controllers
             Debug.WriteLine(info.Count);
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\YieldReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("YieldList", info));
+            ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName", "YieldReport");
+            ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());
+            ReportParameter recpName = new ReportParameter("recpName", prodName);
+
+            reportViewer.LocalReport.SetParameters(new ReportParameter[] { genDateTime, reportName, batchNum, recpName });
+
+            return reportViewer;
+        }
+
+        private ReportViewer GenerateYieldReport2(int batchNumber, List<YieldReportItem2> info, string prodName)
+        {
+            ReportViewer reportViewer = new ReportViewer
+            {
+                ProcessingMode = ProcessingMode.Local,
+                AsyncRendering = false,
+                SizeToReportContent = true
+            };
+
+            Debug.WriteLine(info.Count);
+            reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\YieldReport2.rdlc";
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("YieldList2", info));
             ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
             ReportParameter reportName = new ReportParameter("reportName", "YieldReport");
             ReportParameter batchNum = new ReportParameter("batchNum", batchNumber.ToString());

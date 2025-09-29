@@ -195,6 +195,25 @@ namespace Repository
             return items;
         }
 
+        public List<YieldReportItem2> GetYieldReportItems2(int batchNumber)
+        {
+            List<YieldReportItem2> items = new List<YieldReportItem2>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("BatchNumber", SqlDbType.Int, 0, batchNumber, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetYieldReport2", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                items.Add(PopulateYieldReportItem2(row));
+            }
+
+            return items;
+        }
+
         public List<YieldReportItem> GetYieldReportItemsByDateRange(DateTime? startDate, DateTime? endDate, int? recipeID)
         {
             List<YieldReportItem> items = new List<YieldReportItem>();
@@ -302,6 +321,32 @@ namespace Repository
                 AmountNeeded = Convert.ToDecimal(row["AmountNeeded"]),
                 AmountUsed = Convert.ToDecimal(row["AmountUsed"]),
                 Yield = Convert.ToDecimal(row["Yield"]),
+                Unit = row["Unit"].ToString()
+            };
+        }
+
+        private static YieldReportItem2 PopulateYieldReportItem2(DataRow row)
+        {
+            return new YieldReportItem2()
+            {
+                BatchNumber = Convert.ToInt32(row["BatchNumber"]),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                RecipeName = row["RecipeName"].ToString(),
+                RecipeQty = Convert.ToInt32(row["RecipeQty"]),
+                GroupID = Convert.ToInt32(row["GroupID"]),
+                GroupName = row["GroupName"].ToString(),
+                StandardKG = Convert.ToDecimal(row["StandardKG"]),
+                ActualKG = Convert.ToDecimal(row["ActualKG"]),
+                VarianceKG = Convert.ToDecimal(row["VarianceKG"]),
+                StdYield = Convert.ToDecimal(row["StdYield"]),
+                ActualYield = Convert.ToDecimal(row["ActualYield"]),
+                VarianceYield = Convert.ToDecimal(row["VarianceYield"]),
+                StdCostPerKG = Convert.ToDecimal(row["StdCostPerKG"]),
+                ActualCostPerKG = Convert.ToDecimal(row["ActualCostPerKG"]),
+                VarianceCostPerKG = Convert.ToDecimal(row["VarianceCostPerKG"]),
+                StdCost = Convert.ToDecimal(row["StdCost"]),
+                ActualCost = Convert.ToDecimal(row["ActualCost"]),
+                VarianceCost = Convert.ToDecimal(row["VarianceCost"]),
                 Unit = row["Unit"].ToString()
             };
         }
