@@ -358,7 +358,7 @@ namespace WebFrontEnd.Controllers
 
             Debug.WriteLine(info.Count);
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\DateRangeYieldReport2.rdlc";
-            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("YieldList2", info));
+            reportViewer.LocalReport.DataSources.Add(new ReportDataSource("YieldList3", info));
             ReportParameter genDateTime = new ReportParameter("genDateTime", _timeProvider.NowInAtlantic().ToString("dddd, MMMM dd, yyyy"));
             ReportParameter reportName = new ReportParameter("reportName", "YieldReport");
             ReportParameter recipeName = new ReportParameter("RecipeName", recpName);
