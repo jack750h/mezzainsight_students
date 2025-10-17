@@ -76,6 +76,7 @@
     <Compile Include="Entities\Supplier.cs" />
     <Compile Include="Entities\YieldReportItem.cs" />
     <Compile Include="Entities\YieldReportItem2.cs" />
+    <Compile Include="Entities\YieldReportItem3.cs" />
     <Compile Include="ModelHelpers.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ValidationError.cs" />

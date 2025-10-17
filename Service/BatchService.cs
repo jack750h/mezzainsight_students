@@ -79,6 +79,11 @@ namespace Service
             return batchRepo.GetYieldReportItems2(batchNumber);
         }
 
+        public List<YieldReportItem3> GetYieldReportItems3(int batchNumber)
+        {
+            return batchRepo.GetYieldReportItems3(batchNumber);
+        }
+
         public List<YieldReportItem> GetYieldReportItemsByDateRange(DateTime? startDate, DateTime? endDate, int? recipeID)
         {
             return batchRepo.GetYieldReportItemsByDateRange(startDate, endDate, recipeID);
@@ -88,6 +93,11 @@ namespace Service
         {
             return batchRepo.GetBatchProdName(batchNumber);
         }
+        public int GetBatchProdID(int batchNumber)
+        {
+            return batchRepo.GetBatchProdID(batchNumber);
+        }
         
+
     }
 }

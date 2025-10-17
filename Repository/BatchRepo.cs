@@ -121,6 +121,14 @@ namespace Repository
             return (string)db.GetValue("spGetBatchName", parms);
         }
         
+        public int GetBatchProdID(int batchNumber)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@BatchNumber", SqlDbType.VarChar, 0, batchNumber, ParameterDirection.Input),
+            };
+            return (int)db.GetValue("spGetBatchProdID", parms);
+        }
 
         public bool LockUnlockBatch(string batchNumber, bool lockUnlock)
         {
@@ -209,6 +217,25 @@ namespace Repository
             foreach (DataRow row in dt.Rows)
             {
                 items.Add(PopulateYieldReportItem2(row));
+            }
+
+            return items;
+        }
+
+        public List<YieldReportItem3> GetYieldReportItems3(int batchNumber)
+        {
+            List<YieldReportItem3> items = new List<YieldReportItem3>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("BatchNumber", SqlDbType.Int, 0, batchNumber, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetYieldReport3", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                items.Add(PopulateYieldReportItem3(row));
             }
 
             return items;
@@ -350,6 +377,24 @@ namespace Repository
                 Unit = row["Unit"].ToString()
             };
         }
+
+        private static YieldReportItem3 PopulateYieldReportItem3(DataRow row)
+        {
+            return new YieldReportItem3()
+            {
+                InputOutput = row["InputOutput"].ToString(),
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                Description = row["Description"].ToString(),
+                StandardYield = Convert.ToDecimal(row["StandardYield"]),
+                CostPerKG = Convert.ToDecimal(row["CostPerKG"]),
+                ActualKG = Convert.ToDecimal(row["ActualKG"]),
+                ActualYield = Convert.ToDecimal(row["ActualYield"]),
+                VarianceYield = Convert.ToDecimal(row["VarianceYield"]),
+                ActualKGVariance = Convert.ToDecimal(row["ActualKGVariance"]),
+                CostVariance = Convert.ToDecimal(row["CostVariance"])
+            };
+        }
+
     }
 }
  
