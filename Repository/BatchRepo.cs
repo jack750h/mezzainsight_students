@@ -241,9 +241,9 @@ namespace Repository
             return items;
         }
 
-        public List<YieldReportItem> GetYieldReportItemsByDateRange(DateTime? startDate, DateTime? endDate, int? recipeID)
+        public List<YieldReportItem2> GetYieldReportItemsByDateRange(DateTime? startDate, DateTime? endDate, int? recipeID)
         {
-            List<YieldReportItem> items = new List<YieldReportItem>();
+            List<YieldReportItem2> items = new List<YieldReportItem2>();
 
             List<ParmStruct> parms = new List<ParmStruct>
             {
@@ -252,11 +252,11 @@ namespace Repository
                 new ParmStruct("@RecipeID", SqlDbType.Int, 0, recipeID, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetYieldReportByDateRangeAndRecipe", parms);
+            DataTable dt = db.GetData("spGetYieldReportByDateRangeAndRecipe2", parms);
 
             foreach (DataRow row in dt.Rows)
             {
-                items.Add(PopulateYieldReportItem(row));
+                items.Add(PopulateYieldReportItem2(row));
             }
 
             return items;

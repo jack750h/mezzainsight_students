@@ -615,3 +615,4 @@ C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\Mez
 C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\MezzaInsight_Students\WebFrontEnd\bin\System.Text.Encodings.Web.xml
 C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\MezzaInsight_Students\WebFrontEnd\bin\System.ValueTuple.xml
 C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\MezzaInsight_Students\WebFrontEnd\bin\Reports\YieldReport3.rdlc
+C:\Advatek\advProjects\Mezza\Mezza_WebPortal_Students\Mezza-Insight_Students\MezzaInsight_Students\WebFrontEnd\bin\Reports\DateRangeYieldReport2.rdlc
