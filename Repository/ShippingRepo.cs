@@ -247,7 +247,8 @@ namespace Repository
                 PackDate = (Convert.ToDateTime(row["PackDate"])).ToString("yyyy-MM-dd"),
                 OldestBBD = (Convert.ToDateTime(row["OldestBBD"])).ToString("yyyy-MM-dd"),
                 Unit = row["Unit"].ToString(),
-                TotalNetWeight = Convert.ToDecimal(row["TotalNetWeight"])
+                TotalNetWeight = Convert.ToDecimal(row["TotalNetWeight"]),
+                BatchNo = row["BatchNo"].ToString()
             };
         }
 

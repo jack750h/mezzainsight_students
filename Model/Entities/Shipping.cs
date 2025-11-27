@@ -19,5 +19,6 @@ namespace Model.Entities
         public string OldestBBD { get; set; }
         public string Unit { get; set; }
         public decimal TotalNetWeight { get; set; }
+        public string BatchNo { get; set; }
     }
 }
