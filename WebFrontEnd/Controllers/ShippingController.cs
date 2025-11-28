@@ -249,7 +249,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult CreateOrder()
         {
-            ViewBag.Clients = lookups.GetClients().OrderBy(o => o.ClientName);
+            ViewBag.Clients = lookups.GetEnabledClients().OrderBy(o => o.ClientName);
 
             return View(new OrderHeader());
         }

@@ -32,6 +32,11 @@ namespace Service
             return repo.GetClients();
         }
 
+        public List<Client> GetEnabledClients()
+        {
+            return repo.GetEnabledClients();
+        }
+
         public List<Product> GetProducts()
         {
             return repo.GetProducts();

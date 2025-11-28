@@ -80,6 +80,20 @@ namespace Repository
 
             return info;
         }
+        
+        public List<Client> GetEnabledClients()
+        {
+            List<Client> info = new List<Client>();
+
+            DataTable dt = db.GetData("spGetEnabledClients");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateClientObj(row));
+            }
+
+            return info;
+        }
 
         private Client PopulateClientObj(DataRow row)
         {
