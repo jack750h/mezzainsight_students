@@ -3,20 +3,28 @@
   "WorkspaceRootPath": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\mezza\\mezza_webportal_students\\mezza-insight_students\\mezzainsight_students\\webfrontend\\controllers\\shippingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\webfrontend\\controllers\\shippingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\controllers\\shippingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{051DDDC3-4FAE-4025-83CD-D2E3303DBB2B}|Service\\Service.csproj|c:\\advatek\\advprojects\\mezza\\mezza_webportal_students\\mezza-insight_students\\mezzainsight_students\\service\\lookupsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{051DDDC3-4FAE-4025-83CD-D2E3303DBB2B}|Service\\Service.csproj|solutionrelative:service\\lookupsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8BE7291F-F96C-4770-967F-32027DF13C05}|Repository\\Repository.csproj|c:\\advatek\\advprojects\\mezza\\mezza_webportal_students\\mezza-insight_students\\mezzainsight_students\\repository\\lookupsrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8BE7291F-F96C-4770-967F-32027DF13C05}|Repository\\Repository.csproj|solutionrelative:repository\\lookupsrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\mezza\\mezza_webportal_students\\mezza-insight_students\\mezzainsight_students\\webfrontend\\reports\\shippingreport.rdlc||{46F6D2A1-5E86-4080-A799-01F3D0E23796}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\reports\\shippingreport.rdlc||{46F6D2A1-5E86-4080-A799-01F3D0E23796}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\mezza\\mezza_webportal_students\\mezza-insight_students\\mezzainsight_students\\webfrontend\\controllers\\batchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\controllers\\batchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\webfrontend\\controllers\\recipecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\controllers\\recipecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{051DDDC3-4FAE-4025-83CD-D2E3303DBB2B}|Service\\Service.csproj|C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\service\\lookupsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{051DDDC3-4FAE-4025-83CD-D2E3303DBB2B}|Service\\Service.csproj|solutionrelative:service\\lookupsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BE7291F-F96C-4770-967F-32027DF13C05}|Repository\\Repository.csproj|C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\repository\\lookupsrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BE7291F-F96C-4770-967F-32027DF13C05}|Repository\\Repository.csproj|solutionrelative:repository\\lookupsrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,7 +34,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -34,29 +42,51 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "LookupsRepo.cs",
-              "DocumentMoniker": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\Repository\\LookupsRepo.cs",
-              "RelativeDocumentMoniker": "Repository\\LookupsRepo.cs",
-              "ToolTip": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\Repository\\LookupsRepo.cs*",
-              "RelativeToolTip": "Repository\\LookupsRepo.cs*",
-              "ViewState": "AgIAAEYAAAAAAAAAAAAwwFAAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-28T12:50:38.685Z",
-              "EditorCaption": ""
+              "DocumentIndex": 1,
+              "Title": "ShippingReport.rdlc [Design]",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Reports\\ShippingReport.rdlc",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Reports\\ShippingReport.rdlc",
+              "ToolTip": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Reports\\ShippingReport.rdlc [Design]",
+              "RelativeToolTip": "WebFrontEnd\\Reports\\ShippingReport.rdlc [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001755|",
+              "WhenOpened": "2025-12-02T20:16:26.483Z",
+              "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
+              "Title": "RecipeController.cs",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Controllers\\RecipeController.cs",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Controllers\\RecipeController.cs",
+              "ToolTip": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Controllers\\RecipeController.cs",
+              "RelativeToolTip": "WebFrontEnd\\Controllers\\RecipeController.cs",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAAAHMAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-28T14:18:55.163Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LookupsRepo.cs",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\Repository\\LookupsRepo.cs",
+              "RelativeDocumentMoniker": "Repository\\LookupsRepo.cs",
+              "ToolTip": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\Repository\\LookupsRepo.cs",
+              "RelativeToolTip": "Repository\\LookupsRepo.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAwwFAAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-28T12:50:38.685Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "LookupsService.cs",
               "DocumentMoniker": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\Service\\LookupsService.cs",
               "RelativeDocumentMoniker": "Service\\LookupsService.cs",
-              "ToolTip": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\Service\\LookupsService.cs*",
-              "RelativeToolTip": "Service\\LookupsService.cs*",
+              "ToolTip": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\Service\\LookupsService.cs",
+              "RelativeToolTip": "Service\\LookupsService.cs",
               "ViewState": "AgIAAAoAAAAAAAAAAAAgwB8AAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-28T12:50:12.124Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-28T12:50:12.124Z"
             },
             {
               "$type": "Document",
@@ -64,22 +94,22 @@
               "Title": "ShippingController.cs",
               "DocumentMoniker": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Controllers\\ShippingController.cs",
               "RelativeDocumentMoniker": "WebFrontEnd\\Controllers\\ShippingController.cs",
-              "ToolTip": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Controllers\\ShippingController.cs*",
-              "RelativeToolTip": "WebFrontEnd\\Controllers\\ShippingController.cs*",
-              "ViewState": "AgIAAOoAAAAAAAAAAAAAAPsAAABVAAAAAAAAAA==",
+              "ToolTip": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Controllers\\ShippingController.cs",
+              "RelativeToolTip": "WebFrontEnd\\Controllers\\ShippingController.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAApwDUAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-27T19:58:25.963Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "BatchController.cs",
               "DocumentMoniker": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Controllers\\BatchController.cs",
               "RelativeDocumentMoniker": "WebFrontEnd\\Controllers\\BatchController.cs",
               "ToolTip": "C:\\Advatek\\advProjects\\Mezza\\Mezza_WebPortal_Students\\Mezza-Insight_Students\\MezzaInsight_Students\\WebFrontEnd\\Controllers\\BatchController.cs",
               "RelativeToolTip": "WebFrontEnd\\Controllers\\BatchController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAZAAAAAAAAAA==",
+              "ViewState": "AgIAAKYAAAAAAAAAAAAgwLEAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-27T19:58:08.425Z",
               "EditorCaption": ""
