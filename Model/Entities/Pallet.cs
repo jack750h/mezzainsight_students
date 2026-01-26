@@ -23,15 +23,21 @@ namespace Model
 
         public int CaseQuantity { get; set; }
 
+        public int RemainingCaseQty { get; set; }
+
         public int UnitsPerCase { get; set; }
 
         public int UnitQuantity { get; set; }
+
+        public int RemainingUnitQty { get; set; }
 
         public decimal GrossWeight { get; set; }
 
         public decimal TareWeight { get; set; }
 
         public decimal NetWeight { get; set; }
+
+        public decimal RemainingNetWeight { get; set; }
 
         public string Unit { get; set; }
 
